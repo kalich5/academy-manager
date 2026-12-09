@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+vendor/
+node_modules/
+dist/
+.env
+.env.*
+coverage/
+.phpunit.result.cache
+*.zip
