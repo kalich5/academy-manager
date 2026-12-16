@@ -45,7 +45,9 @@ final class Locales {
 	 * @param string $locale Supported locale.
 	 */
 	public static function use_for_plugin( string $locale ): void {
-		unload_textdomain( 'academy-manager', true );
+		// Not reloadable: drops every loaded file (a reloadable unload keeps them and the first one wins)
+		// and keeps en_US from reloading the site language just in time. load_textdomain() clears the flag.
+		unload_textdomain( 'academy-manager' );
 		if ( 'en_US' !== $locale ) {
 			load_textdomain( 'academy-manager', dirname( ACADEMY_MANAGER_FILE ) . '/languages/academy-manager-' . $locale . '.mo' );
 		}
@@ -55,7 +57,7 @@ final class Locales {
 	 * Back to the site's own translations of the plugin.
 	 */
 	public static function reset_plugin(): void {
-		unload_textdomain( 'academy-manager', true );
-		Plugin::load_textdomain();
+		// load_plugin_textdomain() would not reload after the hard unload above.
+		self::use_for_plugin( determine_locale() );
 	}
 }

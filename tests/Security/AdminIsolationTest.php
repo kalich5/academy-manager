@@ -219,12 +219,15 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 	}
 
 	public function test_pwa_texts_are_public_and_translated(): void {
+		// A Czech teacher request first: its translations must not win over the requested language.
+		$this->assertSame( 200, $this->call( 'GET', '/me/students', $this->anna )->get_status() );
 		$response = $this->call( 'GET', '/i18n/pl_PL' );
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertSame( 'pl_PL', $response->get_data()['locale'] );
 		$this->assertSame( 'Logowanie', $response->get_data()['strings']['login_title'] );
 
 		$this->assertSame( 'cs_CZ', $this->call( 'GET', '/i18n/xx_XX' )->get_data()['locale'] );
+		$this->assertSame( 'Sign in', $this->call( 'GET', '/i18n/en_US' )->get_data()['strings']['login_title'] );
 		// The site's own translations are back afterwards.
 		$this->assertSame( 'Sign in', __( 'Sign in', 'academy-manager' ) );
 	}
