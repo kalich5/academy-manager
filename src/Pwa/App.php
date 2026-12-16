@@ -89,7 +89,7 @@ final class App {
 		} elseif ( 'sw' === $part ) {
 			header( 'Content-Type: text/javascript; charset=utf-8' );
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPress.Security.EscapeOutput.OutputNotEscaped -- static file shipped with the plugin.
-			echo str_replace( '__VERSION__', esc_js( ACADEMY_MANAGER_VERSION ), file_get_contents( $dir . 'sw.js' ) );
+			echo str_replace( '__VERSION__', esc_js( self::asset_version() ), file_get_contents( $dir . 'sw.js' ) );
 		} else {
 			header( 'Content-Type: text/html; charset=utf-8' );
 			$config = self::config();
@@ -121,7 +121,7 @@ final class App {
 			'locales'  => $locales,
 			'fallback' => Settings::get( 'fallback_locale' ),
 			'sw'       => get_option( 'permalink_structure' ) ? self::url( 'sw.js' ) : '',
-			'version'  => ACADEMY_MANAGER_VERSION,
+			'version'  => self::asset_version(),
 		];
 	}
 
@@ -147,5 +147,13 @@ final class App {
 				],
 			],
 		];
+	}
+
+	/**
+	 * Plugin version plus asset change time: every app.js / app.css change gets a new URL and service worker cache.
+	 */
+	private static function asset_version(): string {
+		$dir = dirname( ACADEMY_MANAGER_FILE ) . '/assets/teacher/';
+		return ACADEMY_MANAGER_VERSION . '.' . max( (int) filemtime( $dir . 'app.js' ), (int) filemtime( $dir . 'app.css' ) );
 	}
 }

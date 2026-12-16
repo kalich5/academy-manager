@@ -169,6 +169,9 @@
 		return { badge: [ '', t( 'status_scheduled' ) ], canMark: false, current: false };
 	};
 
+	/** A request can only be filed for my own scheduled lesson that has not started yet. */
+	const canAsk = ( lesson ) => lesson.status === 'scheduled' && `${ lesson.date } ${ lesson.start_time }` > nowStamp();
+
 	const markButtons = ( lesson ) => `<div class="actions">
 		<button type="button" class="btn primary" data-taught="${ lesson.id }">${ esc( t( 'taught' ) ) }</button>
 		<a class="btn" href="#/absence/${ lesson.id }">${ esc( t( 'not_taught' ) ) }</a>
@@ -176,7 +179,7 @@
 
 	const lessonCard = ( lesson, { withButtons = true } = {} ) => {
 		const s = lessonState( lesson );
-		const tags = [ lesson.is_trial ? t( 'trial' ) : '', lesson.is_makeup ? t( 'makeup' ) : '' ].filter( Boolean ).join( ' · ' );
+		const tags = [ lesson.is_trial ? t( 'trial' ) : '', lesson.is_makeup ? t( 'makeup' ) : '', lesson.is_substitution ? t( 'nav_substitute' ) : '' ].filter( Boolean ).join( ' · ' );
 		return `<div class="card${ s.current ? ' current' : '' }">
 			<a class="row" href="#/lesson/${ lesson.id }" style="color:inherit;text-decoration:none">
 				<div>
@@ -311,8 +314,9 @@
 			<div class="card"><div class="time">${ esc( shortDate( previous.date ) ) }</div><div class="note-quote">${ esc( previous.body ) }</div></div>` : '' }
 			${ lesson.note ? `<h2 class="section-title">${ esc( t( 'this_lesson_note' ) ) }</h2><div class="card"><div class="note-quote">${ esc( lesson.note ) }</div></div>` : '' }
 			${ s.canMark ? markButtons( lesson ) : '' }
+			${ ( lesson.requests || [] ).some( ( r ) => r.status === 'requested' ) ? `<p class="hint center">${ esc( t( 'request_pending' ) ) }</p>` : '' }
 			<a class="btn small" href="#/notes/${ lesson.id }">${ esc( t( lesson.note ? 'edit_note' : 'add_note' ) ) }</a>
-			<a class="link" href="#/substitute">${ esc( t( 'cannot_teach' ) ) }</a>
+			${ canAsk( lesson ) && ! ( lesson.requests || [] ).some( ( r ) => r.status === 'requested' ) ? `<a class="link" href="#/ask/${ lesson.id }">${ esc( t( 'cannot_teach' ) ) }</a>` : '' }
 		</div>${ nav( '' ) }` );
 		bindTaught();
 	};
@@ -472,7 +476,98 @@
 			<div class="card"><p class="hint" style="margin:0">${ esc( t( 'coming_soon' ) ) }</p></div>
 		</div>${ nav( active ) }` );
 	};
-	screens.substitute = comingSoon( 'substitute_title', 'substitute' );
+	const requestBadge = {
+		requested: 'orange',
+		approved: 'green',
+		rejected: 'red',
+		cancelled: '',
+	};
+
+	screens.substitute = async () => {
+		loading();
+		const from = today();
+		const [ lessons, requests ] = await Promise.all( [ api( `/me/lessons?from=${ from }&to=${ addDays( from, 13 ) }` ), api( '/me/requests' ) ] );
+		const pending = requests.filter( ( r ) => r.status === 'requested' && r.lesson ).map( ( r ) => r.lesson.id );
+		const upcoming = lessons.filter( ( l ) => canAsk( l ) && ! pending.includes( l.id ) );
+		show( `<div class="screen with-nav">
+			<h1>${ esc( t( 'substitute_title' ) ) }</h1>
+			<h2 class="section-title">${ esc( t( 'upcoming_lessons' ) ) }</h2>
+			${ upcoming.length ? upcoming.map( ( l ) => `<a class="card" href="#/ask/${ l.id }"><div class="row">
+				<div><div class="time">${ esc( longDate( l.date ) ) } · ${ esc( l.start_time ) }–${ esc( l.end_time ) }</div><div class="name">${ esc( studentName( l.student ) ) }</div></div>
+				<span class="link">›</span></div></a>` ).join( '' ) : `<p class="empty">${ esc( t( 'no_upcoming' ) ) }</p>` }
+			<h2 class="section-title">${ esc( t( 'my_requests' ) ) }</h2>
+			${ requests.length ? requests.map( ( r ) => `<div class="card">
+				<div class="row">
+					<div>
+						<div class="time">${ esc( t( 'type_' + r.type ) ) }${ r.lesson ? ' · ' + esc( shortDate( r.lesson.date ) ) + ' ' + esc( r.lesson.start_time ) : '' }</div>
+						<div class="name">${ esc( r.lesson ? studentName( r.lesson.student ) : r.message ) }</div>
+					</div>
+					<span class="badge ${ requestBadge[ r.status ] }">${ esc( t( 'request_' + r.status ) ) }</span>
+				</div>
+				${ r.assigned ? `<div class="time">${ esc( t( 'substitute_by', r.assigned ) ) }</div>` : '' }
+				${ r.resolution_note ? `<div class="note-quote">${ esc( r.resolution_note ) }</div>` : '' }
+				${ r.status === 'requested' ? `<button type="button" class="btn small" data-withdraw="${ r.id }">${ esc( t( 'withdraw' ) ) }</button>` : '' }
+			</div>` ).join( '' ) : `<p class="empty">${ esc( t( 'no_requests' ) ) }</p>` }
+		</div>${ nav( 'substitute' ) }` );
+		root.querySelectorAll( '[data-withdraw]' ).forEach( ( b ) => b.addEventListener( 'click', () => guard( async () => {
+			b.disabled = true;
+			await api( `/me/requests/${ b.dataset.withdraw }/withdraw`, 'POST' );
+			render();
+		} ) ) );
+	};
+
+	screens.ask = async ( id ) => {
+		loading();
+		const [ lesson, colleagues ] = await Promise.all( [ api( `/me/lessons/${ id }` ), api( '/me/colleagues' ) ] );
+		show( `<form class="screen" id="ask" novalidate>
+			<button type="button" class="back" data-back>‹ ${ esc( t( 'back' ) ) }</button>
+			<h1>${ esc( t( 'substitute_title' ) ) }</h1>
+			<div class="eyebrow">${ esc( longDate( lesson.date ) ) } · ${ esc( lesson.start_time ) }–${ esc( lesson.end_time ) } · ${ esc( studentName( lesson.student ) ) }</div>
+			<label class="choice"><input type="radio" name="type" value="substitution" checked> ${ esc( t( 'find_substitute' ) ) }</label>
+			<label class="choice"><input type="radio" name="type" value="cancel_reschedule"> ${ esc( t( 'cancel_reschedule' ) ) }</label>
+			<div id="proposal">
+				<h2 class="section-title">${ esc( t( 'who_proposed' ) ) }</h2>
+				<div class="chips" style="margin-top:8px">
+					${ colleagues.map( ( c ) => `<button type="button" class="chip" data-colleague="${ c.id }" aria-pressed="false">${ esc( c.first_name ) }</button>` ).join( '' ) }
+					<button type="button" class="chip" data-colleague="0" aria-pressed="true">${ esc( t( 'dont_know' ) ) }</button>
+				</div>
+			</div>
+			<label class="field">${ esc( t( 'message_for_admin' ) ) }<textarea name="message" maxlength="2000"></textarea></label>
+			<button class="btn primary" type="submit">${ esc( t( 'send_request' ) ) }</button>
+			<p class="hint" id="ask-hint">${ esc( t( 'substitute_hint' ) ) }</p>
+		</form>` );
+		const form = root.querySelector( '#ask' );
+		let proposed = 0;
+		form.querySelectorAll( '[data-colleague]' ).forEach( ( chip ) => chip.addEventListener( 'click', () => {
+			proposed = Number( chip.dataset.colleague );
+			form.querySelectorAll( '[data-colleague]' ).forEach( ( c ) => c.setAttribute( 'aria-pressed', String( c === chip ) ) );
+		} ) );
+		form.querySelectorAll( 'input[name="type"]' ).forEach( ( radio ) => radio.addEventListener( 'change', () => {
+			const substitution = form.type.value === 'substitution';
+			form.querySelector( '#proposal' ).hidden = ! substitution;
+			form.querySelector( '#ask-hint' ).textContent = t( substitution ? 'substitute_hint' : 'reschedule_hint' );
+		} ) );
+		form.addEventListener( 'submit', ( event ) => {
+			event.preventDefault();
+			guard( async () => {
+				const button = form.querySelector( 'button[type="submit"]' );
+				button.disabled = true;
+				try {
+					const type = form.type.value;
+					await api( '/me/requests', 'POST', {
+						type,
+						lesson_id: Number( id ),
+						proposed_teacher_id: type === 'substitution' ? proposed : 0,
+						message: form.message.value,
+					} );
+					toast( t( 'request_sent' ) );
+					go( '#/substitute' );
+				} finally {
+					button.disabled = false;
+				}
+			} );
+		} );
+	};
 	screens.calendar = comingSoon( 'calendar_title', 'calendar' );
 
 	// ---------- router ----------

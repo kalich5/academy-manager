@@ -186,6 +186,78 @@ msgstr ""
 msgid "My calendar"
 msgstr ""
 
+msgid "Find a substitute"
+msgstr ""
+
+msgid "Cancel, make up another time"
+msgstr ""
+
+msgid "Whom do you suggest?"
+msgstr ""
+
+msgid "I don't know"
+msgstr ""
+
+msgid "Message for the admin"
+msgstr ""
+
+msgid "Send request"
+msgstr ""
+
+msgid "The admin must confirm the substitute. Until then the lesson stays yours."
+msgstr ""
+
+msgid "The admin cancels the lesson and arranges a makeup lesson with you."
+msgstr ""
+
+msgid "Request sent"
+msgstr ""
+
+msgid "My requests"
+msgstr ""
+
+msgid "Upcoming lessons"
+msgstr ""
+
+msgid "No requests yet."
+msgstr ""
+
+msgid "No upcoming lessons in the next two weeks."
+msgstr ""
+
+msgid "Waiting for the admin"
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Withdrawn"
+msgstr ""
+
+msgid "Cancel and make up"
+msgstr ""
+
+msgid "Lesson issue"
+msgstr ""
+
+msgid "Schedule change"
+msgstr ""
+
+msgid "Other request"
+msgstr ""
+
+msgid "Withdraw"
+msgstr ""
+
+msgid "Your request is waiting for the admin."
+msgstr ""
+
+msgid "Substitute: %s"
+msgstr ""
+
 msgid "This part is coming in the next version of the app."
 msgstr ""
 
@@ -231,16 +303,28 @@ msgstr ""
 msgid "Attendance can be entered once the lesson has started."
 msgstr ""
 
-msgid "Only a lesson that has not been processed yet can be moved."
+msgid "Only a lesson that did not take place can be made up."
 msgstr ""
 
-msgid "There is no teaching on this day."
+msgid "This lesson already has a makeup lesson."
 msgstr ""
 
 msgid "This time overlaps another lesson of the same teacher or student."
 msgstr ""
 
+msgid "There is no teaching on this day."
+msgstr ""
+
+msgid "This lesson has already been recorded or cancelled."
+msgstr ""
+
 msgid "This month is closed for payroll and can no longer be changed."
+msgstr ""
+
+msgid "There is already an open request for this lesson."
+msgstr ""
+
+msgid "This request has already been resolved."
 msgstr ""
 
 msgid "The student is not assigned to this teacher for the whole period."

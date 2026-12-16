@@ -7,7 +7,7 @@ Screen layout, visual style and texts: [docs/ux/](ux/README.md) (screens Prihlas
 ## Implemented (V1)
 
 - URL `/academy-manager/app/` (rewrite rule, `src/Pwa/App.php`); `manifest.webmanifest` and `sw.js` below it. With plain permalinks there is no service worker.
-- `assets/teacher/app.js`: vanilla JS, no build step, hash routes `#/today`, `#/week`, `#/lesson/{id}`, `#/absence/{id}`, `#/done/{id}`, `#/notes/{id}`, `#/profile`, `#/students`; Substitute and Calendar show "coming in the next version" until phase 6 / the ICS feed.
+- `assets/teacher/app.js`: vanilla JS, no build step, hash routes `#/today`, `#/week`, `#/lesson/{id}`, `#/absence/{id}`, `#/done/{id}`, `#/notes/{id}`, `#/profile`, `#/students`; `#/substitute` (upcoming lessons + my requests, withdraw) and `#/ask/{id}` (find a substitute with a proposed colleague, or cancel and make up later); Calendar shows "coming in the next version" until the ICS feed.
 - All texts come from PHP gettext (`src/Pwa/Strings.php`) via `GET /i18n/{locale}`. Before login the browser language picks the locale; after login the teacher's stored locale, changeable in Profile (`PATCH /me` `locale`). Dates use `Intl`.
 - Teacher REST responses (incl. error messages) use the teacher's locale. The plugin loads its own translation file for that locale (`Locales::use_for_plugin`) because `switch_to_locale()` refuses languages whose WordPress core pack is not installed on the site.
 - Translations: `languages/academy-manager-{cs_CZ,pl_PL,sk_SK,de_DE}.po`; `php bin/i18n.php pot` refreshes the template, `php bin/i18n.php compile` writes the `.l10n.php` files WordPress loads.

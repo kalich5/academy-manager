@@ -11,6 +11,7 @@ use AcademyManager\Repositories\AssignmentRepository;
 use AcademyManager\Repositories\CancellationReasonRepository;
 use AcademyManager\Repositories\GenerationIssueRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\RequestRepository;
 use AcademyManager\Repositories\NoTeachingDayRepository;
 use AcademyManager\Repositories\ScheduleRepository;
 use AcademyManager\Repositories\StudentRepository;
@@ -20,6 +21,7 @@ use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\GenerationService;
 use AcademyManager\Services\LessonService;
 use AcademyManager\Services\NoTeachingDayService;
+use AcademyManager\Services\RequestService;
 use AcademyManager\Services\ScheduleService;
 use AcademyManager\Services\StudentService;
 use AcademyManager\Services\TeacherService;
@@ -79,6 +81,10 @@ final class AdminController {
 				'POST' => 'create_lesson',
 			],
 			'/admin/lessons/(?P<id>\d+)'              => [ 'PATCH' => 'update_lesson' ],
+			'/admin/lessons/(?P<id>\d+)/makeup'       => [ 'POST' => 'create_makeup' ],
+			'/admin/requests'                         => [ 'GET' => 'list_requests' ],
+			'/admin/requests/(?P<id>\d+)/approve'     => [ 'POST' => 'approve_request' ],
+			'/admin/requests/(?P<id>\d+)/reject'      => [ 'POST' => 'reject_request' ],
 			'/admin/cancellation-reasons'             => [ 'GET' => 'list_reasons' ],
 			'/admin/cancellation-reasons/(?P<id>\d+)' => [ 'PATCH' => 'update_reason' ],
 		];
@@ -286,6 +292,46 @@ final class AdminController {
 	 */
 	public static function update_lesson( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		return self::respond( LessonService::admin_update( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * POST /admin/lessons/{id}/makeup: new lesson for one that did not take place (lesson_date, start_time, end_time, teacher_id).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_makeup( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( LessonService::create_makeup( (int) $request['id'], $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * GET /admin/requests?status=requested.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_requests( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$status = $request['status'] ? $request['status'] : null;
+		if ( null !== $status && ! in_array( $status, RequestService::STATUSES, true ) ) {
+			return Validate::invalid_input();
+		}
+		return new WP_REST_Response( RequestRepository::list( null, $status ) );
+	}
+
+	/**
+	 * POST /admin/requests/{id}/approve: teacher_id (substitute, default the proposed one), note.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function approve_request( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( RequestService::approve( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * POST /admin/requests/{id}/reject: note.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function reject_request( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( RequestService::reject( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
 	}
 
 	/**

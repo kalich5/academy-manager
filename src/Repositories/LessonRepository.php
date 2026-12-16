@@ -83,6 +83,18 @@ final class LessonRepository extends BaseRepository {
 	}
 
 	/**
+	 * The live (not cancelled) makeup of a lesson, if any.
+	 *
+	 * @param int $lesson_id Original lesson.
+	 * @return array<string,mixed>|null
+	 */
+	public static function makeup_of( int $lesson_id ): ?array {
+		global $wpdb;
+		$table = self::table();
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE replacement_for_lesson_id = %d AND status <> 'cancelled' LIMIT 1", $lesson_id ), ARRAY_A );
+	}
+
+	/**
 	 * Lessons a teacher teaches in [from, to], with student name and the teacher's own note.
 	 *
 	 * @param int    $teacher_id Actual teacher.

@@ -191,6 +191,78 @@ msgstr "Nemohu učit"
 msgid "My calendar"
 msgstr "Můj kalendář"
 
+msgid "Find a substitute"
+msgstr "Najít zástup"
+
+msgid "Cancel, make up another time"
+msgstr "Zrušit, nahradit jindy"
+
+msgid "Whom do you suggest?"
+msgstr "Koho navrhujete?"
+
+msgid "I don't know"
+msgstr "Nevím"
+
+msgid "Message for the admin"
+msgstr "Zpráva pro admina"
+
+msgid "Send request"
+msgstr "Odeslat žádost"
+
+msgid "The admin must confirm the substitute. Until then the lesson stays yours."
+msgstr "Zástup musí potvrdit admin. Do té doby lekce zůstává vaše."
+
+msgid "The admin cancels the lesson and arranges a makeup lesson with you."
+msgstr "Admin lekci zruší a domluví s vámi náhradní termín."
+
+msgid "Request sent"
+msgstr "Žádost odeslána"
+
+msgid "My requests"
+msgstr "Moje žádosti"
+
+msgid "Upcoming lessons"
+msgstr "Nejbližší lekce"
+
+msgid "No requests yet."
+msgstr "Zatím žádné žádosti."
+
+msgid "No upcoming lessons in the next two weeks."
+msgstr "V příštích dvou týdnech nemáte žádné lekce."
+
+msgid "Waiting for the admin"
+msgstr "Čeká na admina"
+
+msgid "Approved"
+msgstr "Schváleno"
+
+msgid "Rejected"
+msgstr "Zamítnuto"
+
+msgid "Withdrawn"
+msgstr "Staženo"
+
+msgid "Cancel and make up"
+msgstr "Zrušit a nahradit"
+
+msgid "Lesson issue"
+msgstr "Problém s lekcí"
+
+msgid "Schedule change"
+msgstr "Změna rozvrhu"
+
+msgid "Other request"
+msgstr "Jiná žádost"
+
+msgid "Withdraw"
+msgstr "Stáhnout"
+
+msgid "Your request is waiting for the admin."
+msgstr "Vaše žádost čeká na admina."
+
+msgid "Substitute: %s"
+msgstr "Zástup: %s"
+
 msgid "This part is coming in the next version of the app."
 msgstr "Tato část přijde v další verzi aplikace."
 
@@ -236,17 +308,29 @@ msgstr "Tato lekce byla zrušena."
 msgid "Attendance can be entered once the lesson has started."
 msgstr "Docházku lze zapsat, až lekce začne."
 
-msgid "Only a lesson that has not been processed yet can be moved."
-msgstr "Přesunout lze jen lekci, která ještě nebyla zpracována."
+msgid "Only a lesson that did not take place can be made up."
+msgstr "Nahradit lze jen lekci, která se nekonala."
 
-msgid "There is no teaching on this day."
-msgstr "V tento den se neučí."
+msgid "This lesson already has a makeup lesson."
+msgstr "Tato lekce už má náhradní lekci."
 
 msgid "This time overlaps another lesson of the same teacher or student."
 msgstr "Tento čas se překrývá s jinou lekcí stejného učitele nebo žáka."
 
+msgid "There is no teaching on this day."
+msgstr "V tento den se neučí."
+
+msgid "This lesson has already been recorded or cancelled."
+msgstr "Tato lekce už je zapsaná nebo zrušená."
+
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Tento měsíc je uzavřený pro výplaty a už ho nelze měnit."
+
+msgid "There is already an open request for this lesson."
+msgstr "K této lekci už existuje nevyřízená žádost."
+
+msgid "This request has already been resolved."
+msgstr "Tato žádost už byla vyřízena."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Žák není tomuto učiteli přiřazen po celé období."

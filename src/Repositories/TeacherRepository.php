@@ -22,6 +22,13 @@ final class TeacherRepository extends BaseRepository {
 	}
 
 	/**
+	 * Full table name (for joins).
+	 */
+	public static function table_name(): string {
+		return self::table();
+	}
+
+	/**
 	 * All teachers, active first, by name.
 	 *
 	 * @return array<int,array<string,mixed>>

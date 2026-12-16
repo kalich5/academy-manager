@@ -12,11 +12,13 @@ use AcademyManager\Locales;
 use AcademyManager\Pwa\Strings;
 use AcademyManager\Repositories\LessonNoteRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\RequestRepository;
 use AcademyManager\Repositories\TeacherRepository;
 use AcademyManager\Settings;
 use AcademyManager\Repositories\StudentRepository;
 use AcademyManager\Scheduling\Occurrences;
 use AcademyManager\Services\LessonService;
+use AcademyManager\Services\RequestService;
 use AcademyManager\Services\Validate;
 use AcademyManager\Services\TeacherService;
 use WP_Error;
@@ -47,7 +49,19 @@ final class TeacherController {
 			'/me/lessons/(?P<id>\d+)/attendance' => [ 'POST', 'attendance' ],
 			'/me/lessons/(?P<id>\d+)/note'       => [ 'PUT', 'note' ],
 			'/me/cancellation-reasons'           => [ 'GET', 'reasons' ],
+			'/me/colleagues'                     => [ 'GET', 'colleagues' ],
+			'/me/requests'                       => [ 'GET', 'requests' ],
+			'/me/requests/(?P<id>\d+)/withdraw'  => [ 'POST', 'withdraw_request' ],
 		];
+		register_rest_route(
+			Api::ROUTE_NAMESPACE,
+			'/me/requests',
+			[
+				'methods'             => 'POST',
+				'callback'            => [ self::class, 'create_request' ],
+				'permission_callback' => [ TeacherAuth::class, 'permission' ],
+			]
+		);
 		foreach ( $routes as $route => [ $method, $callback ] ) {
 			register_rest_route(
 				Api::ROUTE_NAMESPACE,
@@ -152,7 +166,10 @@ final class TeacherController {
 		foreach ( LessonRepository::for_teacher( $teacher_id, $lesson['lesson_date'], $lesson['lesson_date'] ) as $row ) {
 			if ( (int) $row['id'] === (int) $lesson['id'] ) {
 				return new WP_REST_Response(
-					self::lesson_fields( $row ) + [ 'previous_notes' => LessonNoteRepository::previous( $teacher_id, (int) $lesson['student_id'], $lesson['lesson_date'] ) ]
+					self::lesson_fields( $row ) + [
+						'previous_notes' => LessonNoteRepository::previous( $teacher_id, (int) $lesson['student_id'], $lesson['lesson_date'] ),
+						'requests'       => array_map( [ self::class, 'request_fields' ], RequestRepository::list( $teacher_id, null, (int) $lesson['id'] ) ),
+					]
 				);
 			}
 		}
@@ -207,22 +224,105 @@ final class TeacherController {
 	 */
 	private static function lesson_fields( array $row ): array {
 		return [
-			'id'         => (int) $row['id'],
-			'date'       => $row['lesson_date'],
-			'start_time' => substr( $row['start_time'], 0, 5 ),
-			'end_time'   => substr( $row['end_time'], 0, 5 ),
-			'minutes'    => Occurrences::minutes( $row['start_time'], $row['end_time'] ),
-			'status'     => $row['status'],
-			'reason'     => $row['reason_code'],
-			'is_makeup'  => (bool) (int) $row['is_makeup'],
-			'is_trial'   => (bool) (int) $row['is_trial'],
-			'student'    => [
+			'id'              => (int) $row['id'],
+			'date'            => $row['lesson_date'],
+			'start_time'      => substr( $row['start_time'], 0, 5 ),
+			'end_time'        => substr( $row['end_time'], 0, 5 ),
+			'minutes'         => Occurrences::minutes( $row['start_time'], $row['end_time'] ),
+			'status'          => $row['status'],
+			'reason'          => $row['reason_code'],
+			'is_makeup'       => (bool) (int) $row['is_makeup'],
+			'is_trial'        => (bool) (int) $row['is_trial'],
+			// The teacher teaches this lesson for a colleague (approved substitution).
+			'is_substitution' => (int) $row['scheduled_teacher_id'] !== (int) $row['actual_teacher_id'],
+			'student'         => [
 				'id'         => (int) $row['student_id'],
 				'first_name' => $row['first_name'],
 				'last_name'  => $row['last_name'],
 				'mode'       => $row['mode'],
 			],
-			'note'       => $row['note'] ?? '',
+			'note'            => $row['note'] ?? '',
+		];
+	}
+
+	/**
+	 * GET /me/colleagues: other active teachers, to propose a substitute (names only).
+	 */
+	public static function colleagues(): WP_REST_Response {
+		$me       = (int) TeacherAuth::teacher()['id'];
+		$teachers = array_filter( TeacherRepository::all(), static fn( array $t ): bool => (int) $t['is_active'] && (int) $t['id'] !== $me );
+		return new WP_REST_Response(
+			array_values(
+				array_map(
+					static fn( array $t ): array => [
+						'id'         => (int) $t['id'],
+						'first_name' => $t['first_name'],
+						'last_name'  => $t['last_name'],
+					],
+					$teachers
+				)
+			)
+		);
+	}
+
+	/**
+	 * GET /me/requests: my own requests, newest first.
+	 */
+	public static function requests(): WP_REST_Response {
+		return new WP_REST_Response( array_map( [ self::class, 'request_fields' ], RequestRepository::list( (int) TeacherAuth::teacher()['id'] ) ) );
+	}
+
+	/**
+	 * POST /me/requests: type, lesson_id, proposed_teacher_id, message.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_request( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$teacher_id = (int) TeacherAuth::teacher()['id'];
+		$id         = RequestService::create( $teacher_id, $request->get_params(), wp_date( 'Y-m-d H:i:s' ) );
+		if ( $id instanceof WP_Error ) {
+			return $id;
+		}
+		return new WP_REST_Response( self::request_fields( RequestRepository::list( $teacher_id )[0] ), 201 );
+	}
+
+	/**
+	 * POST /me/requests/{id}/withdraw.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function withdraw_request( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$result = RequestService::withdraw( (int) TeacherAuth::teacher()['id'], (int) $request['id'] );
+		return $result instanceof WP_Error ? $result : new WP_REST_Response( [ 'ok' => true ] );
+	}
+
+	/**
+	 * Request as the teacher sees it (no admin ids).
+	 *
+	 * @param array<string,mixed> $row RequestRepository::list() row.
+	 * @return array<string,mixed>
+	 */
+	private static function request_fields( array $row ): array {
+		$name = static fn( ?string $first, ?string $last ): ?string => null === $first ? null : trim( $first . ' ' . $last );
+		return [
+			'id'              => (int) $row['id'],
+			'type'            => $row['type'],
+			'status'          => $row['status'],
+			'message'         => (string) $row['message'],
+			'resolution_note' => (string) $row['resolution_note'],
+			'proposed'        => $name( $row['proposed_first_name'], $row['proposed_last_name'] ),
+			'assigned'        => $name( $row['assigned_first_name'], $row['assigned_last_name'] ),
+			'created_at'      => $row['created_at'],
+			'lesson'          => $row['lesson_id'] ? [
+				'id'         => (int) $row['lesson_id'],
+				'date'       => $row['lesson_date'],
+				'start_time' => substr( (string) $row['start_time'], 0, 5 ),
+				'end_time'   => substr( (string) $row['end_time'], 0, 5 ),
+				'student'    => [
+					'first_name' => $row['student_first_name'],
+					'last_name'  => $row['student_last_name'],
+				],
+			] : null,
 		];
 	}
 

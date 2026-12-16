@@ -12,7 +12,9 @@ use AcademyManager\REST\Api;
 use AcademyManager\REST\TeacherAuth;
 use AcademyManager\Repositories\LessonNoteRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\RequestRepository;
 use AcademyManager\Repositories\TeacherRepository;
+use AcademyManager\Services\RequestService;
 use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\LessonService;
 use AcademyManager\Services\StudentService;
@@ -155,6 +157,10 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			[ 'PATCH', "/admin/lessons/{$this->anna_lesson}" ],
 			[ 'GET', '/admin/cancellation-reasons' ],
 			[ 'PATCH', '/admin/cancellation-reasons/1' ],
+			[ 'POST', "/admin/lessons/{$this->anna_lesson}/makeup" ],
+			[ 'GET', '/admin/requests' ],
+			[ 'POST', '/admin/requests/1/approve' ],
+			[ 'POST', '/admin/requests/1/reject' ],
 		];
 		$params   = [
 			'teacher_id' => $this->anna,
@@ -288,5 +294,40 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			],
 			$data['previous_notes']
 		);
+	}
+
+	public function test_teacher_sees_and_withdraws_only_own_requests(): void {
+		$id = RequestService::create(
+			$this->anna,
+			[
+				'type'    => 'other',
+				'message' => 'Private matter',
+			],
+			wp_date( 'Y-m-d H:i:s' )
+		);
+		$this->assertSame( [], $this->call( 'GET', '/me/requests', $this->petr )->get_data() );
+		$this->assertSame( 404, $this->call( 'POST', "/me/requests/$id/withdraw", $this->petr )->get_status() );
+		$this->assertSame( 'requested', RequestRepository::find( $id )['status'] );
+
+		$mine = $this->call( 'GET', '/me/requests', $this->anna )->get_data();
+		$this->assertSame( [ $id ], array_column( $mine, 'id' ) );
+		$this->assertArrayNotHasKey( 'resolved_by', $mine[0] );
+	}
+
+	public function test_teacher_cannot_request_for_a_foreign_lesson_or_assign_the_substitute(): void {
+		$response = $this->call(
+			'POST',
+			'/me/requests',
+			$this->petr,
+			[
+				'type'      => 'substitution',
+				'lesson_id' => $this->anna_lesson,
+			]
+		);
+		$this->assertSame( 404, $response->get_status() );
+
+		$colleagues = $this->call( 'GET', '/me/colleagues', $this->anna )->get_data();
+		$this->assertSame( [ $this->petr ], array_column( $colleagues, 'id' ) );
+		$this->assertSame( [ 'id', 'first_name', 'last_name' ], array_keys( $colleagues[0] ) );
 	}
 }

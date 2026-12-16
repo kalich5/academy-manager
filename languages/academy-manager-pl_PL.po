@@ -191,6 +191,78 @@ msgstr "Nie mogę uczyć"
 msgid "My calendar"
 msgstr "Mój kalendarz"
 
+msgid "Find a substitute"
+msgstr "Znajdź zastępstwo"
+
+msgid "Cancel, make up another time"
+msgstr "Odwołaj, odrób w innym terminie"
+
+msgid "Whom do you suggest?"
+msgstr "Kogo proponujesz?"
+
+msgid "I don't know"
+msgstr "Nie wiem"
+
+msgid "Message for the admin"
+msgstr "Wiadomość dla administratora"
+
+msgid "Send request"
+msgstr "Wyślij prośbę"
+
+msgid "The admin must confirm the substitute. Until then the lesson stays yours."
+msgstr "Zastępstwo musi potwierdzić administrator. Do tego czasu lekcja pozostaje Twoja."
+
+msgid "The admin cancels the lesson and arranges a makeup lesson with you."
+msgstr "Administrator odwoła lekcję i ustali z Tobą termin zastępczy."
+
+msgid "Request sent"
+msgstr "Prośba wysłana"
+
+msgid "My requests"
+msgstr "Moje prośby"
+
+msgid "Upcoming lessons"
+msgstr "Najbliższe lekcje"
+
+msgid "No requests yet."
+msgstr "Na razie brak próśb."
+
+msgid "No upcoming lessons in the next two weeks."
+msgstr "W najbliższych dwóch tygodniach nie masz lekcji."
+
+msgid "Waiting for the admin"
+msgstr "Czeka na administratora"
+
+msgid "Approved"
+msgstr "Zatwierdzone"
+
+msgid "Rejected"
+msgstr "Odrzucone"
+
+msgid "Withdrawn"
+msgstr "Wycofane"
+
+msgid "Cancel and make up"
+msgstr "Odwołaj i odrób"
+
+msgid "Lesson issue"
+msgstr "Problem z lekcją"
+
+msgid "Schedule change"
+msgstr "Zmiana planu"
+
+msgid "Other request"
+msgstr "Inna prośba"
+
+msgid "Withdraw"
+msgstr "Wycofaj"
+
+msgid "Your request is waiting for the admin."
+msgstr "Twoja prośba czeka na administratora."
+
+msgid "Substitute: %s"
+msgstr "Zastępstwo: %s"
+
 msgid "This part is coming in the next version of the app."
 msgstr "Ta część pojawi się w kolejnej wersji aplikacji."
 
@@ -236,17 +308,29 @@ msgstr "Ta lekcja została odwołana."
 msgid "Attendance can be entered once the lesson has started."
 msgstr "Obecność można wpisać dopiero po rozpoczęciu lekcji."
 
-msgid "Only a lesson that has not been processed yet can be moved."
-msgstr "Przenieść można tylko lekcję, która nie została jeszcze rozliczona."
+msgid "Only a lesson that did not take place can be made up."
+msgstr "Można odrobić tylko lekcję, która się nie odbyła."
 
-msgid "There is no teaching on this day."
-msgstr "W tym dniu nie ma zajęć."
+msgid "This lesson already has a makeup lesson."
+msgstr "Ta lekcja ma już lekcję zastępczą."
 
 msgid "This time overlaps another lesson of the same teacher or student."
 msgstr "Ten termin nakłada się na inną lekcję tego samego nauczyciela lub ucznia."
 
+msgid "There is no teaching on this day."
+msgstr "W tym dniu nie ma zajęć."
+
+msgid "This lesson has already been recorded or cancelled."
+msgstr "Ta lekcja jest już wpisana lub odwołana."
+
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Ten miesiąc jest zamknięty do rozliczeń i nie można go już zmieniać."
+
+msgid "There is already an open request for this lesson."
+msgstr "Dla tej lekcji istnieje już otwarta prośba."
+
+msgid "This request has already been resolved."
+msgstr "Ta prośba została już rozpatrzona."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Uczeń nie jest przypisany do tego nauczyciela na cały okres."

@@ -75,8 +75,9 @@ final class LessonService {
 	 *
 	 * @param array<string,mixed> $data     teacher_id, student_id, lesson_date, start_time, end_time, is_trial.
 	 * @param int                 $admin_id Acting WP user.
+	 * @param array<string,mixed> $extra    Trusted columns set by code (makeup link).
 	 */
-	public static function create( array $data, int $admin_id ): int|WP_Error {
+	public static function create( array $data, int $admin_id, array $extra = [] ): int|WP_Error {
 		$teacher_id = (int) ( $data['teacher_id'] ?? 0 );
 		$student_id = (int) ( $data['student_id'] ?? 0 );
 		if ( ! TeacherRepository::find( $teacher_id ) || ! StudentRepository::find( $student_id ) ) {
@@ -94,9 +95,92 @@ final class LessonService {
 			'payroll_status'       => 'pending',
 			'is_trial'             => rest_sanitize_boolean( $data['is_trial'] ?? false ) ? 1 : 0,
 		];
+		$row = $extra + $row;
 		$id  = LessonRepository::insert_row( $row );
 		AuditLog::record( 'admin', $admin_id, 'lesson_created', 'lesson', $id, $row );
 		return $id;
+	}
+
+	/**
+	 * Admin creates the makeup for a lesson that did not take place. The original stays untouched in history.
+	 *
+	 * @param int                 $original_id Lesson that did not take place.
+	 * @param array<string,mixed> $data        lesson_date, start_time, end_time; teacher_id (default: the original's teacher).
+	 * @param int                 $admin_id    Acting WP user.
+	 */
+	public static function create_makeup( int $original_id, array $data, int $admin_id ): int|WP_Error {
+		$original = LessonRepository::find( $original_id );
+		if ( ! $original ) {
+			return Validate::not_found();
+		}
+		if ( ! in_array( $original['status'], [ 'not_attended', 'cancelled' ], true ) ) {
+			return self::conflict( 'am_makeup_not_needed', __( 'Only a lesson that did not take place can be made up.', 'academy-manager' ) );
+		}
+		if ( LessonRepository::makeup_of( $original_id ) ) {
+			return self::conflict( 'am_makeup_exists', __( 'This lesson already has a makeup lesson.', 'academy-manager' ) );
+		}
+		$data = [
+			'teacher_id' => (int) ( $data['teacher_id'] ?? $original['actual_teacher_id'] ),
+			'student_id' => (int) $original['student_id'],
+		] + $data;
+		return self::create(
+			$data,
+			$admin_id,
+			[
+				'is_makeup'                 => 1,
+				'is_trial'                  => 0,
+				'replacement_for_lesson_id' => $original_id,
+			]
+		);
+	}
+
+	/**
+	 * Admin hands a scheduled lesson to a substitute (only an approved request does this, MASTER.md).
+	 *
+	 * @param int $lesson_id     Lesson.
+	 * @param int $substitute_id Teacher who will teach it.
+	 * @param int $admin_id      Acting WP user.
+	 */
+	public static function substitute( int $lesson_id, int $substitute_id, int $admin_id ): true|WP_Error {
+		$lesson     = LessonRepository::find( $lesson_id );
+		$substitute = TeacherRepository::find( $substitute_id );
+		if ( ! $lesson ) {
+			return Validate::not_found();
+		}
+		if ( ! $substitute || ! (int) $substitute['is_active'] || (int) $lesson['actual_teacher_id'] === $substitute_id ) {
+			return Validate::invalid_input();
+		}
+		if ( 'scheduled' !== $lesson['status'] ) {
+			return self::processed();
+		}
+		if ( PayrollPeriodRepository::is_locked( $lesson['lesson_date'] ) ) {
+			return self::locked();
+		}
+		$collision = LessonRepository::collision( $substitute_id, (int) $lesson['student_id'], $lesson['lesson_date'], $lesson['start_time'], $lesson['end_time'], $lesson_id );
+		if ( $collision ) {
+			return new WP_Error(
+				'am_lesson_collision',
+				__( 'This time overlaps another lesson of the same teacher or student.', 'academy-manager' ),
+				[
+					'status'    => 409,
+					'lesson_id' => (int) $collision['id'],
+				]
+			);
+		}
+		$new = [ 'actual_teacher_id' => $substitute_id ];
+		LessonRepository::update( $lesson_id, $new + [ 'ics_sequence' => (int) $lesson['ics_sequence'] + 1 ] );
+		AuditLog::record(
+			'admin',
+			$admin_id,
+			'lesson_substituted',
+			'lesson',
+			$lesson_id,
+			[
+				'old' => array_intersect_key( $lesson, $new ),
+				'new' => $new,
+			]
+		);
+		return true;
 	}
 
 	/**
@@ -236,7 +320,7 @@ final class LessonService {
 	 */
 	private static function move( array $lesson, array $move, int $admin_id ): ?WP_Error {
 		if ( 'scheduled' !== $lesson['status'] ) {
-			return self::conflict( 'am_lesson_processed', __( 'Only a lesson that has not been processed yet can be moved.', 'academy-manager' ) );
+			return self::processed();
 		}
 		if ( PayrollPeriodRepository::is_locked( $lesson['lesson_date'] ) ) {
 			return self::locked();
@@ -299,6 +383,13 @@ final class LessonService {
 	}
 
 	/**
+	 * 409 for a lesson that is already recorded or cancelled.
+	 */
+	public static function processed(): WP_Error {
+		return self::conflict( 'am_lesson_processed', __( 'This lesson has already been recorded or cancelled.', 'academy-manager' ) );
+	}
+
+	/**
 	 * 409 for a locked payroll month.
 	 */
 	private static function locked(): WP_Error {
@@ -311,7 +402,7 @@ final class LessonService {
 	 * @param string $code    Error code.
 	 * @param string $message Message.
 	 */
-	private static function conflict( string $code, string $message ): WP_Error {
+	public static function conflict( string $code, string $message ): WP_Error {
 		return new WP_Error( $code, $message, [ 'status' => 409 ] );
 	}
 }

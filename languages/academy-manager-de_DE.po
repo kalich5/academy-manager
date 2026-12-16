@@ -191,6 +191,78 @@ msgstr "Ich kann nicht unterrichten"
 msgid "My calendar"
 msgstr "Mein Kalender"
 
+msgid "Find a substitute"
+msgstr "Vertretung finden"
+
+msgid "Cancel, make up another time"
+msgstr "Absagen, später nachholen"
+
+msgid "Whom do you suggest?"
+msgstr "Wen schlagen Sie vor?"
+
+msgid "I don't know"
+msgstr "Weiß nicht"
+
+msgid "Message for the admin"
+msgstr "Nachricht an den Admin"
+
+msgid "Send request"
+msgstr "Anfrage senden"
+
+msgid "The admin must confirm the substitute. Until then the lesson stays yours."
+msgstr "Die Vertretung muss der Admin bestätigen. Bis dahin bleibt die Stunde Ihre."
+
+msgid "The admin cancels the lesson and arranges a makeup lesson with you."
+msgstr "Der Admin sagt die Stunde ab und vereinbart mit Ihnen einen Nachholtermin."
+
+msgid "Request sent"
+msgstr "Anfrage gesendet"
+
+msgid "My requests"
+msgstr "Meine Anfragen"
+
+msgid "Upcoming lessons"
+msgstr "Nächste Stunden"
+
+msgid "No requests yet."
+msgstr "Noch keine Anfragen."
+
+msgid "No upcoming lessons in the next two weeks."
+msgstr "In den nächsten zwei Wochen haben Sie keine Stunden."
+
+msgid "Waiting for the admin"
+msgstr "Wartet auf den Admin"
+
+msgid "Approved"
+msgstr "Genehmigt"
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Withdrawn"
+msgstr "Zurückgezogen"
+
+msgid "Cancel and make up"
+msgstr "Absagen und nachholen"
+
+msgid "Lesson issue"
+msgstr "Problem mit einer Stunde"
+
+msgid "Schedule change"
+msgstr "Stundenplanänderung"
+
+msgid "Other request"
+msgstr "Andere Anfrage"
+
+msgid "Withdraw"
+msgstr "Zurückziehen"
+
+msgid "Your request is waiting for the admin."
+msgstr "Ihre Anfrage wartet auf den Admin."
+
+msgid "Substitute: %s"
+msgstr "Vertretung: %s"
+
 msgid "This part is coming in the next version of the app."
 msgstr "Dieser Teil kommt in der nächsten Version der App."
 
@@ -236,17 +308,29 @@ msgstr "Diese Stunde wurde abgesagt."
 msgid "Attendance can be entered once the lesson has started."
 msgstr "Die Anwesenheit kann erst nach Beginn der Stunde eingetragen werden."
 
-msgid "Only a lesson that has not been processed yet can be moved."
-msgstr "Nur eine noch nicht bearbeitete Stunde kann verschoben werden."
+msgid "Only a lesson that did not take place can be made up."
+msgstr "Nachgeholt werden kann nur eine Stunde, die nicht stattgefunden hat."
 
-msgid "There is no teaching on this day."
-msgstr "An diesem Tag findet kein Unterricht statt."
+msgid "This lesson already has a makeup lesson."
+msgstr "Für diese Stunde gibt es bereits eine Nachholstunde."
 
 msgid "This time overlaps another lesson of the same teacher or student."
 msgstr "Diese Zeit überschneidet sich mit einer anderen Stunde derselben Lehrkraft oder desselben Schülers."
 
+msgid "There is no teaching on this day."
+msgstr "An diesem Tag findet kein Unterricht statt."
+
+msgid "This lesson has already been recorded or cancelled."
+msgstr "Diese Stunde ist bereits eingetragen oder abgesagt."
+
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Dieser Monat ist für die Abrechnung abgeschlossen und kann nicht mehr geändert werden."
+
+msgid "There is already an open request for this lesson."
+msgstr "Für diese Stunde gibt es bereits eine offene Anfrage."
+
+msgid "This request has already been resolved."
+msgstr "Diese Anfrage wurde bereits bearbeitet."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Der Schüler ist dieser Lehrkraft nicht für den gesamten Zeitraum zugewiesen."
