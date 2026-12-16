@@ -21,4 +21,5 @@ const ACADEMY_MANAGER_FILE    = __FILE__;
 require __DIR__ . '/src/autoload.php';
 
 register_activation_hook( __FILE__, [ AcademyManager\Database\Migrator::class, 'migrate' ] );
+register_deactivation_hook( __FILE__, [ AcademyManager\Services\GenerationService::class, 'unschedule' ] );
 add_action( 'plugins_loaded', [ AcademyManager\Plugin::class, 'boot' ] );

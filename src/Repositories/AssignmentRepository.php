@@ -49,6 +49,30 @@ final class AssignmentRepository extends BaseRepository {
 	}
 
 	/**
+	 * Whether one assignment of the pair covers the whole period.
+	 *
+	 * @param int         $teacher_id Teacher id.
+	 * @param int         $student_id Student id.
+	 * @param string      $from       Y-m-d.
+	 * @param string|null $to         Y-m-d or null (open).
+	 */
+	public static function covers( int $teacher_id, int $student_id, string $from, ?string $to ): bool {
+		global $wpdb;
+		$table = self::table();
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from code.
+				"SELECT COUNT(*) FROM $table WHERE teacher_id = %d AND student_id = %d
+				AND valid_from <= %s AND COALESCE( valid_to, '9999-12-31' ) >= %s",
+				$teacher_id,
+				$student_id,
+				$from,
+				$to ?? '9999-12-31'
+			)
+		);
+	}
+
+	/**
 	 * Whether another assignment of the same teacher and student overlaps the period.
 	 *
 	 * @param int         $teacher_id Teacher id.

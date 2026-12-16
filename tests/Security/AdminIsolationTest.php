@@ -125,6 +125,14 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			[ 'GET', '/admin/assignments' ],
 			[ 'POST', '/admin/assignments' ],
 			[ 'PATCH', '/admin/assignments/1' ],
+			[ 'GET', '/admin/schedules' ],
+			[ 'POST', '/admin/schedules' ],
+			[ 'PATCH', '/admin/schedules/1' ],
+			[ 'GET', '/admin/no-teaching-days' ],
+			[ 'POST', '/admin/no-teaching-days' ],
+			[ 'DELETE', '/admin/no-teaching-days/1' ],
+			[ 'POST', '/admin/generation/run' ],
+			[ 'GET', '/admin/generation-issues' ],
 		];
 		$params   = [
 			'teacher_id' => $this->anna,

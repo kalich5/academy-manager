@@ -8,11 +8,20 @@
 namespace AcademyManager\REST;
 
 use AcademyManager\Repositories\AssignmentRepository;
+use AcademyManager\Repositories\GenerationIssueRepository;
+use AcademyManager\Repositories\NoTeachingDayRepository;
+use AcademyManager\Repositories\ScheduleRepository;
 use AcademyManager\Repositories\StudentRepository;
 use AcademyManager\Repositories\TeacherRepository;
+use AcademyManager\Scheduling\Occurrences;
 use AcademyManager\Services\AssignmentService;
+use AcademyManager\Services\GenerationService;
+use AcademyManager\Services\NoTeachingDayService;
+use AcademyManager\Services\ScheduleService;
 use AcademyManager\Services\StudentService;
 use AcademyManager\Services\TeacherService;
+use AcademyManager\Services\Validate;
+use AcademyManager\Settings;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -50,6 +59,18 @@ final class AdminController {
 				'POST' => 'create_assignment',
 			],
 			'/admin/assignments/(?P<id>\d+)'       => [ 'PATCH' => 'update_assignment' ],
+			'/admin/schedules'                     => [
+				'GET'  => 'list_schedules',
+				'POST' => 'create_schedule',
+			],
+			'/admin/schedules/(?P<id>\d+)'         => [ 'PATCH' => 'update_schedule' ],
+			'/admin/no-teaching-days'              => [
+				'GET'  => 'list_no_teaching_days',
+				'POST' => 'create_no_teaching_day',
+			],
+			'/admin/no-teaching-days/(?P<id>\d+)'  => [ 'DELETE' => 'delete_no_teaching_day' ],
+			'/admin/generation/run'                => [ 'POST' => 'run_generation' ],
+			'/admin/generation-issues'             => [ 'GET' => 'list_generation_issues' ],
 		];
 		foreach ( $routes as $route => $methods ) {
 			$endpoints = [];
@@ -149,6 +170,79 @@ final class AdminController {
 	 */
 	public static function update_assignment( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		return self::respond( AssignmentService::set_end( (int) $request['id'], $request['valid_to'], get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/schedules?teacher_id=.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_schedules( WP_REST_Request $request ): WP_REST_Response {
+		$teacher_id = $request['teacher_id'] ? (int) $request['teacher_id'] : null;
+		return new WP_REST_Response( ScheduleRepository::all( $teacher_id ) );
+	}
+
+	/**
+	 * POST /admin/schedules.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_schedule( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( ScheduleService::create( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * PATCH /admin/schedules/{id} (valid_to, is_active; time changes = end + new rule).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_schedule( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( ScheduleService::update( (int) $request['id'], $request->get_params(), get_current_user_id(), wp_date( 'Y-m-d' ) ) );
+	}
+
+	/**
+	 * GET /admin/no-teaching-days?from=&to= (default: the generation horizon).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_no_teaching_days( WP_REST_Request $request ): WP_REST_Response {
+		$today = wp_date( 'Y-m-d' );
+		$from  = Validate::date( $request['from'] ) ?? $today;
+		$to    = Validate::date( $request['to'] ) ?? Occurrences::horizon_end( $today, (int) Settings::get( 'generation_horizon_months' ) );
+		return new WP_REST_Response( NoTeachingDayRepository::between( Settings::get( 'region_code' ), $from, $to ) );
+	}
+
+	/**
+	 * POST /admin/no-teaching-days.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_no_teaching_day( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( NoTeachingDayService::create( $request->get_params(), get_current_user_id(), wp_date( 'Y-m-d' ) ), 201 );
+	}
+
+	/**
+	 * DELETE /admin/no-teaching-days/{id}.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function delete_no_teaching_day( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( NoTeachingDayService::delete( (int) $request['id'], get_current_user_id() ) );
+	}
+
+	/**
+	 * POST /admin/generation/run ("Run now"; WP-Cron may not be reliable on the host).
+	 */
+	public static function run_generation(): WP_REST_Response|WP_Error {
+		$result = GenerationService::run( wp_date( 'Y-m-d' ), (int) Settings::get( 'generation_horizon_months' ), 'admin', get_current_user_id() );
+		return $result instanceof WP_Error ? $result : new WP_REST_Response( $result );
+	}
+
+	/**
+	 * GET /admin/generation-issues: occurrences skipped because of a collision.
+	 */
+	public static function list_generation_issues(): WP_REST_Response {
+		return new WP_REST_Response( GenerationIssueRepository::open() );
 	}
 
 	/**

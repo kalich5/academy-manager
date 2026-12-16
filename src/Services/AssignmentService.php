@@ -28,7 +28,7 @@ final class AssignmentService {
 		$teacher_id = (int) ( $data['teacher_id'] ?? 0 );
 		$student_id = (int) ( $data['student_id'] ?? 0 );
 		$from       = Validate::date( $data['valid_from'] ?? null );
-		$to         = self::optional_date( $data['valid_to'] ?? null );
+		$to         = Validate::optional_date( $data['valid_to'] ?? null );
 		if ( ! TeacherRepository::find( $teacher_id ) || ! StudentRepository::find( $student_id ) || ! $from || false === $to || ( $to && $to < $from ) ) {
 			return Validate::invalid_input();
 		}
@@ -73,7 +73,7 @@ final class AssignmentService {
 		if ( ! $assignment ) {
 			return Validate::not_found();
 		}
-		$to = self::optional_date( $valid_to );
+		$to = Validate::optional_date( $valid_to );
 		if ( false === $to || ( $to && $to < $assignment['valid_from'] ) ) {
 			return Validate::invalid_input();
 		}
@@ -93,18 +93,6 @@ final class AssignmentService {
 			]
 		);
 		return true;
-	}
-
-	/**
-	 * Null for empty input, the date when valid, false when invalid.
-	 *
-	 * @param mixed $value Input.
-	 */
-	private static function optional_date( mixed $value ): string|null|false {
-		if ( null === $value || '' === $value ) {
-			return null;
-		}
-		return Validate::date( $value ) ?? false;
 	}
 
 	/**

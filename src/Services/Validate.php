@@ -62,6 +62,29 @@ final class Validate {
 	}
 
 	/**
+	 * Optional date: null for empty input, the date when valid, false when invalid.
+	 *
+	 * @param mixed $value Input.
+	 */
+	public static function optional_date( mixed $value ): string|null|false {
+		if ( null === $value || '' === $value ) {
+			return null;
+		}
+		return self::date( $value ) ?? false;
+	}
+
+	/**
+	 * Local wall-clock time "H:i" or "H:i:s", normalized to H:i:s.
+	 *
+	 * @param mixed $value Input.
+	 */
+	public static function time( mixed $value ): ?string {
+		return is_string( $value ) && preg_match( '/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', $value )
+			? substr( $value . ':00', 0, 8 )
+			: null;
+	}
+
+	/**
 	 * 400 error for input that failed validation.
 	 */
 	public static function invalid_input(): \WP_Error {
