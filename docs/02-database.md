@@ -54,7 +54,13 @@ No e-mail in V1 (minimum data). Add it when e-mail notifications are built.
 
 ### students
 `id, first_name, last_name, mode (school_studio|home), is_active, created_at, updated_at`
-Mode decides the makeup rules (MASTER.md "Decisions from the UX handoff"). Semesters, continuing students and prepaid lessons get their tables in the phase that uses them.
+Mode decides the makeup rules (MASTER.md "Decisions from the UX handoff"). Semesters and prepaid lessons: see `semesters` and `student_packages` below (migration v3).
+
+### semesters
+`id, school_year (e.g. 2026/27), name, date_from, date_to, created_at, updated_at`. Entered by the admin each school year; never overlap.
+
+### student_packages
+`id, student_id, semester_id NULL, lessons_total, date_from, date_to NULL, note, created_at`. A prepaid package: per semester (school/studio, which also confirms the student continues) or a number of lessons from a date (home). Remaining = total minus taught lessons and paid (forfeited) absences in the package range; nothing is stored per lesson.
 
 ### teacher_assignments
 `id, teacher_id, student_id, valid_from DATE, valid_to DATE NULL, created_by (WP user id), created_at`

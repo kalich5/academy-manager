@@ -85,6 +85,41 @@ final class Validate {
 	}
 
 	/**
+	 * Money in minor units (e.g. rappen): a whole number 0..10 000 000, as int or digit string.
+	 *
+	 * @param mixed $value Input.
+	 */
+	public static function minor( mixed $value ): ?int {
+		if ( is_string( $value ) && preg_match( '/^\d{1,8}$/', $value ) ) {
+			$value = (int) $value;
+		}
+		return is_int( $value ) && $value >= 0 && $value <= 10000000 ? $value : null;
+	}
+
+	/**
+	 * Month "YYYY-MM".
+	 *
+	 * @param mixed $value Input.
+	 */
+	public static function month( mixed $value ): ?string {
+		return is_string( $value ) && preg_match( '/^\d{4}-(0[1-9]|1[0-2])$/', $value ) ? $value : null;
+	}
+
+	/**
+	 * Whole number in [min, max], as int or digit string.
+	 *
+	 * @param mixed $value Input.
+	 * @param int   $min   Lowest.
+	 * @param int   $max   Highest.
+	 */
+	public static function count( mixed $value, int $min, int $max ): ?int {
+		if ( is_string( $value ) && preg_match( '/^\d{1,6}$/', $value ) ) {
+			$value = (int) $value;
+		}
+		return is_int( $value ) && $value >= $min && $value <= $max ? $value : null;
+	}
+
+	/**
 	 * 400 error for input that failed validation.
 	 */
 	public static function invalid_input(): \WP_Error {

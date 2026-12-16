@@ -56,6 +56,34 @@ final class ScheduleRepository extends BaseRepository {
 	}
 
 	/**
+	 * Weekly lessons of a student in [from, to] (= makeups per semester): the most rules active on one day,
+	 * so a changed rule (old closed + new one) counts once.
+	 *
+	 * @param int    $student_id Student.
+	 * @param string $from       Y-m-d.
+	 * @param string $to         Y-m-d.
+	 */
+	public static function weekly_count( int $student_id, string $from, string $to ): int {
+		global $wpdb;
+		$table = self::table();
+		$rules = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT valid_from, COALESCE( valid_to, '9999-12-31' ) AS valid_to FROM $table WHERE student_id = %d AND is_active = 1 AND valid_from <= %s AND COALESCE( valid_to, '9999-12-31' ) >= %s",
+				$student_id,
+				$to,
+				$from
+			),
+			ARRAY_A
+		);
+		$max   = 0;
+		foreach ( array_unique( [ $from, ...array_column( $rules, 'valid_from' ) ] ) as $day ) {
+			$day = max( $day, $from );
+			$max = max( $max, count( array_filter( $rules, static fn( array $r ): bool => $r['valid_from'] <= $day && $r['valid_to'] >= $day ) ) );
+		}
+		return $max;
+	}
+
+	/**
 	 * First active rule of the same teacher or student that overlaps in weekday, time and validity.
 	 *
 	 * @param array<string,mixed> $rule       teacher_id, student_id, weekday, start_time, end_time, valid_from, valid_to.

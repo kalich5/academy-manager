@@ -263,6 +263,63 @@ msgstr "Ihre Anfrage wartet auf den Admin."
 msgid "Substitute: %s"
 msgstr "Vertretung: %s"
 
+msgid "My hours"
+msgstr "Meine Stunden"
+
+msgid "lessons"
+msgstr "Stunden"
+
+msgid "time"
+msgstr "Zeit"
+
+msgid "total"
+msgstr "gesamt"
+
+msgid "Total"
+msgstr "Gesamt"
+
+msgid "My rates:"
+msgstr "Meine Sätze:"
+
+msgid "Paid cancellation"
+msgstr "Bezahlte Absage"
+
+msgid "Substitute for %s"
+msgstr "Vertretung für %s"
+
+msgid "No recorded lessons this month."
+msgstr "Diesen Monat haben Sie noch keine eingetragenen Stunden."
+
+msgid "Previous month"
+msgstr "Vorheriger Monat"
+
+msgid "Next month"
+msgstr "Nächster Monat"
+
+msgid "Makeups this semester"
+msgstr "Nachholstunden im Semester"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s von %2$s genutzt"
+
+msgid "%1$s of %2$s, used up"
+msgstr "%1$s von %2$s, aufgebraucht"
+
+msgid "by agreement"
+msgstr "nach Absprache"
+
+msgid "Prepaid lessons"
+msgstr "Vorausbezahlte Stunden"
+
+msgid "%1$s of %2$s"
+msgstr "%1$s von %2$s"
+
+msgid "low"
+msgstr "wenig"
+
+msgid "Here you can check who still has a makeup lesson."
+msgstr "Hier sehen Sie, wem noch eine Nachholstunde zusteht."
+
 msgid "This part is coming in the next version of the app."
 msgstr "Dieser Teil kommt in der nächsten Version der App."
 
@@ -326,6 +383,15 @@ msgstr "Diese Stunde ist bereits eingetragen oder abgesagt."
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Dieser Monat ist für die Abrechnung abgeschlossen und kann nicht mehr geändert werden."
 
+msgid "A month can be closed only after it has ended."
+msgstr "Ein Monat kann erst nach seinem Ende abgeschlossen werden."
+
+msgid "The month still has unrecorded lessons, undecided absences or teachers without a rate."
+msgstr "Der Monat hat noch nicht eingetragene Stunden, offene Abwesenheiten oder Lehrkräfte ohne Satz."
+
+msgid "This month is not closed."
+msgstr "Dieser Monat ist nicht abgeschlossen."
+
 msgid "There is already an open request for this lesson."
 msgstr "Für diese Stunde gibt es bereits eine offene Anfrage."
 
@@ -334,6 +400,9 @@ msgstr "Diese Anfrage wurde bereits bearbeitet."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Der Schüler ist dieser Lehrkraft nicht für den gesamten Zeitraum zugewiesen."
+
+msgid "This semester overlaps another one."
+msgstr "Das Semester überschneidet sich mit einem anderen."
 
 msgid "This username is already taken."
 msgstr "Dieser Benutzername ist bereits vergeben."

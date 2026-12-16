@@ -263,6 +263,63 @@ msgstr "Twoja prośba czeka na administratora."
 msgid "Substitute: %s"
 msgstr "Zastępstwo: %s"
 
+msgid "My hours"
+msgstr "Moje godziny"
+
+msgid "lessons"
+msgstr "lekcji"
+
+msgid "time"
+msgstr "czas"
+
+msgid "total"
+msgstr "razem"
+
+msgid "Total"
+msgstr "Razem"
+
+msgid "My rates:"
+msgstr "Moje stawki:"
+
+msgid "Paid cancellation"
+msgstr "Płatne odwołanie"
+
+msgid "Substitute for %s"
+msgstr "Zastępstwo za %s"
+
+msgid "No recorded lessons this month."
+msgstr "W tym miesiącu nie masz jeszcze zapisanych lekcji."
+
+msgid "Previous month"
+msgstr "Poprzedni miesiąc"
+
+msgid "Next month"
+msgstr "Następny miesiąc"
+
+msgid "Makeups this semester"
+msgstr "Odrabianie w semestrze"
+
+msgid "%1$s of %2$s used"
+msgstr "wykorzystano %1$s z %2$s"
+
+msgid "%1$s of %2$s, used up"
+msgstr "%1$s z %2$s, wyczerpane"
+
+msgid "by agreement"
+msgstr "według ustaleń"
+
+msgid "Prepaid lessons"
+msgstr "Opłacone lekcje"
+
+msgid "%1$s of %2$s"
+msgstr "%1$s z %2$s"
+
+msgid "low"
+msgstr "mało"
+
+msgid "Here you can check who still has a makeup lesson."
+msgstr "Tutaj sprawdzisz, komu jeszcze przysługuje odrabianie."
+
 msgid "This part is coming in the next version of the app."
 msgstr "Ta część pojawi się w kolejnej wersji aplikacji."
 
@@ -326,6 +383,15 @@ msgstr "Ta lekcja jest już wpisana lub odwołana."
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Ten miesiąc jest zamknięty do rozliczeń i nie można go już zmieniać."
 
+msgid "A month can be closed only after it has ended."
+msgstr "Miesiąc można zamknąć dopiero po jego zakończeniu."
+
+msgid "The month still has unrecorded lessons, undecided absences or teachers without a rate."
+msgstr "W miesiącu są jeszcze niezapisane lekcje, nierozstrzygnięte nieobecności lub nauczyciele bez stawki."
+
+msgid "This month is not closed."
+msgstr "Ten miesiąc nie jest zamknięty."
+
 msgid "There is already an open request for this lesson."
 msgstr "Dla tej lekcji istnieje już otwarta prośba."
 
@@ -334,6 +400,9 @@ msgstr "Ta prośba została już rozpatrzona."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Uczeń nie jest przypisany do tego nauczyciela na cały okres."
+
+msgid "This semester overlaps another one."
+msgstr "Semestr nakłada się na inny."
 
 msgid "This username is already taken."
 msgstr "Ta nazwa użytkownika jest już zajęta."

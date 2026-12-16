@@ -161,6 +161,20 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			[ 'GET', '/admin/requests' ],
 			[ 'POST', '/admin/requests/1/approve' ],
 			[ 'POST', '/admin/requests/1/reject' ],
+			[ 'POST', "/admin/lessons/{$this->anna_lesson}/payroll" ],
+			[ 'GET', '/admin/rates' ],
+			[ 'GET', "/admin/teachers/{$this->anna}/rates" ],
+			[ 'POST', "/admin/teachers/{$this->anna}/rates" ],
+			[ 'GET', '/admin/semesters' ],
+			[ 'POST', '/admin/semesters' ],
+			[ 'GET', '/admin/students/status' ],
+			[ 'GET', "/admin/students/{$this->emma}/packages" ],
+			[ 'POST', "/admin/students/{$this->emma}/packages" ],
+			[ 'GET', '/admin/payroll/2026-11' ],
+			[ 'GET', "/admin/payroll/2026-11/teachers/{$this->anna}" ],
+			[ 'POST', '/admin/payroll/2026-11/close' ],
+			[ 'POST', '/admin/payroll/2026-11/unlock' ],
+			[ 'GET', '/admin/payroll/2026-11/export' ],
 		];
 		$params   = [
 			'teacher_id' => $this->anna,
@@ -184,6 +198,54 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 	public function test_editor_is_not_an_admin(): void {
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'editor' ] ) );
 		$this->assertSame( 403, $this->call( 'GET', '/admin/teachers' )->get_status() );
+	}
+
+	public function test_teacher_hours_show_only_own_lessons_and_rate(): void {
+		\AcademyManager\Services\RateService::create(
+			$this->anna,
+			[
+				'price_30_minor'    => 3000,
+				'price_45_minor'    => 4500,
+				'price_60_minor'    => 6000,
+				'price_trial_minor' => 2500,
+				'valid_from'        => '2020-01-01',
+			],
+			1
+		);
+		\AcademyManager\Repositories\LessonRepository::update(
+			$this->anna_lesson,
+			[
+				'status'         => 'completed',
+				'payroll_status' => 'payable',
+			]
+		);
+		$month = substr( wp_date( 'Y-m-d' ), 0, 7 );
+
+		$anna = $this->call(
+			'GET',
+			'/me/hours',
+			$this->anna,
+			[
+				'month'      => $month,
+				'teacher_id' => $this->petr,
+			]
+		)->get_data();
+		$this->assertCount( 1, $anna['lines'] );
+		$this->assertSame( 4500, $anna['amount_minor'] );
+		$this->assertSame( 4500, $anna['rate']['price_45_minor'] );
+
+		$petr = $this->call(
+			'GET',
+			'/me/hours',
+			$this->petr,
+			[
+				'month'      => $month,
+				'teacher_id' => $this->anna,
+			]
+		)->get_data();
+		$this->assertSame( [], $petr['lines'], 'never another teacher\'s lessons' );
+		$this->assertNull( $petr['rate'], 'never another teacher\'s rate' );
+		$this->assertSame( 400, $this->call( 'GET', '/me/hours', $this->anna, [ 'month' => '2026-13' ] )->get_status() );
 	}
 
 	public function test_teacher_sees_only_own_students_whatever_the_parameters(): void {

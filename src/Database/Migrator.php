@@ -15,7 +15,7 @@ final class Migrator {
 	/**
 	 * Bump when Schema changes or a data step is added.
 	 */
-	public const VERSION = 2;
+	public const VERSION = 3;
 
 	public const OPTION = 'academy_manager_db_version';
 

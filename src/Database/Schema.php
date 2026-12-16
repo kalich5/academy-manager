@@ -104,6 +104,27 @@ created_at datetime NOT NULL,
 PRIMARY KEY  (id),
 KEY teacher_valid (teacher_id,valid_from)',
 
+			'semesters'            => '
+school_year varchar(9) NOT NULL,
+name varchar(50) NOT NULL,
+date_from date NOT NULL,
+date_to date NOT NULL,
+created_at datetime NOT NULL,
+updated_at datetime NOT NULL,
+PRIMARY KEY  (id),
+KEY dates (date_from,date_to)',
+
+			'student_packages'     => '
+student_id bigint(20) unsigned NOT NULL,
+semester_id bigint(20) unsigned DEFAULT NULL,
+lessons_total smallint(5) unsigned NOT NULL,
+date_from date NOT NULL,
+date_to date DEFAULT NULL,
+note text DEFAULT NULL,
+created_at datetime NOT NULL,
+PRIMARY KEY  (id),
+KEY student_from (student_id,date_from)',
+
 			'schedules'            => '
 student_id bigint(20) unsigned NOT NULL,
 teacher_id bigint(20) unsigned NOT NULL,

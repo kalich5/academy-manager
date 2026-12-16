@@ -9,15 +9,18 @@ namespace AcademyManager\REST;
 
 use AcademyManager\Repositories\CancellationReasonRepository;
 use AcademyManager\Locales;
+use AcademyManager\Payroll\MakeupPolicy;
 use AcademyManager\Pwa\Strings;
 use AcademyManager\Repositories\LessonNoteRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\RateRepository;
 use AcademyManager\Repositories\RequestRepository;
 use AcademyManager\Repositories\TeacherRepository;
 use AcademyManager\Settings;
 use AcademyManager\Repositories\StudentRepository;
 use AcademyManager\Scheduling\Occurrences;
 use AcademyManager\Services\LessonService;
+use AcademyManager\Services\PayrollService;
 use AcademyManager\Services\RequestService;
 use AcademyManager\Services\Validate;
 use AcademyManager\Services\TeacherService;
@@ -52,6 +55,7 @@ final class TeacherController {
 			'/me/colleagues'                     => [ 'GET', 'colleagues' ],
 			'/me/requests'                       => [ 'GET', 'requests' ],
 			'/me/requests/(?P<id>\d+)/withdraw'  => [ 'POST', 'withdraw_request' ],
+			'/me/hours'                          => [ 'GET', 'hours' ],
 		];
 		register_rest_route(
 			Api::ROUTE_NAMESPACE,
@@ -338,9 +342,47 @@ final class TeacherController {
 					'first_name' => $student['first_name'],
 					'last_name'  => $student['last_name'],
 					'mode'       => $student['mode'],
+					'status'     => MakeupPolicy::student_status( $student, wp_date( 'Y-m-d' ) ),
 				],
 				$students
 			)
+		);
+	}
+
+	/**
+	 * GET /me/hours?month=YYYY-MM: own payable lessons with amounts and own rate (UX decision 1). Never anyone else's.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function hours( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = $request['month'] ? Validate::month( $request['month'] ) : wp_date( 'Y-m' );
+		if ( null === $month ) {
+			return Validate::invalid_input();
+		}
+		$teacher_id = (int) TeacherAuth::teacher()['id'];
+		$report     = PayrollService::lines( $month, $teacher_id );
+		$rate       = RateRepository::valid_on( $teacher_id, PayrollService::range( $month )[1] );
+		$lines      = array_values( array_filter( $report['lines'], static fn( array $l ): bool => $l['decided'] ) );
+		return new WP_REST_Response(
+			[
+				'month'        => $month,
+				'status'       => $report['status'],
+				'currency'     => $report['currency'],
+				'lines'        => array_map(
+					static fn( array $l ): array => [
+						'date'           => $l['date'],
+						'minutes'        => $l['minutes'],
+						'student'        => $l['student'],
+						'type'           => $l['type'],
+						'amount_minor'   => $l['amount_minor'],
+						'substitute_for' => $l['substitute_for'],
+					],
+					$lines
+				),
+				'minutes'      => array_sum( array_column( $lines, 'minutes' ) ),
+				'amount_minor' => array_sum( array_column( $lines, 'amount_minor' ) ),
+				'rate'         => $rate ? array_map( 'intval', array_intersect_key( $rate, array_flip( [ 'price_30_minor', 'price_45_minor', 'price_60_minor', 'price_trial_minor' ] ) ) ) : null,
+			]
 		);
 	}
 }

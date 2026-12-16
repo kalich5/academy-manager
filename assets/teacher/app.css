@@ -240,6 +240,8 @@ input:focus, textarea:focus, .btn:focus-visible, .choice:focus-within, a:focus-v
 }
 
 .week-nav { display: flex; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.stats .card { margin: 0; padding: 12px; text-align: center; }
 .week-nav button {
 	width: 44px;
 	height: 44px;

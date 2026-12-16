@@ -258,6 +258,63 @@ msgstr ""
 msgid "Substitute: %s"
 msgstr ""
 
+msgid "My hours"
+msgstr ""
+
+msgid "lessons"
+msgstr ""
+
+msgid "time"
+msgstr ""
+
+msgid "total"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "My rates:"
+msgstr ""
+
+msgid "Paid cancellation"
+msgstr ""
+
+msgid "Substitute for %s"
+msgstr ""
+
+msgid "No recorded lessons this month."
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Makeups this semester"
+msgstr ""
+
+msgid "%1$s of %2$s used"
+msgstr ""
+
+msgid "%1$s of %2$s, used up"
+msgstr ""
+
+msgid "by agreement"
+msgstr ""
+
+msgid "Prepaid lessons"
+msgstr ""
+
+msgid "%1$s of %2$s"
+msgstr ""
+
+msgid "low"
+msgstr ""
+
+msgid "Here you can check who still has a makeup lesson."
+msgstr ""
+
 msgid "This part is coming in the next version of the app."
 msgstr ""
 
@@ -321,6 +378,15 @@ msgstr ""
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr ""
 
+msgid "A month can be closed only after it has ended."
+msgstr ""
+
+msgid "The month still has unrecorded lessons, undecided absences or teachers without a rate."
+msgstr ""
+
+msgid "This month is not closed."
+msgstr ""
+
 msgid "There is already an open request for this lesson."
 msgstr ""
 
@@ -328,6 +394,9 @@ msgid "This request has already been resolved."
 msgstr ""
 
 msgid "The student is not assigned to this teacher for the whole period."
+msgstr ""
+
+msgid "This semester overlaps another one."
 msgstr ""
 
 msgid "This username is already taken."

@@ -16,7 +16,7 @@
 	const esc = ( value ) => String( value ?? '' ).replace( /[&<>"']/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ c ] ) );
 
 	const t = ( key, ...args ) => {
-		let text = state.strings[ key ] ?? key;
+		let text = ( state.strings[ key ] ?? key ).replace( /%(\d)\$s/g, ( m, n ) => String( args[ n - 1 ] ?? '' ) );
 		args.forEach( ( arg ) => {
 			text = text.replace( /%s/, arg );
 		} );
@@ -422,6 +422,7 @@
 			</div></div>
 			<h2 class="section-title">${ esc( t( 'app_language' ) ) }</h2>
 			<div class="chips">${ Object.entries( config.locales ).map( ( [ code, name ] ) => `<button type="button" class="chip" data-locale="${ esc( code ) }" aria-pressed="${ code === state.locale }" lang="${ esc( code.slice( 0, 2 ) ) }">${ esc( name ) }</button>` ).join( '' ) }</div>
+			<a class="card" href="#/hours"><div class="row"><div class="name" style="font-size:16px">${ esc( t( 'my_hours' ) ) }</div><span class="link">${ esc( t( 'open' ) ) } ›</span></div></a>
 			<a class="card" href="#/students"><div class="row"><div class="name" style="font-size:16px">${ esc( t( 'my_students' ) ) }</div><span class="link">${ esc( t( 'open' ) ) } ›</span></div></a>
 			<a class="card" href="#/calendar"><div class="row"><div class="name" style="font-size:16px">${ esc( t( 'calendar_title' ) ) }</div><span class="link">${ esc( t( 'open' ) ) } ›</span></div></a>
 			<form class="card" id="password" novalidate>
@@ -465,8 +466,17 @@
 		show( `<div class="screen with-nav">
 			<button type="button" class="back" data-back>‹ ${ esc( t( 'back' ) ) }</button>
 			<h1>${ esc( t( 'my_students' ) ) }</h1>
-			${ students.map( ( s ) => `<div class="card"><div class="row"><div class="name">${ esc( studentName( s ) ) }</div><span class="badge">${ esc( t( 'mode_' + s.mode ) ) }</span></div></div>` ).join( '' ) }
-			<p class="hint">${ esc( t( 'my_students_hint' ) ) }</p>
+			<p class="time">${ esc( t( 'makeups_semester' ) ) } · ${ esc( t( 'prepaid_lessons' ) ) }</p>
+			${ students.map( ( s ) => {
+				const m = s.status.makeups;
+				const p = s.status.prepaid;
+				const makeups = m ? t( m.exhausted ? 'makeups_exhausted' : 'makeups_used', m.used, m.total ) : t( 'by_agreement' );
+				return `<div class="card"><div class="row"><div class="name">${ esc( studentName( s ) ) }</div><span class="badge">${ esc( t( 'mode_' + s.mode ) ) }</span></div>
+					<div class="row"><span class="time">${ esc( t( 'makeups_semester' ) ) }</span><span class="${ m && m.exhausted ? 'badge red' : 'time' }">${ esc( makeups ) }</span></div>
+					${ p ? `<div class="row"><span class="time">${ esc( t( 'prepaid_lessons' ) ) }</span><span class="${ p.low ? 'badge orange' : 'time' }">${ esc( t( 'prepaid_left', p.remaining, p.total ) ) }${ p.low ? ' · ' + esc( t( 'prepaid_low' ) ) : '' }</span></div>` : '' }
+				</div>`;
+			} ).join( '' ) }
+			<p class="hint">${ esc( t( 'my_students_hint' ) ) } ${ esc( t( 'makeup_status_hint' ) ) }</p>
 		</div>${ nav( 'profile' ) }` );
 	};
 
@@ -569,6 +579,52 @@
 		} );
 	};
 	screens.calendar = comingSoon( 'calendar_title', 'calendar' );
+
+	const money = ( minor, currency ) => new Intl.NumberFormat( lang(), { style: 'currency', currency, maximumFractionDigits: minor % 100 ? 2 : 0 } ).format( minor / 100 );
+	const duration = ( minutes ) => ( minutes >= 60 ? Math.floor( minutes / 60 ) + ' h ' : '' ) + ( minutes % 60 ? ( minutes % 60 ) + ' min' : '' );
+	const addMonths = ( ym, n ) => {
+		const d = new Date( Date.UTC( +ym.slice( 0, 4 ), +ym.slice( 5, 7 ) - 1 + n, 1 ) );
+		return d.toISOString().slice( 0, 7 );
+	};
+	const hoursTag = ( l ) => {
+		if ( l.type === 'paid_cancelled' ) return t( 'paid_cancelled' );
+		if ( l.type === 'trial' ) return t( 'trial' );
+		if ( l.type === 'makeup' ) return t( 'makeup' );
+		if ( l.type === 'substitution' ) return l.substitute_for ? t( 'substitute_for', l.substitute_for ) : t( 'nav_substitute' );
+		return '';
+	};
+
+	screens.hours = async ( month ) => {
+		loading();
+		const ym = /^\d{4}-\d{2}$/.test( month || '' ) ? month : today().slice( 0, 7 );
+		const data = await api( `/me/hours?month=${ ym }` );
+		const title = capitalize( new Intl.DateTimeFormat( lang(), { month: 'long', year: 'numeric' } ).format( parseDate( ym + '-01' ) ) );
+		const cur = data.currency;
+		const r = data.rate;
+		show( `<div class="screen with-nav">
+			<button type="button" class="back" data-back>‹ ${ esc( t( 'back' ) ) }</button>
+			<div class="row">
+				<div><h1>${ esc( t( 'my_hours' ) ) }</h1><div class="eyebrow">${ esc( title ) }</div></div>
+				<div class="week-nav">
+					<button type="button" data-month="${ addMonths( ym, -1 ) }" aria-label="${ esc( t( 'previous_month' ) ) }">‹</button>
+					<button type="button" data-month="${ addMonths( ym, 1 ) }" aria-label="${ esc( t( 'next_month' ) ) }">›</button>
+				</div>
+			</div>
+			<div class="stats">
+				<div class="card"><div class="name">${ data.lines.length }</div><div class="time">${ esc( t( 'stat_lessons' ) ) }</div></div>
+				<div class="card"><div class="name">${ esc( duration( data.minutes ) || '0 min' ) }</div><div class="time">${ esc( t( 'stat_time' ) ) }</div></div>
+				<div class="card"><div class="name">${ esc( money( data.amount_minor, cur ) ) }</div><div class="time">${ esc( t( 'stat_total' ) ) }</div></div>
+			</div>
+			${ data.lines.length ? data.lines.map( ( l ) => `<div class="card"><div class="row">
+				<div><div class="name">${ esc( studentName( l.student ) ) }</div>
+				<div class="time">${ esc( capitalize( fmt( l.date, { weekday: 'short' } ) ) ) } ${ esc( shortDate( l.date ) ) } · ${ l.minutes } min${ hoursTag( l ) ? ' · ' + esc( hoursTag( l ) ) : '' }</div></div>
+				<div class="name">${ esc( money( l.amount_minor, cur ) ) }</div>
+			</div></div>` ).join( '' ) : `<p class="empty">${ esc( t( 'no_hours' ) ) }</p>` }
+			${ data.lines.length ? `<div class="card"><div class="row"><div class="name">${ esc( t( 'total' ) ) }</div><div class="name">${ esc( money( data.amount_minor, cur ) ) }</div></div></div>` : '' }
+			${ r ? `<p class="hint">${ esc( t( 'my_rates' ) ) } 30 min ${ esc( money( r.price_30_minor, cur ) ) } · 45 min ${ esc( money( r.price_45_minor, cur ) ) } · 60 min ${ esc( money( r.price_60_minor, cur ) ) } · ${ esc( t( 'trial' ) ) } ${ esc( money( r.price_trial_minor, cur ) ) }</p>` : '' }
+		</div>${ nav( 'profile' ) }` );
+		root.querySelectorAll( '[data-month]' ).forEach( ( b ) => b.addEventListener( 'click', () => go( '#/hours/' + b.dataset.month ) ) );
+	};
 
 	// ---------- router ----------
 

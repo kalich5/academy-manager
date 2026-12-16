@@ -30,6 +30,7 @@ final class Settings {
 			'login_max_failures_user'   => 5,
 			'login_max_failures_ip'     => 20,
 			'login_window_minutes'      => 15,
+			'currency'                  => 'CHF',
 		];
 	}
 

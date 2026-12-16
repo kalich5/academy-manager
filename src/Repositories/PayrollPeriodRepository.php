@@ -30,6 +30,18 @@ final class PayrollPeriodRepository extends BaseRepository {
 	}
 
 	/**
+	 * Period row by "YYYY-MM".
+	 *
+	 * @param string $period Month.
+	 * @return array<string,mixed>|null
+	 */
+	public static function find_by_period( string $period ): ?array {
+		global $wpdb;
+		$table = self::table();
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE period = %s", $period ), ARRAY_A );
+	}
+
+	/**
 	 * Whether the month of a date is locked (lessons in it are read-only).
 	 *
 	 * @param string $date Y-m-d.

@@ -263,6 +263,63 @@ msgstr "Vaše žádost čeká na admina."
 msgid "Substitute: %s"
 msgstr "Zástup: %s"
 
+msgid "My hours"
+msgstr "Moje hodiny"
+
+msgid "lessons"
+msgstr "lekcí"
+
+msgid "time"
+msgstr "čas"
+
+msgid "total"
+msgstr "celkem"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "My rates:"
+msgstr "Moje sazby:"
+
+msgid "Paid cancellation"
+msgstr "Placené zrušené"
+
+msgid "Substitute for %s"
+msgstr "Zástup za %s"
+
+msgid "No recorded lessons this month."
+msgstr "Tento měsíc zatím nemáte žádné zapsané lekce."
+
+msgid "Previous month"
+msgstr "Předchozí měsíc"
+
+msgid "Next month"
+msgstr "Další měsíc"
+
+msgid "Makeups this semester"
+msgstr "Náhrady v semestru"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s z %2$s využito"
+
+msgid "%1$s of %2$s, used up"
+msgstr "%1$s z %2$s, vyčerpáno"
+
+msgid "by agreement"
+msgstr "dle domluvy"
+
+msgid "Prepaid lessons"
+msgstr "Předplacené lekce"
+
+msgid "%1$s of %2$s"
+msgstr "%1$s z %2$s"
+
+msgid "low"
+msgstr "málo"
+
+msgid "Here you can check who still has a makeup lesson."
+msgstr "Zde si můžete kontrolovat, komu ještě patří náhrada."
+
 msgid "This part is coming in the next version of the app."
 msgstr "Tato část přijde v další verzi aplikace."
 
@@ -326,6 +383,15 @@ msgstr "Tato lekce už je zapsaná nebo zrušená."
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Tento měsíc je uzavřený pro výplaty a už ho nelze měnit."
 
+msgid "A month can be closed only after it has ended."
+msgstr "Měsíc lze uzavřít až po jeho skončení."
+
+msgid "The month still has unrecorded lessons, undecided absences or teachers without a rate."
+msgstr "Měsíc má ještě nezapsané lekce, nerozhodnuté absence nebo učitele bez sazby."
+
+msgid "This month is not closed."
+msgstr "Tento měsíc není uzavřený."
+
 msgid "There is already an open request for this lesson."
 msgstr "K této lekci už existuje nevyřízená žádost."
 
@@ -334,6 +400,9 @@ msgstr "Tato žádost už byla vyřízena."
 
 msgid "The student is not assigned to this teacher for the whole period."
 msgstr "Žák není tomuto učiteli přiřazen po celé období."
+
+msgid "This semester overlaps another one."
+msgstr "Semestr se překrývá s jiným."
 
 msgid "This username is already taken."
 msgstr "Toto uživatelské jméno už je obsazené."

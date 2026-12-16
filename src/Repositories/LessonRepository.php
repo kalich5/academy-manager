@@ -83,6 +83,64 @@ final class LessonRepository extends BaseRepository {
 	}
 
 	/**
+	 * Processed lessons with what payroll needs: student mode, reason rule, planned teacher's name.
+	 * Filter by actual teacher and/or student.
+	 *
+	 * @param string   $from       Y-m-d.
+	 * @param string   $to         Y-m-d.
+	 * @param int|null $teacher_id Actual teacher.
+	 * @param int|null $student_id Student.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function processed( string $from, string $to, ?int $teacher_id = null, ?int $student_id = null ): array {
+		global $wpdb;
+		$table    = self::table();
+		$students = StudentRepository::table_name();
+		$reasons  = CancellationReasonRepository::table_name();
+		$teachers = TeacherRepository::table_name();
+		$sql      = "SELECT l.*, s.first_name, s.last_name, s.mode, r.code AS reason_code, r.payroll_rule,
+				st.first_name AS scheduled_first_name, st.last_name AS scheduled_last_name
+			FROM $table l
+			JOIN $students s ON s.id = l.student_id
+			LEFT JOIN $reasons r ON r.id = l.cancellation_reason_id
+			LEFT JOIN $teachers st ON st.id = l.scheduled_teacher_id
+			WHERE l.status <> 'scheduled' AND l.lesson_date BETWEEN %s AND %s";
+		$args     = [ $from, $to ];
+		if ( null !== $teacher_id ) {
+			$sql   .= ' AND l.actual_teacher_id = %d';
+			$args[] = $teacher_id;
+		}
+		if ( null !== $student_id ) {
+			$sql   .= ' AND l.student_id = %d';
+			$args[] = $student_id;
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders in $sql above.
+		return $wpdb->get_results( $wpdb->prepare( $sql . ' ORDER BY l.lesson_date, l.start_time, l.id', ...$args ), ARRAY_A );
+	}
+
+	/**
+	 * Lessons in [from, to] (before $before) still not recorded, optionally of one actual teacher.
+	 *
+	 * @param string   $from       Y-m-d.
+	 * @param string   $to         Y-m-d.
+	 * @param string   $before     Y-m-d: only lessons dated before this.
+	 * @param int|null $teacher_id Actual teacher.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function unrecorded( string $from, string $to, string $before, ?int $teacher_id = null ): array {
+		global $wpdb;
+		$table = self::table();
+		$sql   = "SELECT * FROM $table WHERE status = 'scheduled' AND lesson_date BETWEEN %s AND %s AND lesson_date < %s";
+		$args  = [ $from, $to, $before ];
+		if ( null !== $teacher_id ) {
+			$sql   .= ' AND actual_teacher_id = %d';
+			$args[] = $teacher_id;
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders in $sql above.
+		return $wpdb->get_results( $wpdb->prepare( $sql . ' ORDER BY lesson_date, start_time', ...$args ), ARRAY_A );
+	}
+
+	/**
 	 * The live (not cancelled) makeup of a lesson, if any.
 	 *
 	 * @param int $lesson_id Original lesson.

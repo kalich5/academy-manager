@@ -7,10 +7,14 @@
 
 namespace AcademyManager\REST;
 
+use AcademyManager\Payroll\MakeupPolicy;
 use AcademyManager\Repositories\AssignmentRepository;
 use AcademyManager\Repositories\CancellationReasonRepository;
 use AcademyManager\Repositories\GenerationIssueRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\PackageRepository;
+use AcademyManager\Repositories\RateRepository;
+use AcademyManager\Repositories\SemesterRepository;
 use AcademyManager\Repositories\RequestRepository;
 use AcademyManager\Repositories\NoTeachingDayRepository;
 use AcademyManager\Repositories\ScheduleRepository;
@@ -21,6 +25,9 @@ use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\GenerationService;
 use AcademyManager\Services\LessonService;
 use AcademyManager\Services\NoTeachingDayService;
+use AcademyManager\Services\PayrollService;
+use AcademyManager\Services\RateService;
+use AcademyManager\Services\StudentPlanService;
 use AcademyManager\Services\RequestService;
 use AcademyManager\Services\ScheduleService;
 use AcademyManager\Services\StudentService;
@@ -48,45 +55,65 @@ final class AdminController {
 	 */
 	public static function register_routes(): void {
 		$routes = [
-			'/admin/teachers'                         => [
+			'/admin/teachers'                              => [
 				'GET'  => 'list_teachers',
 				'POST' => 'create_teacher',
 			],
-			'/admin/teachers/(?P<id>\d+)'             => [ 'PATCH' => 'update_teacher' ],
-			'/admin/teachers/(?P<id>\d+)/password'    => [ 'POST' => 'reset_password' ],
-			'/admin/students'                         => [
+			'/admin/teachers/(?P<id>\d+)'                  => [ 'PATCH' => 'update_teacher' ],
+			'/admin/teachers/(?P<id>\d+)/password'         => [ 'POST' => 'reset_password' ],
+			'/admin/students'                              => [
 				'GET'  => 'list_students',
 				'POST' => 'create_student',
 			],
-			'/admin/students/(?P<id>\d+)'             => [ 'PATCH' => 'update_student' ],
-			'/admin/assignments'                      => [
+			'/admin/students/(?P<id>\d+)'                  => [ 'PATCH' => 'update_student' ],
+			'/admin/assignments'                           => [
 				'GET'  => 'list_assignments',
 				'POST' => 'create_assignment',
 			],
-			'/admin/assignments/(?P<id>\d+)'          => [ 'PATCH' => 'update_assignment' ],
-			'/admin/schedules'                        => [
+			'/admin/assignments/(?P<id>\d+)'               => [ 'PATCH' => 'update_assignment' ],
+			'/admin/schedules'                             => [
 				'GET'  => 'list_schedules',
 				'POST' => 'create_schedule',
 			],
-			'/admin/schedules/(?P<id>\d+)'            => [ 'PATCH' => 'update_schedule' ],
-			'/admin/no-teaching-days'                 => [
+			'/admin/schedules/(?P<id>\d+)'                 => [ 'PATCH' => 'update_schedule' ],
+			'/admin/no-teaching-days'                      => [
 				'GET'  => 'list_no_teaching_days',
 				'POST' => 'create_no_teaching_day',
 			],
-			'/admin/no-teaching-days/(?P<id>\d+)'     => [ 'DELETE' => 'delete_no_teaching_day' ],
-			'/admin/generation/run'                   => [ 'POST' => 'run_generation' ],
-			'/admin/generation-issues'                => [ 'GET' => 'list_generation_issues' ],
-			'/admin/lessons'                          => [
+			'/admin/no-teaching-days/(?P<id>\d+)'          => [ 'DELETE' => 'delete_no_teaching_day' ],
+			'/admin/generation/run'                        => [ 'POST' => 'run_generation' ],
+			'/admin/generation-issues'                     => [ 'GET' => 'list_generation_issues' ],
+			'/admin/lessons'                               => [
 				'GET'  => 'list_lessons',
 				'POST' => 'create_lesson',
 			],
-			'/admin/lessons/(?P<id>\d+)'              => [ 'PATCH' => 'update_lesson' ],
-			'/admin/lessons/(?P<id>\d+)/makeup'       => [ 'POST' => 'create_makeup' ],
-			'/admin/requests'                         => [ 'GET' => 'list_requests' ],
-			'/admin/requests/(?P<id>\d+)/approve'     => [ 'POST' => 'approve_request' ],
-			'/admin/requests/(?P<id>\d+)/reject'      => [ 'POST' => 'reject_request' ],
-			'/admin/cancellation-reasons'             => [ 'GET' => 'list_reasons' ],
-			'/admin/cancellation-reasons/(?P<id>\d+)' => [ 'PATCH' => 'update_reason' ],
+			'/admin/lessons/(?P<id>\d+)'                   => [ 'PATCH' => 'update_lesson' ],
+			'/admin/lessons/(?P<id>\d+)/makeup'            => [ 'POST' => 'create_makeup' ],
+			'/admin/requests'                              => [ 'GET' => 'list_requests' ],
+			'/admin/requests/(?P<id>\d+)/approve'          => [ 'POST' => 'approve_request' ],
+			'/admin/requests/(?P<id>\d+)/reject'           => [ 'POST' => 'reject_request' ],
+			'/admin/cancellation-reasons'                  => [ 'GET' => 'list_reasons' ],
+			'/admin/cancellation-reasons/(?P<id>\d+)'      => [ 'PATCH' => 'update_reason' ],
+			'/admin/lessons/(?P<id>\d+)/payroll'           => [ 'POST' => 'decide_payroll' ],
+			'/admin/rates'                                 => [ 'GET' => 'list_rates' ],
+			'/admin/teachers/(?P<id>\d+)/rates'            => [
+				'GET'  => 'teacher_rates',
+				'POST' => 'create_rate',
+			],
+			'/admin/semesters'                             => [
+				'GET'  => 'list_semesters',
+				'POST' => 'create_semester',
+			],
+			'/admin/students/status'                       => [ 'GET' => 'students_status' ],
+			'/admin/students/(?P<id>\d+)/packages'         => [
+				'GET'  => 'student_packages',
+				'POST' => 'create_package',
+			],
+			'/admin/payroll/(?P<month>\d{4}-\d{2})'        => [ 'GET' => 'payroll_summary' ],
+			'/admin/payroll/(?P<month>\d{4}-\d{2})/teachers/(?P<id>\d+)' => [ 'GET' => 'payroll_teacher' ],
+			'/admin/payroll/(?P<month>\d{4}-\d{2})/close'  => [ 'POST' => 'payroll_close' ],
+			'/admin/payroll/(?P<month>\d{4}-\d{2})/unlock' => [ 'POST' => 'payroll_unlock' ],
+			'/admin/payroll/(?P<month>\d{4}-\d{2})/export' => [ 'GET' => 'payroll_export' ],
 		];
 		foreach ( $routes as $route => $methods ) {
 			$endpoints = [];
@@ -348,6 +375,171 @@ final class AdminController {
 	 */
 	public static function update_reason( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		return self::respond( LessonService::update_reason( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * POST /admin/lessons/{id}/payroll: payroll_status payable | non_payable for an absence waiting for a decision.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function decide_payroll( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( PayrollService::decide( (int) $request['id'], $request['payroll_status'], get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/rates?date=Y-m-d: rate of every teacher valid on the date (default today).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_rates( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$date = $request['date'] ? Validate::date( $request['date'] ) : wp_date( 'Y-m-d' );
+		if ( null === $date ) {
+			return Validate::invalid_input();
+		}
+		$rows = [];
+		foreach ( TeacherRepository::all() as $teacher ) {
+			$rows[] = [
+				'teacher' => self::teacher_fields( $teacher ),
+				'rate'    => RateRepository::valid_on( (int) $teacher['id'], $date ),
+			];
+		}
+		return new WP_REST_Response( $rows );
+	}
+
+	/**
+	 * GET /admin/teachers/{id}/rates: rate history.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function teacher_rates( WP_REST_Request $request ): WP_REST_Response {
+		return new WP_REST_Response( RateRepository::for_teacher( (int) $request['id'] ) );
+	}
+
+	/**
+	 * POST /admin/teachers/{id}/rates: price_30_minor, price_45_minor, price_60_minor, price_trial_minor, valid_from, note.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_rate( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( RateService::create( (int) $request['id'], $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * GET /admin/semesters.
+	 */
+	public static function list_semesters(): WP_REST_Response {
+		return new WP_REST_Response( SemesterRepository::all() );
+	}
+
+	/**
+	 * POST /admin/semesters: school_year, name, date_from, date_to.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_semester( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( StudentPlanService::create_semester( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * GET /admin/students/status: makeups and prepaid lessons of every active student.
+	 */
+	public static function students_status(): WP_REST_Response {
+		$today = wp_date( 'Y-m-d' );
+		$rows  = [];
+		foreach ( StudentRepository::all() as $student ) {
+			if ( (int) $student['is_active'] ) {
+				$rows[] = [
+					'id'         => (int) $student['id'],
+					'first_name' => $student['first_name'],
+					'last_name'  => $student['last_name'],
+					'mode'       => $student['mode'],
+					'status'     => MakeupPolicy::student_status( $student, $today ),
+				];
+			}
+		}
+		return new WP_REST_Response( $rows );
+	}
+
+	/**
+	 * GET /admin/students/{id}/packages.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function student_packages( WP_REST_Request $request ): WP_REST_Response {
+		return new WP_REST_Response( PackageRepository::for_student( (int) $request['id'] ) );
+	}
+
+	/**
+	 * POST /admin/students/{id}/packages: lessons_total, semester_id or date_from (+ date_to), note.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_package( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( StudentPlanService::create_package( (int) $request['id'], $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * GET /admin/payroll/{month}: per-teacher totals, paid cancellations, what blocks closing.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function payroll_summary( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = Validate::month( $request['month'] );
+		return $month ? new WP_REST_Response( PayrollService::summary( $month, wp_date( 'Y-m-d' ) ) ) : Validate::invalid_input();
+	}
+
+	/**
+	 * GET /admin/payroll/{month}/teachers/{id}: one teacher's report by day.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function payroll_teacher( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = Validate::month( $request['month'] );
+		if ( ! $month ) {
+			return Validate::invalid_input();
+		}
+		$report         = PayrollService::lines( $month, (int) $request['id'] );
+		$report['rate'] = RateRepository::valid_on( (int) $request['id'], PayrollService::range( $month )[1] );
+		return new WP_REST_Response( $report );
+	}
+
+	/**
+	 * POST /admin/payroll/{month}/close.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function payroll_close( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = Validate::month( $request['month'] );
+		return self::respond( $month ? PayrollService::close( $month, get_current_user_id(), wp_date( 'Y-m-d' ) ) : Validate::invalid_input() );
+	}
+
+	/**
+	 * POST /admin/payroll/{month}/unlock.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function payroll_unlock( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = Validate::month( $request['month'] );
+		return self::respond( $month ? PayrollService::unlock( $month, get_current_user_id() ) : Validate::invalid_input() );
+	}
+
+	/**
+	 * GET /admin/payroll/{month}/export: CSV of a closed month.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function payroll_export( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$month = Validate::month( $request['month'] );
+		$csv   = $month ? PayrollService::export( $month ) : Validate::invalid_input();
+		if ( $csv instanceof WP_Error ) {
+			return $csv;
+		}
+		return new WP_REST_Response(
+			[
+				'filename' => "payroll-$month.csv",
+				'csv'      => $csv,
+			]
+		);
 	}
 
 	/**

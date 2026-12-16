@@ -112,6 +112,29 @@ final class Strings {
 			'request_pending'        => __( 'Your request is waiting for the admin.', 'academy-manager' ),
 			/* translators: %s: name of the substitute teacher. */
 			'substitute_by'          => __( 'Substitute: %s', 'academy-manager' ),
+			'my_hours'               => __( 'My hours', 'academy-manager' ),
+			'stat_lessons'           => __( 'lessons', 'academy-manager' ),
+			'stat_time'              => __( 'time', 'academy-manager' ),
+			'stat_total'             => __( 'total', 'academy-manager' ),
+			'total'                  => __( 'Total', 'academy-manager' ),
+			'my_rates'               => __( 'My rates:', 'academy-manager' ),
+			'paid_cancelled'         => __( 'Paid cancellation', 'academy-manager' ),
+			/* translators: %s: first name of the teacher who was replaced. */
+			'substitute_for'         => __( 'Substitute for %s', 'academy-manager' ),
+			'no_hours'               => __( 'No recorded lessons this month.', 'academy-manager' ),
+			'previous_month'         => __( 'Previous month', 'academy-manager' ),
+			'next_month'             => __( 'Next month', 'academy-manager' ),
+			'makeups_semester'       => __( 'Makeups this semester', 'academy-manager' ),
+			/* translators: 1: makeups used, 2: makeups in the semester. */
+			'makeups_used'           => __( '%1$s of %2$s used', 'academy-manager' ),
+			/* translators: 1: makeups used, 2: makeups in the semester. */
+			'makeups_exhausted'      => __( '%1$s of %2$s, used up', 'academy-manager' ),
+			'by_agreement'           => __( 'by agreement', 'academy-manager' ),
+			'prepaid_lessons'        => __( 'Prepaid lessons', 'academy-manager' ),
+			/* translators: 1: prepaid lessons left, 2: lessons in the package. */
+			'prepaid_left'           => __( '%1$s of %2$s', 'academy-manager' ),
+			'prepaid_low'            => __( 'low', 'academy-manager' ),
+			'makeup_status_hint'     => __( 'Here you can check who still has a makeup lesson.', 'academy-manager' ),
 			'coming_soon'            => __( 'This part is coming in the next version of the app.', 'academy-manager' ),
 			'saved'                  => __( 'Saved', 'academy-manager' ),
 			'error_generic'          => __( 'Something went wrong. Please try again.', 'academy-manager' ),
