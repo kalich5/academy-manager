@@ -1,3 +1,62 @@
-# Authorization
+# Authorization and REST API
 
-Every REST request is authorized server-side. Teachers can only access their own scoped data. Never trust IDs from the browser.
+Status: Phase 0 design.
+
+## Principles
+
+- Every route has a real `permission_callback`. Only `auth/login` and the ICS route use an open callback, because they authenticate inside the handler.
+- Teacher identity comes **only** from the session, never from a request parameter. Teacher routes have no `teacher_id` parameter at all.
+- Object-level checks run in the service layer (`Authorization\Policy`), not only in the route, e.g. "lesson 42 belongs to the current teacher". Failure → `404` for objects the teacher may not know exist (no enumeration), `403` for known-but-forbidden actions.
+- Queries are scoped in SQL (`WHERE actual_teacher_id = %d`); the API never returns all rows for the client to filter.
+- Responses use explicit field lists, so payroll/rate fields can never leak into teacher responses.
+
+## What a teacher may see
+
+| Data | Rule |
+|---|---|
+| Lessons | `actual_teacher_id = me`. Lessons where `scheduled_teacher_id = me` but taught by a substitute: visible as "covered by substitute" (status only), per open question Q3. |
+| Students | first + last name of students with a valid assignment to me, or in one of my lessons |
+| Requests | `teacher_id = me` |
+| Notifications | `recipient_type = teacher AND recipient_id = me` |
+| Notes | notes on lessons I may see; I may edit only my own notes |
+| Other teachers | for the substitute picker: id + display name of active teachers only |
+| Payroll, rates, audit log, settings | never |
+
+## Endpoints (`/wp-json/academy-manager/v1`)
+
+### Public / special
+| Method | Route | Auth |
+|---|---|---|
+| POST | `/auth/login` | none (rate-limited) |
+| POST | `/auth/logout` | session + CSRF |
+| GET | `/calendar/{token}.ics` | ICS token |
+
+### Teacher (session; CSRF on writes)
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/me` | profile, locale, CSRF token |
+| PATCH | `/me` | change password (current password required) |
+| GET | `/me/lessons?from&to` | my lessons in range |
+| GET | `/me/lessons/{id}` | detail (object check) |
+| POST | `/me/lessons/{id}/attendance` | `completed` / `not_attended` + reason |
+| PUT | `/me/lessons/{id}/note` | create/update my note |
+| GET | `/me/students` | my students |
+| GET | `/me/requests` | my requests |
+| POST | `/me/requests` | new request (a substitution needs a lesson I teach) |
+| POST | `/me/requests/{id}/cancel` | withdraw my open request |
+| GET | `/me/notifications` | my notifications |
+| POST | `/me/notifications/{id}/read` | mark read |
+| GET | `/me/teachers` | substitute picker list |
+| GET | `/me/calendar-feed` | feed status (+ URL if Q1 allows) |
+| POST | `/me/calendar-feed/regenerate` | revoke old token, issue new |
+
+Attendance rules: only the actual teacher; only for lessons that have started (local time); not in a locked payroll period.
+
+### Admin (`manage_options` + WP REST nonce)
+`/admin/teachers`, `/admin/students`, `/admin/assignments`, `/admin/schedules`, `/admin/no-teaching-days`, `/admin/lessons` (incl. move, cancel, makeup), `/admin/generation/run`, `/admin/generation-issues`, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
+
+Admin pages may call services directly instead of these routes; either way the same policy and validation code runs.
+
+## Never allowed to a teacher
+
+Approving any request (including their own substitution), changing `actual_teacher_id`, changing assignments or schedules, moving lessons, any payroll/rate access, any admin route. Each has a security regression test ([15-security.md](15-security.md)).
