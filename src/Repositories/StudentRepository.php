@@ -17,6 +17,13 @@ use AcademyManager\Database\Schema;
 final class StudentRepository extends BaseRepository {
 
 	/**
+	 * Full table name for joins.
+	 */
+	public static function table_name(): string {
+		return self::table();
+	}
+
+	/**
 	 * Short table name.
 	 */
 	protected static function name(): string {

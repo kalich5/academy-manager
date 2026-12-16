@@ -16,7 +16,7 @@ MASTER.md asks to name ambiguities instead of silently inventing rules. Each ite
 | Q10 | Google Calendar refreshes subscribed ICS feeds only every ~12–24 h. | Not fixable on our side; the PWA instructions say so, and the PWA itself is always current. | 7 |
 | Q11 | Teacher password reset without e-mail. | Admin sets a new password in V1. | 2 |
 | Q12 | Session length on a phone. | 30 days sliding, 90 days maximum. | 2 |
-| Q13 | Can the teacher mark attendance in advance, or edit it later? | Only after the lesson start time; editable until the payroll month is locked; each change is audited. | 5 |
+| Q13 | Can the teacher mark attendance in advance, or edit it later? | Only after the lesson start time; editable until the payroll month is locked; each change is audited. **Implemented in Phase 5.** | 5 |
 | Q14 | Who may see student surnames in the ICS feed? | ICS `SUMMARY` uses first name + surname initial (e.g. "Emma K."), no description with personal data. | 4 |
 | Q15 | PWA screens and visual design. | **Answered:** screens, style and texts in `docs/ux/` (admin 1280 px, teacher PWA 390 px). | 7 |
 | Q17 | Does WordPress.com put the real client IP in `REMOTE_ADDR`? If all requests appear to come from one proxy IP, the per-IP login limit (20 failures / 15 min) would lock out every teacher at once. | Check on the live site after the first deployment (log the value once, not stored). If it is a proxy IP, read the platform's client-IP header instead. | 2 (deployment) |

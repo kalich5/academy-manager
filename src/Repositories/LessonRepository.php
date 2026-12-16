@@ -59,18 +59,20 @@ final class LessonRepository extends BaseRepository {
 	 * @param string $date       Y-m-d.
 	 * @param string $start      H:i:s.
 	 * @param string $end        H:i:s.
+	 * @param int    $exclude_id Lesson being moved.
 	 * @return array<string,mixed>|null
 	 */
-	public static function collision( int $teacher_id, int $student_id, string $date, string $start, string $end ): ?array {
+	public static function collision( int $teacher_id, int $student_id, string $date, string $start, string $end, int $exclude_id = 0 ): ?array {
 		global $wpdb;
 		$table = self::table();
 		return $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT * FROM $table WHERE lesson_date = %s AND status <> 'cancelled'
+				"SELECT * FROM $table WHERE lesson_date = %s AND status <> 'cancelled' AND id <> %d
 				AND ( actual_teacher_id = %d OR student_id = %d )
 				AND start_time < %s AND end_time > %s
 				LIMIT 1",
 				$date,
+				$exclude_id,
 				$teacher_id,
 				$student_id,
 				$end,
@@ -78,6 +80,60 @@ final class LessonRepository extends BaseRepository {
 			),
 			ARRAY_A
 		);
+	}
+
+	/**
+	 * Lessons a teacher teaches in [from, to], with student name and the teacher's own note.
+	 *
+	 * @param int    $teacher_id Actual teacher.
+	 * @param string $from       Y-m-d.
+	 * @param string $to         Y-m-d.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function for_teacher( int $teacher_id, string $from, string $to ): array {
+		global $wpdb;
+		$table    = self::table();
+		$students = StudentRepository::table_name();
+		$notes    = LessonNoteRepository::table_name();
+		$reasons  = CancellationReasonRepository::table_name();
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT l.*, s.first_name, s.last_name, n.body AS note, r.code AS reason_code
+				FROM $table l
+				JOIN $students s ON s.id = l.student_id
+				LEFT JOIN $notes n ON n.lesson_id = l.id AND n.teacher_id = %d
+				LEFT JOIN $reasons r ON r.id = l.cancellation_reason_id
+				WHERE l.actual_teacher_id = %d AND l.lesson_date BETWEEN %s AND %s
+				ORDER BY l.lesson_date, l.start_time, l.id",
+				$teacher_id,
+				$teacher_id,
+				$from,
+				$to
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
+	 * Admin list in [from, to], optionally filtered.
+	 *
+	 * @param string   $from       Y-m-d.
+	 * @param string   $to         Y-m-d.
+	 * @param int|null $teacher_id Actual or scheduled teacher.
+	 * @param int|null $student_id Student.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function between( string $from, string $to, ?int $teacher_id = null, ?int $student_id = null ): array {
+		global $wpdb;
+		$table = self::table();
+		$where = $wpdb->prepare( 'lesson_date BETWEEN %s AND %s', $from, $to );
+		if ( $teacher_id ) {
+			$where .= $wpdb->prepare( ' AND ( actual_teacher_id = %d OR scheduled_teacher_id = %d )', $teacher_id, $teacher_id );
+		}
+		if ( $student_id ) {
+			$where .= $wpdb->prepare( ' AND student_id = %d', $student_id );
+		}
+		return $wpdb->get_results( "SELECT * FROM $table WHERE $where ORDER BY lesson_date, start_time, id", ARRAY_A );
 	}
 
 	/**

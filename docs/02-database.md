@@ -96,7 +96,7 @@ Index `(region_code, date_from, date_to)`; unique `(region_code, source, source_
 
 ### cancellation_reasons
 `id, code (UNIQUE), applies_to (not_attended|cancelled|both), payroll_rule (non_payable|payable|threshold), threshold_count NULL, threshold_window NULL, labels JSON NULL, is_active, sort_order`
-Defaults: `child_absent, cancelled_by_parent, cancelled_by_teacher, other`. Built-in codes get labels from gettext; admin-added reasons store per-locale labels in `labels` (open question Q6).
+Defaults (seeded by migration v2, existing rows kept): `child_absent` (threshold), `cancelled_by_parent` (threshold), `cancelled_by_teacher` (non_payable), `other` (non_payable). `threshold` leaves the lesson `pending` for payroll, which applies the school/studio makeup limit; `payable`/`non_payable` decide at once. Admin can change `payroll_rule` and `is_active`. Built-in codes get labels from gettext; admin-added reasons store per-locale labels in `labels` (open question Q6).
 
 ### lesson_notes
 `id, lesson_id, teacher_id, body TEXT, created_at, updated_at`. Unique `(lesson_id, teacher_id)`: one note per teacher per lesson. Separate from lesson metadata and payroll.

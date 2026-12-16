@@ -8,7 +8,9 @@
 namespace AcademyManager\REST;
 
 use AcademyManager\Repositories\AssignmentRepository;
+use AcademyManager\Repositories\CancellationReasonRepository;
 use AcademyManager\Repositories\GenerationIssueRepository;
+use AcademyManager\Repositories\LessonRepository;
 use AcademyManager\Repositories\NoTeachingDayRepository;
 use AcademyManager\Repositories\ScheduleRepository;
 use AcademyManager\Repositories\StudentRepository;
@@ -16,6 +18,7 @@ use AcademyManager\Repositories\TeacherRepository;
 use AcademyManager\Scheduling\Occurrences;
 use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\GenerationService;
+use AcademyManager\Services\LessonService;
 use AcademyManager\Services\NoTeachingDayService;
 use AcademyManager\Services\ScheduleService;
 use AcademyManager\Services\StudentService;
@@ -43,34 +46,41 @@ final class AdminController {
 	 */
 	public static function register_routes(): void {
 		$routes = [
-			'/admin/teachers'                      => [
+			'/admin/teachers'                         => [
 				'GET'  => 'list_teachers',
 				'POST' => 'create_teacher',
 			],
-			'/admin/teachers/(?P<id>\d+)'          => [ 'PATCH' => 'update_teacher' ],
-			'/admin/teachers/(?P<id>\d+)/password' => [ 'POST' => 'reset_password' ],
-			'/admin/students'                      => [
+			'/admin/teachers/(?P<id>\d+)'             => [ 'PATCH' => 'update_teacher' ],
+			'/admin/teachers/(?P<id>\d+)/password'    => [ 'POST' => 'reset_password' ],
+			'/admin/students'                         => [
 				'GET'  => 'list_students',
 				'POST' => 'create_student',
 			],
-			'/admin/students/(?P<id>\d+)'          => [ 'PATCH' => 'update_student' ],
-			'/admin/assignments'                   => [
+			'/admin/students/(?P<id>\d+)'             => [ 'PATCH' => 'update_student' ],
+			'/admin/assignments'                      => [
 				'GET'  => 'list_assignments',
 				'POST' => 'create_assignment',
 			],
-			'/admin/assignments/(?P<id>\d+)'       => [ 'PATCH' => 'update_assignment' ],
-			'/admin/schedules'                     => [
+			'/admin/assignments/(?P<id>\d+)'          => [ 'PATCH' => 'update_assignment' ],
+			'/admin/schedules'                        => [
 				'GET'  => 'list_schedules',
 				'POST' => 'create_schedule',
 			],
-			'/admin/schedules/(?P<id>\d+)'         => [ 'PATCH' => 'update_schedule' ],
-			'/admin/no-teaching-days'              => [
+			'/admin/schedules/(?P<id>\d+)'            => [ 'PATCH' => 'update_schedule' ],
+			'/admin/no-teaching-days'                 => [
 				'GET'  => 'list_no_teaching_days',
 				'POST' => 'create_no_teaching_day',
 			],
-			'/admin/no-teaching-days/(?P<id>\d+)'  => [ 'DELETE' => 'delete_no_teaching_day' ],
-			'/admin/generation/run'                => [ 'POST' => 'run_generation' ],
-			'/admin/generation-issues'             => [ 'GET' => 'list_generation_issues' ],
+			'/admin/no-teaching-days/(?P<id>\d+)'     => [ 'DELETE' => 'delete_no_teaching_day' ],
+			'/admin/generation/run'                   => [ 'POST' => 'run_generation' ],
+			'/admin/generation-issues'                => [ 'GET' => 'list_generation_issues' ],
+			'/admin/lessons'                          => [
+				'GET'  => 'list_lessons',
+				'POST' => 'create_lesson',
+			],
+			'/admin/lessons/(?P<id>\d+)'              => [ 'PATCH' => 'update_lesson' ],
+			'/admin/cancellation-reasons'             => [ 'GET' => 'list_reasons' ],
+			'/admin/cancellation-reasons/(?P<id>\d+)' => [ 'PATCH' => 'update_reason' ],
 		];
 		foreach ( $routes as $route => $methods ) {
 			$endpoints = [];
@@ -243,6 +253,55 @@ final class AdminController {
 	 */
 	public static function list_generation_issues(): WP_REST_Response {
 		return new WP_REST_Response( GenerationIssueRepository::open() );
+	}
+
+	/**
+	 * GET /admin/lessons?from=&to=&teacher_id=&student_id= (default: this week; at most 93 days).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_lessons( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$today = wp_date( 'Y-m-d' );
+		$from  = $request['from'] ? Validate::date( $request['from'] ) : $today;
+		$to    = $request['to'] ? Validate::date( $request['to'] ) : gmdate( 'Y-m-d', strtotime( $today . ' +6 days UTC' ) );
+		if ( ! $from || ! $to || $to < $from || strtotime( $to ) - strtotime( $from ) > 92 * DAY_IN_SECONDS ) {
+			return Validate::invalid_input();
+		}
+		return new WP_REST_Response( LessonRepository::between( $from, $to, $request['teacher_id'] ? (int) $request['teacher_id'] : null, $request['student_id'] ? (int) $request['student_id'] : null ) );
+	}
+
+	/**
+	 * POST /admin/lessons: one-off lesson (e.g. trial).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_lesson( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( LessonService::create( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * PATCH /admin/lessons/{id}: move one occurrence and/or set status, reason, source.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_lesson( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( LessonService::admin_update( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/cancellation-reasons.
+	 */
+	public static function list_reasons(): WP_REST_Response {
+		return new WP_REST_Response( CancellationReasonRepository::all() );
+	}
+
+	/**
+	 * PATCH /admin/cancellation-reasons/{id}: payroll_rule, is_active.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_reason( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( LessonService::update_reason( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
 	}
 
 	/**

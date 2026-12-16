@@ -10,7 +10,9 @@ namespace AcademyManager\Tests\Security;
 use AcademyManager\Auth\SessionManager;
 use AcademyManager\REST\Api;
 use AcademyManager\REST\TeacherAuth;
+use AcademyManager\Repositories\LessonRepository;
 use AcademyManager\Services\AssignmentService;
+use AcademyManager\Services\LessonService;
 use AcademyManager\Services\StudentService;
 use AcademyManager\Services\TeacherService;
 use WP_REST_Request;
@@ -26,6 +28,7 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 	private int $petr;
 	private int $emma;
 	private int $karel;
+	private int $anna_lesson;
 
 	public function set_up(): void {
 		parent::set_up();
@@ -35,6 +38,16 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 		$this->karel = $this->student( 'Karel' );
 		$this->assign( $this->anna, $this->emma );
 		$this->assign( $this->petr, $this->karel );
+		$this->anna_lesson = LessonService::create(
+			[
+				'teacher_id'  => $this->anna,
+				'student_id'  => $this->emma,
+				'lesson_date' => wp_date( 'Y-m-d' ),
+				'start_time'  => '00:00',
+				'end_time'    => '00:45',
+			],
+			1
+		);
 	}
 
 	public function tear_down(): void {
@@ -133,6 +146,11 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			[ 'DELETE', '/admin/no-teaching-days/1' ],
 			[ 'POST', '/admin/generation/run' ],
 			[ 'GET', '/admin/generation-issues' ],
+			[ 'GET', '/admin/lessons' ],
+			[ 'POST', '/admin/lessons' ],
+			[ 'PATCH', "/admin/lessons/{$this->anna_lesson}" ],
+			[ 'GET', '/admin/cancellation-reasons' ],
+			[ 'PATCH', '/admin/cancellation-reasons/1' ],
 		];
 		$params   = [
 			'teacher_id' => $this->anna,
@@ -165,6 +183,27 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 
 		$response = $this->call( 'GET', '/me/students', $this->petr );
 		$this->assertSame( [ $this->karel ], array_column( $response->get_data(), 'id' ) );
+	}
+
+	public function test_teacher_cannot_see_or_change_another_teachers_lesson(): void {
+		$route = "/me/lessons/{$this->anna_lesson}";
+		$this->assertSame( 404, $this->call( 'GET', $route, $this->petr )->get_status() );
+		$this->assertSame( 404, $this->call( 'POST', "$route/attendance", $this->petr, [ 'status' => 'completed' ] )->get_status() );
+		$this->assertSame( 404, $this->call( 'PUT', "$route/note", $this->petr, [ 'body' => 'x' ] )->get_status() );
+		$this->assertSame( 'scheduled', LessonRepository::find( $this->anna_lesson )['status'] );
+
+		$this->assertSame( [], $this->call( 'GET', '/me/lessons', $this->petr )->get_data() );
+	}
+
+	public function test_own_lessons_have_no_payroll_fields(): void {
+		$response = $this->call( 'GET', '/me/lessons', $this->anna, [ 'teacher_id' => $this->petr ] );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( [ $this->anna_lesson ], array_column( $response->get_data(), 'id' ) );
+		$this->assertSame( [], array_intersect( [ 'payroll_status', 'amount', 'rate', 'price' ], array_keys( $response->get_data()[0] ) ) );
+
+		$marked = $this->call( 'POST', "/me/lessons/{$this->anna_lesson}/attendance", $this->anna, [ 'status' => 'completed' ] );
+		$this->assertSame( 200, $marked->get_status() );
+		$this->assertSame( 'completed', $marked->get_data()['status'] );
 	}
 
 	public function test_password_change_requires_csrf(): void {
