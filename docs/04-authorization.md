@@ -56,7 +56,7 @@ Attendance rules: only the actual teacher; only for lessons that have started (l
 ### Admin (`manage_options` + WP REST nonce)
 Implemented (Phase 3, `src/REST/AdminController.php`): `GET/POST /admin/teachers`, `PATCH /admin/teachers/{id}`, `POST /admin/teachers/{id}/password`, `GET/POST /admin/students`, `PATCH /admin/students/{id}`, `GET/POST /admin/assignments`, `PATCH /admin/assignments/{id}` (end date only). Teacher side: `PATCH /me`, `GET /me/students`.
 
-Planned: `/admin/teachers`, `/admin/students`, `/admin/assignments`, `/admin/schedules`, `/admin/no-teaching-days`, `/admin/lessons` (incl. move, cancel, makeup), `/admin/generation/run`, `/admin/generation-issues`, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
+Planned: `/admin/schedules`, `/admin/no-teaching-days`, `/admin/lessons` (incl. move, cancel, makeup), `/admin/generation/run`, `/admin/generation-issues`, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
 
 Admin pages may call services directly instead of these routes; either way the same policy and validation code runs.
 

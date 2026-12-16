@@ -7,7 +7,7 @@ Status: Phase 0 design. Details: [03-authentication.md](03-authentication.md), [
 | Threat | Control | Regression test (tests/Security) |
 |---|---|---|
 | Teacher A reads/changes Teacher B's lessons or students by changing an ID | identity from session only; SQL scoped by teacher; object check in policy | `TeacherIsolationTest` (lessons, students, notes, attendance with foreign IDs → 404/403) |
-| Teacher reads payroll or rates | no teacher route exposes them; explicit response field lists | `PayrollIsolationTest` (every `/me/*` response checked for rate/amount keys; admin routes → 401/403) |
+| Teacher reads another teacher's payroll or rates | own report/rates only (UX handoff decision 1), scoped by session teacher id; explicit response field lists | `PayrollIsolationTest` (teacher A never sees teacher B amounts/rates; `MojiZaci` data has no amounts; admin routes → 401/403) |
 | Teacher reads another teacher's requests/notifications | scoped queries | `RequestIsolationTest`, `NotificationIsolationTest` |
 | Teacher approves own substitution / sets actual teacher | no such teacher route; service refuses a non-admin actor | `SubstitutionPrivilegeTest` |
 | Teacher changes own assignments/schedules | admin-only routes | `AdminOnlyOperationsTest` (every `/admin/*` route with a teacher session → 401/403) |
