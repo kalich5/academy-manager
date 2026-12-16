@@ -8,6 +8,8 @@
 namespace AcademyManager\REST;
 
 use AcademyManager\Auth\SessionManager;
+use AcademyManager\Locales;
+use AcademyManager\Settings;
 use LogicException;
 use WP_Error;
 use WP_REST_Request;
@@ -34,6 +36,13 @@ final class TeacherAuth {
 	private static string $token = '';
 
 	/**
+	 * Whether permission() loaded the teacher's translations.
+	 *
+	 * @var bool
+	 */
+	private static bool $switched = false;
+
+	/**
 	 * Use as permission_callback on every teacher route.
 	 *
 	 * @param WP_REST_Request $request Request.
@@ -58,6 +67,9 @@ final class TeacherAuth {
 
 		self::$teacher = $found['teacher'];
 		self::$token   = $token;
+		// Messages in teacher responses use the teacher's language, not the site's.
+		Locales::use_for_plugin( Locales::resolve( (string) $found['teacher']['locale'], Locales::supported(), Settings::get( 'fallback_locale' ) ) );
+		self::$switched = true;
 		return true;
 	}
 
@@ -72,6 +84,16 @@ final class TeacherAuth {
 			throw new LogicException( 'No authenticated teacher.' );
 		}
 		return self::$teacher;
+	}
+
+	/**
+	 * Restores the site locale after a teacher response (Api::private_headers).
+	 */
+	public static function restore_locale(): void {
+		if ( self::$switched ) {
+			Locales::reset_plugin();
+			self::$switched = false;
+		}
 	}
 
 	/**

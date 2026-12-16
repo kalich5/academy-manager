@@ -36,6 +36,7 @@ final class Api {
 	 * @return mixed
 	 */
 	public static function private_headers( $response, $server, $request ) {
+		TeacherAuth::restore_locale();
 		if ( $response instanceof WP_HTTP_Response && str_starts_with( $request->get_route(), '/' . self::ROUTE_NAMESPACE . '/' ) ) {
 			$response->header( 'Cache-Control', 'no-store, private' );
 			$response->header( 'X-Robots-Tag', 'noindex, nofollow' );

@@ -24,6 +24,7 @@ final class Plugin {
 		add_action( 'init', [ Services\GenerationService::class, 'ensure_scheduled' ] );
 		add_action( Services\GenerationService::CRON_HOOK, [ Services\GenerationService::class, 'run_scheduled' ] );
 		REST\Api::register();
+		Pwa\App::register();
 	}
 
 	/**

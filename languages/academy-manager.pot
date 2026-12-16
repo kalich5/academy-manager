@@ -1,0 +1,259 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: academy-manager\n"
+
+msgid "Too many failed attempts. Please try again later."
+msgstr ""
+
+msgid "Invalid username or password."
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Academy Manager for teachers"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "After signing in, the app switches to your language (Czech, Polish, Slovak, German or English). You do not need a WordPress account."
+msgstr ""
+
+msgid "Hello, %s"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Substitute"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Taught"
+msgstr ""
+
+msgid "Not taught"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Right now"
+msgstr ""
+
+msgid "To record"
+msgstr ""
+
+msgid "Trial lesson"
+msgstr ""
+
+msgid "Makeup lesson"
+msgstr ""
+
+msgid "I cannot teach / request a substitute"
+msgstr ""
+
+msgid "No lessons today."
+msgstr ""
+
+msgid "No lessons this week."
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Why was there no lesson?"
+msgstr ""
+
+msgid "Note (optional)"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Whether the lesson is paid is decided by the admin according to the configured rules."
+msgstr ""
+
+msgid "Choose a reason."
+msgstr ""
+
+msgid "Recorded"
+msgstr ""
+
+msgid "Lesson note (optional)"
+msgstr ""
+
+msgid "Back to today"
+msgstr ""
+
+msgid "The lesson is counted automatically. You do not need to fill in or send anything."
+msgstr ""
+
+msgid "My week"
+msgstr ""
+
+msgid "Lessons: %s"
+msgstr ""
+
+msgid "Previous week"
+msgstr ""
+
+msgid "Next week"
+msgstr ""
+
+msgid "Lesson detail"
+msgstr ""
+
+msgid "Note from the previous lesson"
+msgstr ""
+
+msgid "Add a lesson note"
+msgstr ""
+
+msgid "Edit the lesson note"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Note for this lesson"
+msgstr ""
+
+msgid "Save note"
+msgstr ""
+
+msgid "Previous notes"
+msgstr ""
+
+msgid "Only you and the admin see notes. They have nothing to do with pay."
+msgstr ""
+
+msgid "user %s"
+msgstr ""
+
+msgid "App language"
+msgstr ""
+
+msgid "My students"
+msgstr ""
+
+msgid "The admin assigns students to you."
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "School / studio"
+msgstr ""
+
+msgid "At home"
+msgstr ""
+
+msgid "Change password"
+msgstr ""
+
+msgid "Current password"
+msgstr ""
+
+msgid "New password (at least 10 characters)"
+msgstr ""
+
+msgid "Password changed. Your other devices were signed out."
+msgstr ""
+
+msgid "Sign out"
+msgstr ""
+
+msgid "I cannot teach"
+msgstr ""
+
+msgid "My calendar"
+msgstr ""
+
+msgid "This part is coming in the next version of the app."
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "No connection. Check the internet and try again."
+msgstr ""
+
+msgid "Child absent"
+msgstr ""
+
+msgid "Cancelled by parent"
+msgstr ""
+
+msgid "Cancelled by teacher"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "A secure (HTTPS) connection is required."
+msgstr ""
+
+msgid "Please log in."
+msgstr ""
+
+msgid "Your session has expired. Please reload the app."
+msgstr ""
+
+msgid "This student is already assigned to this teacher in that period."
+msgstr ""
+
+msgid "Lesson generation is already running. Try again in a minute."
+msgstr ""
+
+msgid "This lesson was cancelled."
+msgstr ""
+
+msgid "Attendance can be entered once the lesson has started."
+msgstr ""
+
+msgid "Only a lesson that has not been processed yet can be moved."
+msgstr ""
+
+msgid "There is no teaching on this day."
+msgstr ""
+
+msgid "This time overlaps another lesson of the same teacher or student."
+msgstr ""
+
+msgid "This month is closed for payroll and can no longer be changed."
+msgstr ""
+
+msgid "The student is not assigned to this teacher for the whole period."
+msgstr ""
+
+msgid "This username is already taken."
+msgstr ""
+
+msgid "The current password is not correct."
+msgstr ""
+
+msgid "Some fields are missing or invalid."
+msgstr ""
+
+msgid "The record was not found."
+msgstr ""

@@ -8,7 +8,12 @@
 namespace AcademyManager\REST;
 
 use AcademyManager\Repositories\CancellationReasonRepository;
+use AcademyManager\Locales;
+use AcademyManager\Pwa\Strings;
+use AcademyManager\Repositories\LessonNoteRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\TeacherRepository;
+use AcademyManager\Settings;
 use AcademyManager\Repositories\StudentRepository;
 use AcademyManager\Scheduling\Occurrences;
 use AcademyManager\Services\LessonService;
@@ -32,7 +37,7 @@ final class TeacherController {
 			'/me',
 			[
 				'methods'             => 'PATCH',
-				'callback'            => [ self::class, 'change_password' ],
+				'callback'            => [ self::class, 'update_me' ],
 				'permission_callback' => [ TeacherAuth::class, 'permission' ],
 			]
 		);
@@ -56,6 +61,15 @@ final class TeacherController {
 		}
 		register_rest_route(
 			Api::ROUTE_NAMESPACE,
+			'/i18n/(?P<locale>[A-Za-z_]{2,10})',
+			[
+				'methods'             => 'GET',
+				'callback'            => [ self::class, 'strings' ],
+				'permission_callback' => '__return_true',
+			]
+		);
+		register_rest_route(
+			Api::ROUTE_NAMESPACE,
 			'/me/students',
 			[
 				'methods'             => 'GET',
@@ -66,18 +80,46 @@ final class TeacherController {
 	}
 
 	/**
-	 * PATCH /me with current_password and new_password.
+	 * PATCH /me: locale, and/or current_password + new_password.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 */
-	public static function change_password( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$result = TeacherService::change_own_password(
-			(int) TeacherAuth::teacher()['id'],
-			$request['current_password'],
-			$request['new_password'],
-			TeacherAuth::token()
+	public static function update_me( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$teacher_id = (int) TeacherAuth::teacher()['id'];
+		if ( ! $request->has_param( 'locale' ) && ! $request->has_param( 'new_password' ) ) {
+			return Validate::invalid_input();
+		}
+		if ( $request->has_param( 'new_password' ) ) {
+			$result = TeacherService::change_own_password( $teacher_id, $request['current_password'], $request['new_password'], TeacherAuth::token() );
+			if ( $result instanceof WP_Error ) {
+				return $result;
+			}
+		}
+		if ( $request->has_param( 'locale' ) ) {
+			$result = TeacherService::set_own_locale( $teacher_id, $request['locale'] );
+			if ( $result instanceof WP_Error ) {
+				return $result;
+			}
+		}
+		return new WP_REST_Response( [ 'teacher' => AuthController::public_teacher( TeacherRepository::find( $teacher_id ) ) ] );
+	}
+
+	/**
+	 * GET /i18n/{locale}: public PWA texts (needed before login, contain nothing private).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function strings( WP_REST_Request $request ): WP_REST_Response {
+		$locale = Locales::resolve( (string) $request['locale'], Locales::supported(), Settings::get( 'fallback_locale' ) );
+		Locales::use_for_plugin( $locale );
+		$strings = Strings::all();
+		Locales::reset_plugin();
+		return new WP_REST_Response(
+			[
+				'locale'  => $locale,
+				'strings' => $strings,
+			]
 		);
-		return $result instanceof WP_Error ? $result : new WP_REST_Response( [ 'ok' => true ] );
 	}
 
 	/**
@@ -109,7 +151,9 @@ final class TeacherController {
 		}
 		foreach ( LessonRepository::for_teacher( $teacher_id, $lesson['lesson_date'], $lesson['lesson_date'] ) as $row ) {
 			if ( (int) $row['id'] === (int) $lesson['id'] ) {
-				return new WP_REST_Response( self::lesson_fields( $row ) );
+				return new WP_REST_Response(
+					self::lesson_fields( $row ) + [ 'previous_notes' => LessonNoteRepository::previous( $teacher_id, (int) $lesson['student_id'], $lesson['lesson_date'] ) ]
+				);
 			}
 		}
 		return Validate::not_found();
@@ -176,6 +220,7 @@ final class TeacherController {
 				'id'         => (int) $row['student_id'],
 				'first_name' => $row['first_name'],
 				'last_name'  => $row['last_name'],
+				'mode'       => $row['mode'],
 			],
 			'note'       => $row['note'] ?? '',
 		];

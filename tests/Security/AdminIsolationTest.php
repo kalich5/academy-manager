@@ -10,7 +10,9 @@ namespace AcademyManager\Tests\Security;
 use AcademyManager\Auth\SessionManager;
 use AcademyManager\REST\Api;
 use AcademyManager\REST\TeacherAuth;
+use AcademyManager\Repositories\LessonNoteRepository;
 use AcademyManager\Repositories\LessonRepository;
+use AcademyManager\Repositories\TeacherRepository;
 use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\LessonService;
 use AcademyManager\Services\StudentService;
@@ -53,6 +55,8 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 	public function tear_down(): void {
 		unset( $_COOKIE[ SessionManager::COOKIE ] );
 		wp_set_current_user( 0 );
+		// rest_do_request() skips rest_post_dispatch, where real requests restore the locale.
+		TeacherAuth::restore_locale();
 		parent::tear_down();
 	}
 
@@ -212,5 +216,74 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 		$request->set_param( 'current_password', 'long password 1' );
 		$request->set_param( 'new_password', 'another long one' );
 		$this->assertSame( 403, rest_do_request( $request )->get_status() );
+	}
+
+	public function test_pwa_texts_are_public_and_translated(): void {
+		$response = $this->call( 'GET', '/i18n/pl_PL' );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'pl_PL', $response->get_data()['locale'] );
+		$this->assertSame( 'Logowanie', $response->get_data()['strings']['login_title'] );
+
+		$this->assertSame( 'cs_CZ', $this->call( 'GET', '/i18n/xx_XX' )->get_data()['locale'] );
+		// The site's own translations are back afterwards.
+		$this->assertSame( 'Sign in', __( 'Sign in', 'academy-manager' ) );
+	}
+
+	public function test_teacher_responses_use_the_teachers_language(): void {
+		TeacherRepository::update( $this->petr, [ 'locale' => 'pl_PL' ] );
+		$response = $this->call( 'GET', "/me/lessons/{$this->anna_lesson}", $this->petr );
+		$this->assertSame( 404, $response->get_status() );
+		$this->assertSame( 'Nie znaleziono rekordu.', $response->get_data()['message'] );
+
+		TeacherAuth::restore_locale();
+		$this->assertSame( 'The record was not found.', __( 'The record was not found.', 'academy-manager' ) );
+	}
+
+	public function test_teacher_changes_only_own_language(): void {
+		$response = $this->call( 'PATCH', '/me', $this->anna, [ 'locale' => 'de_DE' ] );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'de_DE', $response->get_data()['teacher']['locale'] );
+		$this->assertSame( 'cs_CZ', TeacherRepository::find( $this->petr )['locale'] );
+
+		$this->assertSame( 400, $this->call( 'PATCH', '/me', $this->anna, [ 'locale' => 'xx_XX' ] )->get_status() );
+		$this->assertSame( 400, $this->call( 'PATCH', '/me', $this->anna )->get_status() );
+	}
+
+	public function test_previous_notes_are_only_the_teachers_own(): void {
+		$this->assign( $this->petr, $this->emma );
+		$today      = wp_date( 'Y-m-d' );
+		$petr_today = LessonService::create(
+			[
+				'teacher_id'  => $this->petr,
+				'student_id'  => $this->emma,
+				'lesson_date' => $today,
+				'start_time'  => '12:00',
+				'end_time'    => '12:45',
+			],
+			1
+		);
+		$tomorrow   = LessonService::create(
+			[
+				'teacher_id'  => $this->anna,
+				'student_id'  => $this->emma,
+				'lesson_date' => wp_date( 'Y-m-d', time() + DAY_IN_SECONDS ),
+				'start_time'  => '10:00',
+				'end_time'    => '10:45',
+			],
+			1
+		);
+		LessonNoteRepository::save( $this->anna_lesson, $this->anna, 'Anna note' );
+		LessonNoteRepository::save( $petr_today, $this->petr, 'Petr note' );
+
+		$data = $this->call( 'GET', "/me/lessons/$tomorrow", $this->anna )->get_data();
+		$this->assertSame(
+			[
+				[
+					'date' => $today,
+					'body' => 'Anna note',
+				],
+			],
+			$data['previous_notes']
+		);
 	}
 }

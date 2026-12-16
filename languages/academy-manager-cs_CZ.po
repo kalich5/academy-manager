@@ -1,0 +1,264 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Academy Manager\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: academy-manager\n"
+
+msgid "Too many failed attempts. Please try again later."
+msgstr "Příliš mnoho neúspěšných pokusů. Zkuste to prosím později."
+
+msgid "Invalid username or password."
+msgstr "Nesprávné uživatelské jméno nebo heslo."
+
+msgid "Sign in"
+msgstr "Přihlášení"
+
+msgid "Academy Manager for teachers"
+msgstr "Academy Manager pro učitele"
+
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "After signing in, the app switches to your language (Czech, Polish, Slovak, German or English). You do not need a WordPress account."
+msgstr "Aplikace se po přihlášení přepne do jazyka, který máte nastavený (čeština, polština, slovenština, němčina nebo angličtina). Nepotřebujete účet ve WordPressu."
+
+msgid "Hello, %s"
+msgstr "Dobrý den, %s"
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "Week"
+msgstr "Týden"
+
+msgid "Substitute"
+msgstr "Zástup"
+
+msgid "Calendar"
+msgstr "Kalendář"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Scheduled"
+msgstr "Naplánováno"
+
+msgid "Taught"
+msgstr "Odučeno"
+
+msgid "Not taught"
+msgstr "Neodučeno"
+
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+msgid "Right now"
+msgstr "Právě teď"
+
+msgid "To record"
+msgstr "K zapsání"
+
+msgid "Trial lesson"
+msgstr "Zkušební lekce"
+
+msgid "Makeup lesson"
+msgstr "Náhradní lekce"
+
+msgid "I cannot teach / request a substitute"
+msgstr "Nemohu učit / požádat o zástup"
+
+msgid "No lessons today."
+msgstr "Dnes nemáte žádné lekce."
+
+msgid "No lessons this week."
+msgstr "Tento týden nemáte žádné lekce."
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Why was there no lesson?"
+msgstr "Proč se neučilo?"
+
+msgid "Note (optional)"
+msgstr "Poznámka (volitelné)"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Whether the lesson is paid is decided by the admin according to the configured rules."
+msgstr "Zda se lekce platí, rozhoduje admin podle nastavených pravidel."
+
+msgid "Choose a reason."
+msgstr "Vyberte důvod."
+
+msgid "Recorded"
+msgstr "Zapsáno"
+
+msgid "Lesson note (optional)"
+msgstr "Poznámka k lekci (volitelné)"
+
+msgid "Back to today"
+msgstr "Zpět na dnešek"
+
+msgid "The lesson is counted automatically. You do not need to fill in or send anything."
+msgstr "Lekce se automaticky započítá do výplaty. Nemusíte nic vypisovat ani posílat."
+
+msgid "My week"
+msgstr "Můj týden"
+
+msgid "Lessons: %s"
+msgstr "Lekcí: %s"
+
+msgid "Previous week"
+msgstr "Předchozí týden"
+
+msgid "Next week"
+msgstr "Další týden"
+
+msgid "Lesson detail"
+msgstr "Detail lekce"
+
+msgid "Note from the previous lesson"
+msgstr "Poznámka z minulé hodiny"
+
+msgid "Add a lesson note"
+msgstr "Přidat poznámku k lekci"
+
+msgid "Edit the lesson note"
+msgstr "Upravit poznámku k lekci"
+
+msgid "Notes"
+msgstr "Poznámky"
+
+msgid "Note for this lesson"
+msgstr "Poznámka k této lekci"
+
+msgid "Save note"
+msgstr "Uložit poznámku"
+
+msgid "Previous notes"
+msgstr "Předchozí poznámky"
+
+msgid "Only you and the admin see notes. They have nothing to do with pay."
+msgstr "Poznámky vidí jen vy a admin. S výplatou nijak nesouvisí."
+
+msgid "user %s"
+msgstr "uživatel %s"
+
+msgid "App language"
+msgstr "Jazyk aplikace"
+
+msgid "My students"
+msgstr "Moji žáci"
+
+msgid "The admin assigns students to you."
+msgstr "Žáky vám přiřazuje admin."
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "School / studio"
+msgstr "Škola / studio"
+
+msgid "At home"
+msgstr "Doma"
+
+msgid "Change password"
+msgstr "Změnit heslo"
+
+msgid "Current password"
+msgstr "Současné heslo"
+
+msgid "New password (at least 10 characters)"
+msgstr "Nové heslo (alespoň 10 znaků)"
+
+msgid "Password changed. Your other devices were signed out."
+msgstr "Heslo je změněno. Ostatní zařízení byla odhlášena."
+
+msgid "Sign out"
+msgstr "Odhlásit se"
+
+msgid "I cannot teach"
+msgstr "Nemohu učit"
+
+msgid "My calendar"
+msgstr "Můj kalendář"
+
+msgid "This part is coming in the next version of the app."
+msgstr "Tato část přijde v další verzi aplikace."
+
+msgid "Saved"
+msgstr "Uloženo"
+
+msgid "Something went wrong. Please try again."
+msgstr "Něco se pokazilo. Zkuste to prosím znovu."
+
+msgid "No connection. Check the internet and try again."
+msgstr "Není připojení. Zkontrolujte internet a zkuste to znovu."
+
+msgid "Child absent"
+msgstr "Dítě chybí"
+
+msgid "Cancelled by parent"
+msgstr "Zrušeno rodičem"
+
+msgid "Cancelled by teacher"
+msgstr "Zrušeno učitelem"
+
+msgid "Other"
+msgstr "Jiný důvod"
+
+msgid "A secure (HTTPS) connection is required."
+msgstr "Je nutné zabezpečené připojení (HTTPS)."
+
+msgid "Please log in."
+msgstr "Přihlaste se prosím."
+
+msgid "Your session has expired. Please reload the app."
+msgstr "Vaše přihlášení vypršelo. Načtěte prosím aplikaci znovu."
+
+msgid "This student is already assigned to this teacher in that period."
+msgstr "Tento žák je tomuto učiteli v daném období už přiřazen."
+
+msgid "Lesson generation is already running. Try again in a minute."
+msgstr "Generování lekcí už běží. Zkuste to za minutu."
+
+msgid "This lesson was cancelled."
+msgstr "Tato lekce byla zrušena."
+
+msgid "Attendance can be entered once the lesson has started."
+msgstr "Docházku lze zapsat, až lekce začne."
+
+msgid "Only a lesson that has not been processed yet can be moved."
+msgstr "Přesunout lze jen lekci, která ještě nebyla zpracována."
+
+msgid "There is no teaching on this day."
+msgstr "V tento den se neučí."
+
+msgid "This time overlaps another lesson of the same teacher or student."
+msgstr "Tento čas se překrývá s jinou lekcí stejného učitele nebo žáka."
+
+msgid "This month is closed for payroll and can no longer be changed."
+msgstr "Tento měsíc je uzavřený pro výplaty a už ho nelze měnit."
+
+msgid "The student is not assigned to this teacher for the whole period."
+msgstr "Žák není tomuto učiteli přiřazen po celé období."
+
+msgid "This username is already taken."
+msgstr "Toto uživatelské jméno už je obsazené."
+
+msgid "The current password is not correct."
+msgstr "Současné heslo není správné."
+
+msgid "Some fields are missing or invalid."
+msgstr "Některá pole chybí nebo nejsou platná."
+
+msgid "The record was not found."
+msgstr "Záznam nebyl nalezen."

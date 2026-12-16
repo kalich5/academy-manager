@@ -1,0 +1,264 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Academy Manager\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: academy-manager\n"
+
+msgid "Too many failed attempts. Please try again later."
+msgstr "Zbyt wiele nieudanych prób. Spróbuj ponownie później."
+
+msgid "Invalid username or password."
+msgstr "Nieprawidłowa nazwa użytkownika lub hasło."
+
+msgid "Sign in"
+msgstr "Logowanie"
+
+msgid "Academy Manager for teachers"
+msgstr "Academy Manager dla nauczycieli"
+
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+msgid "Password"
+msgstr "Hasło"
+
+msgid "After signing in, the app switches to your language (Czech, Polish, Slovak, German or English). You do not need a WordPress account."
+msgstr "Po zalogowaniu aplikacja przełączy się na Twój język (czeski, polski, słowacki, niemiecki lub angielski). Nie potrzebujesz konta WordPress."
+
+msgid "Hello, %s"
+msgstr "Dzień dobry, %s"
+
+msgid "Today"
+msgstr "Dziś"
+
+msgid "Week"
+msgstr "Tydzień"
+
+msgid "Substitute"
+msgstr "Zastępstwo"
+
+msgid "Calendar"
+msgstr "Kalendarz"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Scheduled"
+msgstr "Zaplanowane"
+
+msgid "Taught"
+msgstr "Przeprowadzone"
+
+msgid "Not taught"
+msgstr "Nieprzeprowadzone"
+
+msgid "Cancelled"
+msgstr "Odwołane"
+
+msgid "Right now"
+msgstr "Teraz"
+
+msgid "To record"
+msgstr "Do wpisania"
+
+msgid "Trial lesson"
+msgstr "Lekcja próbna"
+
+msgid "Makeup lesson"
+msgstr "Lekcja zastępcza"
+
+msgid "I cannot teach / request a substitute"
+msgstr "Nie mogę uczyć / poproś o zastępstwo"
+
+msgid "No lessons today."
+msgstr "Dziś nie masz lekcji."
+
+msgid "No lessons this week."
+msgstr "W tym tygodniu nie masz lekcji."
+
+msgid "Back"
+msgstr "Wstecz"
+
+msgid "Why was there no lesson?"
+msgstr "Dlaczego lekcja się nie odbyła?"
+
+msgid "Note (optional)"
+msgstr "Notatka (opcjonalnie)"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Whether the lesson is paid is decided by the admin according to the configured rules."
+msgstr "O tym, czy lekcja jest płatna, decyduje administrator według ustalonych zasad."
+
+msgid "Choose a reason."
+msgstr "Wybierz powód."
+
+msgid "Recorded"
+msgstr "Zapisano"
+
+msgid "Lesson note (optional)"
+msgstr "Notatka do lekcji (opcjonalnie)"
+
+msgid "Back to today"
+msgstr "Wróć do dziś"
+
+msgid "The lesson is counted automatically. You do not need to fill in or send anything."
+msgstr "Lekcja zostanie automatycznie wliczona. Nie musisz niczego wypełniać ani wysyłać."
+
+msgid "My week"
+msgstr "Mój tydzień"
+
+msgid "Lessons: %s"
+msgstr "Lekcje: %s"
+
+msgid "Previous week"
+msgstr "Poprzedni tydzień"
+
+msgid "Next week"
+msgstr "Następny tydzień"
+
+msgid "Lesson detail"
+msgstr "Szczegóły lekcji"
+
+msgid "Note from the previous lesson"
+msgstr "Notatka z poprzedniej lekcji"
+
+msgid "Add a lesson note"
+msgstr "Dodaj notatkę do lekcji"
+
+msgid "Edit the lesson note"
+msgstr "Edytuj notatkę do lekcji"
+
+msgid "Notes"
+msgstr "Notatki"
+
+msgid "Note for this lesson"
+msgstr "Notatka do tej lekcji"
+
+msgid "Save note"
+msgstr "Zapisz notatkę"
+
+msgid "Previous notes"
+msgstr "Poprzednie notatki"
+
+msgid "Only you and the admin see notes. They have nothing to do with pay."
+msgstr "Notatki widzisz tylko Ty i administrator. Nie mają związku z wynagrodzeniem."
+
+msgid "user %s"
+msgstr "użytkownik %s"
+
+msgid "App language"
+msgstr "Język aplikacji"
+
+msgid "My students"
+msgstr "Moi uczniowie"
+
+msgid "The admin assigns students to you."
+msgstr "Uczniów przydziela Ci administrator."
+
+msgid "Open"
+msgstr "Otwórz"
+
+msgid "School / studio"
+msgstr "Szkoła / studio"
+
+msgid "At home"
+msgstr "W domu"
+
+msgid "Change password"
+msgstr "Zmień hasło"
+
+msgid "Current password"
+msgstr "Obecne hasło"
+
+msgid "New password (at least 10 characters)"
+msgstr "Nowe hasło (co najmniej 10 znaków)"
+
+msgid "Password changed. Your other devices were signed out."
+msgstr "Hasło zostało zmienione. Inne urządzenia zostały wylogowane."
+
+msgid "Sign out"
+msgstr "Wyloguj się"
+
+msgid "I cannot teach"
+msgstr "Nie mogę uczyć"
+
+msgid "My calendar"
+msgstr "Mój kalendarz"
+
+msgid "This part is coming in the next version of the app."
+msgstr "Ta część pojawi się w kolejnej wersji aplikacji."
+
+msgid "Saved"
+msgstr "Zapisano"
+
+msgid "Something went wrong. Please try again."
+msgstr "Coś poszło nie tak. Spróbuj ponownie."
+
+msgid "No connection. Check the internet and try again."
+msgstr "Brak połączenia. Sprawdź internet i spróbuj ponownie."
+
+msgid "Child absent"
+msgstr "Dziecko nieobecne"
+
+msgid "Cancelled by parent"
+msgstr "Odwołane przez rodzica"
+
+msgid "Cancelled by teacher"
+msgstr "Odwołane przez nauczyciela"
+
+msgid "Other"
+msgstr "Inny powód"
+
+msgid "A secure (HTTPS) connection is required."
+msgstr "Wymagane jest bezpieczne połączenie (HTTPS)."
+
+msgid "Please log in."
+msgstr "Zaloguj się."
+
+msgid "Your session has expired. Please reload the app."
+msgstr "Sesja wygasła. Załaduj aplikację ponownie."
+
+msgid "This student is already assigned to this teacher in that period."
+msgstr "Ten uczeń jest już przypisany do tego nauczyciela w tym okresie."
+
+msgid "Lesson generation is already running. Try again in a minute."
+msgstr "Generowanie lekcji już trwa. Spróbuj za minutę."
+
+msgid "This lesson was cancelled."
+msgstr "Ta lekcja została odwołana."
+
+msgid "Attendance can be entered once the lesson has started."
+msgstr "Obecność można wpisać dopiero po rozpoczęciu lekcji."
+
+msgid "Only a lesson that has not been processed yet can be moved."
+msgstr "Przenieść można tylko lekcję, która nie została jeszcze rozliczona."
+
+msgid "There is no teaching on this day."
+msgstr "W tym dniu nie ma zajęć."
+
+msgid "This time overlaps another lesson of the same teacher or student."
+msgstr "Ten termin nakłada się na inną lekcję tego samego nauczyciela lub ucznia."
+
+msgid "This month is closed for payroll and can no longer be changed."
+msgstr "Ten miesiąc jest zamknięty do rozliczeń i nie można go już zmieniać."
+
+msgid "The student is not assigned to this teacher for the whole period."
+msgstr "Uczeń nie jest przypisany do tego nauczyciela na cały okres."
+
+msgid "This username is already taken."
+msgstr "Ta nazwa użytkownika jest już zajęta."
+
+msgid "The current password is not correct."
+msgstr "Obecne hasło jest nieprawidłowe."
+
+msgid "Some fields are missing or invalid."
+msgstr "Niektóre pola są puste lub nieprawidłowe."
+
+msgid "The record was not found."
+msgstr "Nie znaleziono rekordu."

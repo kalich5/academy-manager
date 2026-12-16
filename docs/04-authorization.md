@@ -31,6 +31,7 @@ Status: Phase 0 design.
 | POST | `/auth/login` | none (rate-limited) |
 | POST | `/auth/logout` | session + CSRF |
 | GET | `/calendar/{token}.ics` | ICS token |
+| GET | `/i18n/{locale}` | none: only the PWA's own UI texts, needed before login |
 
 ### Teacher (session; CSRF on writes)
 | Method | Route | Purpose |
@@ -54,7 +55,7 @@ Status: Phase 0 design.
 Attendance rules: only the actual teacher; only for lessons that have started (local time); not in a locked payroll period.
 
 ### Admin (`manage_options` + WP REST nonce)
-Implemented (Phase 3, `src/REST/AdminController.php`): `GET/POST /admin/teachers`, `PATCH /admin/teachers/{id}`, `POST /admin/teachers/{id}/password`, `GET/POST /admin/students`, `PATCH /admin/students/{id}`, `GET/POST /admin/assignments`, `PATCH /admin/assignments/{id}` (end date only). Phase 4: `GET/POST /admin/schedules`, `PATCH /admin/schedules/{id}` (valid_to, is_active), `GET/POST /admin/no-teaching-days`, `DELETE /admin/no-teaching-days/{id}`, `POST /admin/generation/run`, `GET /admin/generation-issues`. Phase 5: `GET/POST /admin/lessons` (one-off/trial), `PATCH /admin/lessons/{id}` (move one occurrence; status + reason + source), `GET /admin/cancellation-reasons`, `PATCH /admin/cancellation-reasons/{id}` (payroll_rule, is_active). Teacher side: `PATCH /me`, `GET /me/students`, `GET /me/lessons`, `GET /me/lessons/{id}`, `POST /me/lessons/{id}/attendance`, `PUT /me/lessons/{id}/note`, `GET /me/cancellation-reasons`.
+Implemented (Phase 3, `src/REST/AdminController.php`): `GET/POST /admin/teachers`, `PATCH /admin/teachers/{id}`, `POST /admin/teachers/{id}/password`, `GET/POST /admin/students`, `PATCH /admin/students/{id}`, `GET/POST /admin/assignments`, `PATCH /admin/assignments/{id}` (end date only). Phase 4: `GET/POST /admin/schedules`, `PATCH /admin/schedules/{id}` (valid_to, is_active), `GET/POST /admin/no-teaching-days`, `DELETE /admin/no-teaching-days/{id}`, `POST /admin/generation/run`, `GET /admin/generation-issues`. Phase 5: `GET/POST /admin/lessons` (one-off/trial), `PATCH /admin/lessons/{id}` (move one occurrence; status + reason + source), `GET /admin/cancellation-reasons`, `PATCH /admin/cancellation-reasons/{id}` (payroll_rule, is_active). Teacher side: `PATCH /me` (password and/or `locale`), `GET /me/students`, `GET /me/lessons`, `GET /me/lessons/{id}` (adds the teacher's own `previous_notes` for that student), `POST /me/lessons/{id}/attendance`, `PUT /me/lessons/{id}/note`, `GET /me/cancellation-reasons`.
 
 Planned: `/admin/lessons` makeup, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
 

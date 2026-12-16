@@ -10,3 +10,4 @@ dist/
 coverage/
 .phpunit.result.cache
 *.zip
+.claude/launch.json

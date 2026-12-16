@@ -35,4 +35,27 @@ final class Locales {
 	public static function resolve( string $locale, array $supported, string $fallback = self::FALLBACK ): string {
 		return in_array( $locale, $supported, true ) ? $locale : $fallback;
 	}
+
+	/**
+	 * Loads the plugin's own translations for $locale under the current WP locale.
+	 *
+	 * switch_to_locale() is not used: it refuses locales whose core language pack is not installed
+	 * (the site may only have Czech), and teachers must still get their language.
+	 *
+	 * @param string $locale Supported locale.
+	 */
+	public static function use_for_plugin( string $locale ): void {
+		unload_textdomain( 'academy-manager', true );
+		if ( 'en_US' !== $locale ) {
+			load_textdomain( 'academy-manager', dirname( ACADEMY_MANAGER_FILE ) . '/languages/academy-manager-' . $locale . '.mo' );
+		}
+	}
+
+	/**
+	 * Back to the site's own translations of the plugin.
+	 */
+	public static function reset_plugin(): void {
+		unload_textdomain( 'academy-manager', true );
+		Plugin::load_textdomain();
+	}
 }

@@ -43,6 +43,33 @@ final class LessonNoteRepository extends BaseRepository {
 	}
 
 	/**
+	 * The teacher's notes on earlier lessons of the same student, newest first.
+	 *
+	 * @param int    $teacher_id Teacher.
+	 * @param int    $student_id Student.
+	 * @param string $before     Y-m-d (exclusive).
+	 * @param int    $limit      Max rows.
+	 * @return array<int,array{date:string,body:string}>
+	 */
+	public static function previous( int $teacher_id, int $student_id, string $before, int $limit = 5 ): array {
+		global $wpdb;
+		$table   = self::table();
+		$lessons = LessonRepository::table_name();
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT l.lesson_date AS date, n.body FROM $table n JOIN $lessons l ON l.id = n.lesson_id
+				WHERE n.teacher_id = %d AND l.student_id = %d AND l.lesson_date < %s
+				ORDER BY l.lesson_date DESC, l.start_time DESC LIMIT %d",
+				$teacher_id,
+				$student_id,
+				$before,
+				$limit
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
 	 * Creates, updates or (empty body) deletes the teacher's note.
 	 *
 	 * @param int    $lesson_id  Lesson.

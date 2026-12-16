@@ -98,7 +98,7 @@ final class LessonRepository extends BaseRepository {
 		$reasons  = CancellationReasonRepository::table_name();
 		return $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT l.*, s.first_name, s.last_name, n.body AS note, r.code AS reason_code
+				"SELECT l.*, s.first_name, s.last_name, s.mode, n.body AS note, r.code AS reason_code
 				FROM $table l
 				JOIN $students s ON s.id = l.student_id
 				LEFT JOIN $notes n ON n.lesson_id = l.id AND n.teacher_id = %d

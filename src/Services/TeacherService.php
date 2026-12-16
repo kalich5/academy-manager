@@ -149,4 +149,30 @@ final class TeacherService {
 		AuditLog::record( 'teacher', $teacher_id, 'password_changed', 'teacher', $teacher_id );
 		return true;
 	}
+
+	/**
+	 * Teacher picks their app language (Profile screen); the admin can change it too.
+	 *
+	 * @param int   $teacher_id Authenticated teacher.
+	 * @param mixed $locale     One of the supported locales.
+	 */
+	public static function set_own_locale( int $teacher_id, mixed $locale ): true|WP_Error {
+		if ( ! in_array( $locale, Locales::supported(), true ) ) {
+			return Validate::invalid_input();
+		}
+		$teacher = TeacherRepository::find( $teacher_id );
+		TeacherRepository::update( $teacher_id, [ 'locale' => $locale ] );
+		AuditLog::record(
+			'teacher',
+			$teacher_id,
+			'locale_changed',
+			'teacher',
+			$teacher_id,
+			[
+				'old' => $teacher['locale'] ?? null,
+				'new' => $locale,
+			]
+		);
+		return true;
+	}
 }
