@@ -22,6 +22,8 @@ final class Api {
 	 */
 	public static function register(): void {
 		add_action( 'rest_api_init', [ AuthController::class, 'register_routes' ] );
+		add_action( 'rest_api_init', [ TeacherController::class, 'register_routes' ] );
+		add_action( 'rest_api_init', [ AdminController::class, 'register_routes' ] );
 		add_filter( 'rest_post_dispatch', [ self::class, 'private_headers' ], 10, 3 );
 	}
 

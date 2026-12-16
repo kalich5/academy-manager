@@ -1,0 +1,169 @@
+<?php
+/**
+ * Admin-only routes and teacher-to-teacher isolation.
+ *
+ * @package AcademyManager
+ */
+
+namespace AcademyManager\Tests\Security;
+
+use AcademyManager\Auth\SessionManager;
+use AcademyManager\REST\Api;
+use AcademyManager\REST\TeacherAuth;
+use AcademyManager\Services\AssignmentService;
+use AcademyManager\Services\StudentService;
+use AcademyManager\Services\TeacherService;
+use WP_REST_Request;
+use WP_REST_Response;
+use WP_UnitTestCase;
+
+/**
+ * Security regression tests (docs/15-security.md: AdminOnlyOperationsTest, TeacherIsolationTest).
+ */
+final class AdminIsolationTest extends WP_UnitTestCase {
+
+	private int $anna;
+	private int $petr;
+	private int $emma;
+	private int $karel;
+
+	public function set_up(): void {
+		parent::set_up();
+		$this->anna  = $this->teacher( 'anna' );
+		$this->petr  = $this->teacher( 'petr' );
+		$this->emma  = $this->student( 'Emma' );
+		$this->karel = $this->student( 'Karel' );
+		$this->assign( $this->anna, $this->emma );
+		$this->assign( $this->petr, $this->karel );
+	}
+
+	public function tear_down(): void {
+		unset( $_COOKIE[ SessionManager::COOKIE ] );
+		wp_set_current_user( 0 );
+		parent::tear_down();
+	}
+
+	/**
+	 * Creates a teacher.
+	 *
+	 * @param string $username Username.
+	 */
+	private function teacher( string $username ): int {
+		return TeacherService::create(
+			[
+				'username'   => $username,
+				'password'   => 'long password 1',
+				'first_name' => ucfirst( $username ),
+				'last_name'  => 'X',
+			],
+			1
+		);
+	}
+
+	/**
+	 * Creates a student.
+	 *
+	 * @param string $first_name First name.
+	 */
+	private function student( string $first_name ): int {
+		return StudentService::create(
+			[
+				'first_name' => $first_name,
+				'last_name'  => 'Y',
+			],
+			1
+		);
+	}
+
+	/**
+	 * Assigns from today, open-ended.
+	 *
+	 * @param int $teacher Teacher id.
+	 * @param int $student Student id.
+	 */
+	private function assign( int $teacher, int $student ): void {
+		AssignmentService::create(
+			[
+				'teacher_id' => $teacher,
+				'student_id' => $student,
+				'valid_from' => wp_date( 'Y-m-d' ),
+			],
+			1
+		);
+	}
+
+	/**
+	 * REST call, optionally as a teacher (cookie + valid CSRF).
+	 *
+	 * @param string              $method     HTTP method.
+	 * @param string              $route      Route below the namespace.
+	 * @param int|null            $teacher_id Teacher to act as.
+	 * @param array<string,mixed> $params     Params.
+	 */
+	private function call( string $method, string $route, ?int $teacher_id = null, array $params = [] ): WP_REST_Response {
+		unset( $_COOKIE[ SessionManager::COOKIE ] );
+		$request = new WP_REST_Request( $method, '/' . Api::ROUTE_NAMESPACE . $route );
+		if ( null !== $teacher_id ) {
+			$token                             = SessionManager::create( $teacher_id, '', time() );
+			$_COOKIE[ SessionManager::COOKIE ] = $token;
+			$request->set_header( TeacherAuth::CSRF_HEADER, SessionManager::csrf_token( $token ) );
+		}
+		foreach ( $params as $key => $value ) {
+			$request->set_param( $key, $value );
+		}
+		return rest_do_request( $request );
+	}
+
+	public function test_teacher_session_cannot_use_any_admin_route(): void {
+		$attempts = [
+			[ 'GET', '/admin/teachers' ],
+			[ 'POST', '/admin/teachers' ],
+			[ 'PATCH', "/admin/teachers/{$this->anna}" ],
+			[ 'POST', "/admin/teachers/{$this->anna}/password" ],
+			[ 'GET', '/admin/students' ],
+			[ 'POST', '/admin/students' ],
+			[ 'GET', '/admin/assignments' ],
+			[ 'POST', '/admin/assignments' ],
+			[ 'PATCH', '/admin/assignments/1' ],
+		];
+		$params   = [
+			'teacher_id' => $this->anna,
+			'student_id' => $this->karel,
+			'valid_from' => '2027-01-01',
+		];
+		foreach ( $attempts as [ $method, $route ] ) {
+			$status = $this->call( $method, $route, $this->anna, $params )->get_status();
+			$this->assertContains( $status, [ 401, 403 ], "$method $route returned $status" );
+		}
+	}
+
+	public function test_admin_can_list_teachers_without_password_hashes(): void {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$response = $this->call( 'GET', '/admin/teachers' );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 2, $response->get_data() );
+		$this->assertArrayNotHasKey( 'password_hash', $response->get_data()[0] );
+	}
+
+	public function test_editor_is_not_an_admin(): void {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'editor' ] ) );
+		$this->assertSame( 403, $this->call( 'GET', '/admin/teachers' )->get_status() );
+	}
+
+	public function test_teacher_sees_only_own_students_whatever_the_parameters(): void {
+		$response = $this->call( 'GET', '/me/students', $this->anna, [ 'teacher_id' => $this->petr ] );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( [ $this->emma ], array_column( $response->get_data(), 'id' ) );
+
+		$response = $this->call( 'GET', '/me/students', $this->petr );
+		$this->assertSame( [ $this->karel ], array_column( $response->get_data(), 'id' ) );
+	}
+
+	public function test_password_change_requires_csrf(): void {
+		$_COOKIE[ SessionManager::COOKIE ] = SessionManager::create( $this->anna, '', time() );
+		$request                           = new WP_REST_Request( 'PATCH', '/' . Api::ROUTE_NAMESPACE . '/me' );
+		$request->set_param( 'current_password', 'long password 1' );
+		$request->set_param( 'new_password', 'another long one' );
+		$this->assertSame( 403, rest_do_request( $request )->get_status() );
+	}
+}

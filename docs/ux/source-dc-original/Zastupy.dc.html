@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Zástupy a žádosti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B2430}
+a{color:#1F6F6B}a:hover{color:#15524F}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;display:flex;background:#F6F4EF;overflow:hidden">
+<div style="width:220px;flex:none;background:#1B2430;color:#C9D1DB;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+<div style="font-weight:700;font-size:17px;color:#fff;padding:0 10px 18px">Academy Manager</div>
+<a href="Main.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Přehled</a><a href="Rozvrh.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Rozvrh a lekce</a><a href="Zastupy.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:#2C6E6A">Zástupy a žádosti</a><a href="Vyplaty.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Výplaty</a><a href="Vykazy.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Výkazy učitelů</a><a href="Sazby.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Sazby učitelů</a><a href="Zaci.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Žáci a balíčky</a><a href="Pravidla.dc.html" style="display:block;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#C9D1DB;background:transparent">Pravidla náhrad</a><div style="margin-top:18px;padding:0 12px;font-size:11px;letter-spacing:.08em;color:#7D8896">SPRÁVA</div>
+<div style="padding:8px 12px;font-size:14px;color:#8E99A6">Učitelé</div><div style="padding:8px 12px;font-size:14px;color:#8E99A6">Prázdniny a svátky</div><div style="padding:8px 12px;font-size:14px;color:#8E99A6">Nastavení</div>
+</div>
+<div style="flex:1;padding:28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<div><h1 style="margin:0;font-size:26px;font-weight:700">Zástupy a žádosti</h1><div style="margin-top:4px;font-size:14px;color:#5B6572">2 čekají na vyřízení</div></div>
+
+</div>
+<div style="display:flex;gap:18px;flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:14px;flex:1.4">
+<div style="background:#fff;border:1px solid #E3DFD6;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:16px">Anna nemůže učit</div><span style="display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7A4B00;background:#FCEBC5">Čeká na vyřízení</span></div>
+<div style="font-size:14px;color:#5B6572">Emma K. · st 16. 12., 16:00–16:45<br>Důvod: nemoc</div>
+<div style="font-size:14px;display:flex;gap:8px;align-items:center"><span style="color:#5B6572">Navržený zástup:</span><b>Petra</b><span style="color:#14532D;font-size:13px">volný, bez kolize</span></div>
+<div style="display:flex;gap:10px"><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#1F6F6B;color:#fff">Schválit zástup</a><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:#1B2430;border:1px solid #CFCAC0">Vybrat jiného</a><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:#1B2430;border:1px solid #CFCAC0">Zamítnout</a></div>
+</div>
+<div style="background:#fff;border:1px solid #E3DFD6;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:16px">Kasia nemůže učit</div><span style="display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#7A4B00;background:#FCEBC5">Čeká na vyřízení</span></div>
+<div style="font-size:14px;color:#5B6572">Zofia R. · čt 17. 12., 15:15–16:00<br>Důvod: školení</div>
+<div style="font-size:14px;display:flex;gap:8px;align-items:center"><span style="color:#5B6572">Navržený zástup:</span><b>bez návrhu</b><span style="color:#14532D;font-size:13px">volný, bez kolize</span></div>
+<div style="display:flex;gap:10px"><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#1F6F6B;color:#fff">Schválit zástup</a><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:#1B2430;border:1px solid #CFCAC0">Vybrat jiného</a><a href="#" style="display:inline-block;padding:11px 18px;min-height:20px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;background:#fff;color:#1B2430;border:1px solid #CFCAC0">Zamítnout</a></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid #E3DFD6;border-radius:12px;flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:flex-start">
+<div style="font-weight:700;font-size:16px">Jak zástup funguje</div>
+<div style="font-size:14px;line-height:1.55;color:#3B4350">1. Učitel požádá o zástup z mobilu.<br>2. Admin schválí, vybere jiného nebo zamítne.<br>3. Systém před schválením zkontroluje kolize.<br>4. Teprve po schválení se lekce objeví zástupci v aplikaci i v kalendáři.</div>
+<div style="padding:12px;background:#E3F0EE;border-radius:8px;font-size:13px;line-height:1.5;color:#15524F">Plánovaný i skutečný učitel zůstávají v historii odděleně, takže výplata jde správné osobě.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

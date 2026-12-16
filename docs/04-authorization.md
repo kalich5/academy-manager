@@ -20,7 +20,8 @@ Status: Phase 0 design.
 | Notifications | `recipient_type = teacher AND recipient_id = me` |
 | Notes | notes on lessons I may see; I may edit only my own notes |
 | Other teachers | for the substitute picker: id + display name of active teachers only |
-| Payroll, rates, audit log, settings | never |
+| Own monthly report with amounts, own current rates | yes, only their own (UX handoff decision 1) |
+| Other teachers' reports/rates, payroll closing/export, audit log, settings | never |
 
 ## Endpoints (`/wp-json/academy-manager/v1`)
 
@@ -53,7 +54,9 @@ Status: Phase 0 design.
 Attendance rules: only the actual teacher; only for lessons that have started (local time); not in a locked payroll period.
 
 ### Admin (`manage_options` + WP REST nonce)
-`/admin/teachers`, `/admin/students`, `/admin/assignments`, `/admin/schedules`, `/admin/no-teaching-days`, `/admin/lessons` (incl. move, cancel, makeup), `/admin/generation/run`, `/admin/generation-issues`, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
+Implemented (Phase 3, `src/REST/AdminController.php`): `GET/POST /admin/teachers`, `PATCH /admin/teachers/{id}`, `POST /admin/teachers/{id}/password`, `GET/POST /admin/students`, `PATCH /admin/students/{id}`, `GET/POST /admin/assignments`, `PATCH /admin/assignments/{id}` (end date only). Teacher side: `PATCH /me`, `GET /me/students`.
+
+Planned: `/admin/teachers`, `/admin/students`, `/admin/assignments`, `/admin/schedules`, `/admin/no-teaching-days`, `/admin/lessons` (incl. move, cancel, makeup), `/admin/generation/run`, `/admin/generation-issues`, `/admin/requests` (approve / reject / assign other / resolve), `/admin/rates`, `/admin/payroll/{period}` (calculate, lock, unlock), `/admin/audit-log`, `/admin/settings`, `/admin/teachers/{id}/sessions` (revoke).
 
 Admin pages may call services directly instead of these routes; either way the same policy and validation code runs.
 

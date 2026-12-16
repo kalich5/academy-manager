@@ -7,34 +7,30 @@
 
 namespace AcademyManager\Repositories;
 
-use AcademyManager\Database\Schema;
-
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- custom tables; nothing to cache at this scale.
 
 /**
  * Teacher table access.
  */
-final class TeacherRepository {
+final class TeacherRepository extends BaseRepository {
 
 	/**
-	 * Table name.
+	 * Short table name.
 	 */
-	private static function table(): string {
-		global $wpdb;
-		return Schema::table( $wpdb->prefix, 'teachers' );
+	protected static function name(): string {
+		return 'teachers';
 	}
 
 	/**
-	 * Teacher by id.
+	 * All teachers, active first, by name.
 	 *
-	 * @param int $id Teacher id.
-	 * @return array<string,mixed>|null
+	 * @return array<int,array<string,mixed>>
 	 */
-	public static function find( int $id ): ?array {
+	public static function all(): array {
 		global $wpdb;
 		$table = self::table();
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from code.
-		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE id = %d", $id ), ARRAY_A );
+		return $wpdb->get_results( "SELECT * FROM $table ORDER BY is_active DESC, last_name, first_name", ARRAY_A );
 	}
 
 	/**
@@ -51,7 +47,7 @@ final class TeacherRepository {
 	}
 
 	/**
-	 * Creates a teacher and returns the id.
+	 * Creates an active teacher and returns the id.
 	 *
 	 * @param string $username      Username.
 	 * @param string $password_hash Result of password_hash().
@@ -60,10 +56,7 @@ final class TeacherRepository {
 	 * @param string $locale        Locale, e.g. cs_CZ.
 	 */
 	public static function insert( string $username, string $password_hash, string $first_name, string $last_name, string $locale ): int {
-		global $wpdb;
-		$now = gmdate( 'Y-m-d H:i:s' );
-		$wpdb->insert(
-			self::table(),
+		return self::insert_row(
 			[
 				'username'      => $username,
 				'password_hash' => $password_hash,
@@ -71,22 +64,7 @@ final class TeacherRepository {
 				'last_name'     => $last_name,
 				'locale'        => $locale,
 				'is_active'     => 1,
-				'created_at'    => $now,
-				'updated_at'    => $now,
 			]
 		);
-		return (int) $wpdb->insert_id;
-	}
-
-	/**
-	 * Updates columns of one teacher.
-	 *
-	 * @param int                 $id      Teacher id.
-	 * @param array<string,mixed> $columns Column => value.
-	 */
-	public static function update( int $id, array $columns ): void {
-		global $wpdb;
-		$columns['updated_at'] = gmdate( 'Y-m-d H:i:s' );
-		$wpdb->update( self::table(), $columns, [ 'id' => $id ] );
 	}
 }

@@ -118,19 +118,21 @@ final class SessionManager {
 	}
 
 	/**
-	 * Revokes all sessions of a teacher (deactivation, password reset).
+	 * Revokes all sessions of a teacher (deactivation, password reset), optionally keeping one.
 	 *
-	 * @param int $teacher_id Teacher id.
+	 * @param int    $teacher_id   Teacher id.
+	 * @param string $except_token Raw token of a session to keep (the teacher's own after a password change).
 	 */
-	public static function revoke_all( int $teacher_id ): void {
+	public static function revoke_all( int $teacher_id, string $except_token = '' ): void {
 		global $wpdb;
 		$table = self::table();
 		$wpdb->query(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from code.
-				"UPDATE $table SET revoked_at = %s WHERE teacher_id = %d AND revoked_at IS NULL",
+				"UPDATE $table SET revoked_at = %s WHERE teacher_id = %d AND revoked_at IS NULL AND token_hash <> %s",
 				gmdate( 'Y-m-d H:i:s' ),
-				$teacher_id
+				$teacher_id,
+				'' === $except_token ? '' : self::hash( $except_token )
 			)
 		);
 	}

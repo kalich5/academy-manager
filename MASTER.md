@@ -855,3 +855,18 @@ The implementation is complete only when:
 24. Documentation matches implementation.
 
 Build for real use, not just a demo. When requirements are ambiguous, document the ambiguity and choose the safest configurable design rather than hardcoding an assumption.
+
+## Decisions from the UX handoff (2026-12-16) — these override the sections above
+
+Source: `docs/ux/README.md` (screens in `docs/ux/screens/`, confirmed business rules). Visual style, screens and texts follow `docs/ux/`.
+
+1. **A teacher sees their own amounts.** The teacher's monthly report (`MojeHodiny`) shows their own lessons with amounts and total, and their own rates in the table footer. Never another teacher's report or rates. The "My students" screen shows no amounts. This replaces "Teachers never see rates, amounts" in the Payroll section; admin-only remains for everything else in payroll (other teachers, closing, export).
+2. **Per-teacher rates:** price per lesson for 30, 45 and 60 minutes, plus a separate trial-lesson price (independent of length), each rate set valid from a date. Price of a lesson = the teacher's rate for its length valid on the lesson date (not pro-rata). Closed months are never recalculated; rate changes are audited.
+3. **Lesson type "trial"** (zkušební lekce) in addition to taught, substitution and paid cancellation.
+4. **Student mode:** `school_studio` or `home`.
+   - school/studio: 1 makeup per semester per weekly lesson (2 lessons a week = 2 makeups). After the entitlement is used, further absences are not made up: the lesson is forfeited from the prepaid lessons and paid to the teacher ("paid cancellation").
+   - home: always by agreement with the parent; no automatic limit.
+   - A lesson cancelled by the teacher and made up later does not count against the student's limit.
+5. **Prepaid lessons:** all students prepay — school/studio per semester, home per number of lessons. The system tracks remaining lessons and warns at 2 or fewer remaining and when the makeup limit is used up. Teachers see this status for their own students.
+6. **Semesters:** the admin enters semester dates at the start of each school year and confirms at the start of each semester which students continue.
+7. Lesson lengths are 30, 45 or 60 minutes.

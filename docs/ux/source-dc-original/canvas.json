@@ -1,0 +1,213 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T20:30:00Z"
+ },
+ "title": "Academy Manager – UX návrh obrazovek",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Admin · Přehled",
+   "is_interactive": true
+  },
+  "Rozvrh.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Admin · Rozvrh a lekce",
+   "is_interactive": true
+  },
+  "Zastupy.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Admin · Zástupy",
+   "is_interactive": true
+  },
+  "Vyplaty.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 960,
+   "title": "Admin · Výplaty",
+   "is_interactive": true
+  },
+  "Prihlaseni.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Přihlášení",
+   "is_interactive": true
+  },
+  "Dnes.dc.html": {
+   "x": 470,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Dnes",
+   "is_interactive": true
+  },
+  "Hotovo.dc.html": {
+   "x": 940,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Odučeno",
+   "is_interactive": true
+  },
+  "Dochazka.dc.html": {
+   "x": 1410,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Neodučeno",
+   "is_interactive": true
+  },
+  "Zastup.dc.html": {
+   "x": 1880,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Zástup",
+   "is_interactive": true
+  },
+  "Kalendar.dc.html": {
+   "x": 2350,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Kalendář",
+   "is_interactive": true
+  },
+  "Zaci.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Admin · Žáci a balíčky",
+   "is_interactive": true
+  },
+  "Pravidla.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 1000,
+   "title": "Admin · Pravidla náhrad",
+   "is_interactive": true
+  },
+  "Tyden.dc.html": {
+   "x": 2820,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Týden",
+   "is_interactive": true
+  },
+  "Detail.dc.html": {
+   "x": 3290,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Detail lekce",
+   "is_interactive": true
+  },
+  "Poznamky.dc.html": {
+   "x": 3760,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Poznámky",
+   "is_interactive": true
+  },
+  "Profil.dc.html": {
+   "x": 4230,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Profil",
+   "is_interactive": true
+  },
+  "MojiZaci.dc.html": {
+   "x": 4700,
+   "y": 1100,
+   "w": 390,
+   "h": 844,
+   "title": "Učitel · Moji žáci",
+   "is_interactive": true
+  },
+  "Vykazy.dc.html": {
+   "x": 8160,
+   "y": 0,
+   "w": 1280,
+   "h": 1320,
+   "title": "Admin · Výkazy učitelů",
+   "is_interactive": true
+  },
+  "MojeHodiny.dc.html": {
+   "x": 5170,
+   "y": 1100,
+   "w": 390,
+   "h": 1500,
+   "title": "Učitel · Moje hodiny",
+   "is_interactive": true
+  },
+  "Sazby.dc.html": {
+   "x": 9520,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Admin · Sazby učitelů",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Rozvrh.dc.html",
+  "Zastupy.dc.html",
+  "Vyplaty.dc.html",
+  "Prihlaseni.dc.html",
+  "Dnes.dc.html",
+  "Hotovo.dc.html",
+  "Dochazka.dc.html",
+  "Zastup.dc.html",
+  "Kalendar.dc.html",
+  "Zaci.dc.html",
+  "Pravidla.dc.html",
+  "Tyden.dc.html",
+  "Detail.dc.html",
+  "Poznamky.dc.html",
+  "Profil.dc.html",
+  "MojiZaci.dc.html",
+  "Vykazy.dc.html",
+  "MojeHodiny.dc.html",
+  "Sazby.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 0,
+   "y": -260,
+   "text": "Administrace (správce)",
+   "kind": "title1",
+   "maxW": 10800
+  },
+  "n2": {
+   "x": 0,
+   "y": 860,
+   "text": "Aplikace pro učitele (mobil)",
+   "kind": "title1",
+   "maxW": 4620
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,59 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T20:45:14Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Academy Manager: evidence hodin a výplat",
+ "order": [
+  "cover",
+  "dnes",
+  "zapis",
+  "tyden",
+  "kalendar",
+  "zastup",
+  "pravidla",
+  "zaci",
+  "admin",
+  "vykaz",
+  "sazby",
+  "vyplaty",
+  "audit",
+  "bezpecnost",
+  "wordpress",
+  "pred"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Úvod a problém dnes",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Aplikace učitele a pravidla náhrad",
+   "start": "zapis"
+  },
+  "s3": {
+   "description": "Admin a výplaty",
+   "start": "admin"
+  },
+  "s4": {
+   "description": "Historie, soukromí a shrnutí",
+   "start": "audit"
+  }
+ },
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

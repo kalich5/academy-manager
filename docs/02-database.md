@@ -53,15 +53,16 @@ erDiagram
 No e-mail in V1 (minimum data). Add it when e-mail notifications are built.
 
 ### students
-`id, first_name, last_name, is_active, created_at, updated_at`
+`id, first_name, last_name, mode (school_studio|home), is_active, created_at, updated_at`
+Mode decides the makeup rules (MASTER.md "Decisions from the UX handoff"). Semesters, continuing students and prepaid lessons get their tables in the phase that uses them.
 
 ### teacher_assignments
 `id, teacher_id, student_id, valid_from DATE, valid_to DATE NULL, created_by (WP user id), created_at`
 Index `(teacher_id, valid_from)`, `(student_id)`. Only admin writes. A teacher "sees" a student while an assignment is valid, or for the lessons where they are `actual_teacher_id` (substitutes).
 
 ### teacher_rates
-`id, teacher_id, remuneration_type, rate_45_minor, rate_60_minor, currency, note, valid_from, valid_to NULL, created_at`
-History by validity dates, so a closed payroll keeps the rate it used.
+`id, teacher_id, price_30_minor, price_45_minor, price_60_minor, price_trial_minor, currency, note, valid_from, valid_to NULL, created_at`
+Price per lesson length plus a trial price (UX handoff). The rate for a lesson is the row valid on the lesson date. Closed payroll keeps its snapshot in `payroll_items`.
 
 ### schedules (recurring rules)
 `id, student_id, teacher_id, weekday (1=Mon..7=Sun, ISO), start_time TIME, end_time TIME, valid_from DATE, valid_to DATE NULL, is_active, created_at, updated_at`
@@ -84,6 +85,7 @@ Index `(region_code, date_from, date_to)`; unique `(region_code, source, source_
 | `status` | `scheduled, completed, not_attended, cancelled` |
 | `cancellation_reason_id NULL`, `cancellation_source NULL` | source: `child, parent, teacher, school, other` |
 | `is_makeup`, `replacement_for_lesson_id NULL` | makeup chain; the original row is never overwritten |
+| `is_trial` | trial lesson, paid at the teacher's trial price |
 | `payroll_status` | `pending, payable, non_payable, included, locked` |
 | `ics_sequence INT` | incremented on every change visible in the calendar |
 | `created_at, updated_at` | |

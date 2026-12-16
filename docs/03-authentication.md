@@ -1,6 +1,6 @@
 # Authentication
 
-Status: implemented in Phase 2 (`src/Auth/`, `src/REST/AuthController.php`, `src/REST/TeacherAuth.php`), except: teacher password change (`PATCH /me`) and admin password reset come with teacher management in Phase 3; cleanup of old sessions/login attempts comes with the cron jobs in Phase 4.
+Status: implemented in Phase 2 (`src/Auth/`, `src/REST/AuthController.php`, `src/REST/TeacherAuth.php`), plus password change (`PATCH /me`, keeps the current session, ends the others) and admin reset (`POST /admin/teachers/{id}/password`, ends all sessions) from Phase 3. Not yet: cleanup of old sessions/login attempts comes with the cron jobs in Phase 4.
 
 ## Admin
 

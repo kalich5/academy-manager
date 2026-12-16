@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Můj kalendář</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B2430}
+a{color:#1F6F6B}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F6F4EF;overflow:hidden"><div style="padding:56px 20px 10px"><h1 style="margin:0;font-size:26px">Můj kalendář</h1><div style="margin-top:4px;font-size:15px;color:#5B6572">Vaše lekce přímo v telefonu</div></div>
+<div style="flex:1;padding:8px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#fff;border:1px solid #E3DFD6;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:600">Odkaz je aktivní</div><span style="padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#14532D;background:#DCF1E3">Aktivní</span></div>
+<a href="#" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;box-sizing:border-box;background:#1F6F6B;color:#fff">Přidat do kalendáře</a>
+<a href="#" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;box-sizing:border-box;background:#fff;color:#1B2430;border:1px solid #CFCAC0">Kopírovat odkaz</a>
+<div style="display:flex;background:#E9E5DC;border-radius:12px;padding:4px;gap:4px"><span style="flex:1;text-align:center;padding:10px 0;border-radius:9px;font-size:14px;font-weight:600;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)">Apple</span><span style="flex:1;text-align:center;padding:10px 0;border-radius:9px;font-size:14px;font-weight:600;color:#5B6572">Google</span><span style="flex:1;text-align:center;padding:10px 0;border-radius:9px;font-size:14px;font-weight:600;color:#5B6572">Outlook</span></div>
+<div style="font-size:14px;line-height:1.55;color:#3B4350">1. Klepněte na Přidat do kalendáře.<br>2. Potvrďte předplatné kalendáře.<br>3. Zástupy a změny se v kalendáři aktualizují samy.</div>
+<div style="flex:1"></div>
+<a href="#" style="text-align:center;font-size:14px;font-weight:600;text-decoration:none;color:#9A2B0E;padding:8px">Vygenerovat nový odkaz</a>
+</div><div style="display:flex;border-top:1px solid #E3DFD6;background:#fff;flex:none"><a href="Dnes.dc.html" style="flex:1;text-align:center;padding:16px 0 20px;text-decoration:none;font-size:13px;font-weight:500;color:#5B6572">Dnes</a><a href="Tyden.dc.html" style="flex:1;text-align:center;padding:16px 0 20px;text-decoration:none;font-size:13px;font-weight:500;color:#5B6572">Týden</a><a href="Zastup.dc.html" style="flex:1;text-align:center;padding:16px 0 20px;text-decoration:none;font-size:13px;font-weight:500;color:#5B6572">Zástup</a><a href="Kalendar.dc.html" style="flex:1;text-align:center;padding:16px 0 20px;text-decoration:none;font-size:13px;font-weight:700;color:#1F6F6B">Kalendář</a><a href="Profil.dc.html" style="flex:1;text-align:center;padding:16px 0 20px;text-decoration:none;font-size:13px;font-weight:500;color:#5B6572">Profil</a></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

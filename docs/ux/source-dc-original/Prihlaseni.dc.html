@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Přihlášení</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B2430}
+a{color:#1F6F6B}
+input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F6F4EF;overflow:hidden"><div style="flex:1;padding:72px 28px 28px;display:flex;flex-direction:column;gap:18px">
+<div style="width:56px;height:56px;border-radius:14px;background:#1F6F6B;color:#fff;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center">A</div>
+<div><h1 style="margin:0;font-size:28px">Přihlášení</h1><div style="margin-top:6px;font-size:15px;color:#5B6572">Academy Manager pro učitele</div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Uživatelské jméno<input type="text" placeholder="anna" style="height:52px;border:1px solid #CFCAC0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;box-sizing:border-box"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Heslo<input type="password" placeholder="••••••••" style="height:52px;border:1px solid #CFCAC0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;box-sizing:border-box"></label>
+<a href="Dnes.dc.html" style="display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;box-sizing:border-box;background:#1F6F6B;color:#fff;margin-top:6px">Přihlásit se</a>
+<div style="font-size:13px;color:#5B6572;line-height:1.5">Aplikace se po přihlášení přepne do jazyka, který máte nastavený (čeština, polština, slovenština, němčina nebo angličtina). Nepotřebujete účet ve WordPressu.</div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

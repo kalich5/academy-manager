@@ -1,0 +1,185 @@
+<?php
+/**
+ * Admin routes for teachers, students and assignments. WordPress cookie auth + REST nonce + manage_options.
+ *
+ * @package AcademyManager
+ */
+
+namespace AcademyManager\REST;
+
+use AcademyManager\Repositories\AssignmentRepository;
+use AcademyManager\Repositories\StudentRepository;
+use AcademyManager\Repositories\TeacherRepository;
+use AcademyManager\Services\AssignmentService;
+use AcademyManager\Services\StudentService;
+use AcademyManager\Services\TeacherService;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+
+/**
+ * /admin/* routes.
+ */
+final class AdminController {
+
+	/**
+	 * Admin-only. A teacher session never grants this: teachers are not WordPress users.
+	 */
+	public static function permission(): bool {
+		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Registers routes on rest_api_init.
+	 */
+	public static function register_routes(): void {
+		$routes = [
+			'/admin/teachers'                      => [
+				'GET'  => 'list_teachers',
+				'POST' => 'create_teacher',
+			],
+			'/admin/teachers/(?P<id>\d+)'          => [ 'PATCH' => 'update_teacher' ],
+			'/admin/teachers/(?P<id>\d+)/password' => [ 'POST' => 'reset_password' ],
+			'/admin/students'                      => [
+				'GET'  => 'list_students',
+				'POST' => 'create_student',
+			],
+			'/admin/students/(?P<id>\d+)'          => [ 'PATCH' => 'update_student' ],
+			'/admin/assignments'                   => [
+				'GET'  => 'list_assignments',
+				'POST' => 'create_assignment',
+			],
+			'/admin/assignments/(?P<id>\d+)'       => [ 'PATCH' => 'update_assignment' ],
+		];
+		foreach ( $routes as $route => $methods ) {
+			$endpoints = [];
+			foreach ( $methods as $method => $callback ) {
+				$endpoints[] = [
+					'methods'             => $method,
+					'callback'            => [ self::class, $callback ],
+					'permission_callback' => [ self::class, 'permission' ],
+				];
+			}
+			register_rest_route( Api::ROUTE_NAMESPACE, $route, $endpoints );
+		}
+	}
+
+	/**
+	 * GET /admin/teachers.
+	 */
+	public static function list_teachers(): WP_REST_Response {
+		return new WP_REST_Response( array_map( [ self::class, 'teacher_fields' ], TeacherRepository::all() ) );
+	}
+
+	/**
+	 * POST /admin/teachers.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_teacher( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( TeacherService::create( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * PATCH /admin/teachers/{id}.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_teacher( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( TeacherService::update( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * POST /admin/teachers/{id}/password.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function reset_password( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( TeacherService::reset_password( (int) $request['id'], $request['password'], get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/students.
+	 */
+	public static function list_students(): WP_REST_Response {
+		return new WP_REST_Response( StudentRepository::all() );
+	}
+
+	/**
+	 * POST /admin/students.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_student( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( StudentService::create( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * PATCH /admin/students/{id}.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_student( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( StudentService::update( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/assignments?teacher_id=.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function list_assignments( WP_REST_Request $request ): WP_REST_Response {
+		$teacher_id = $request['teacher_id'] ? (int) $request['teacher_id'] : null;
+		return new WP_REST_Response( AssignmentRepository::all( $teacher_id ) );
+	}
+
+	/**
+	 * POST /admin/assignments.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function create_assignment( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( AssignmentService::create( $request->get_params(), get_current_user_id() ), 201 );
+	}
+
+	/**
+	 * PATCH /admin/assignments/{id} (valid_to only; teacher, student and start are fixed history).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_assignment( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		return self::respond( AssignmentService::set_end( (int) $request['id'], $request['valid_to'], get_current_user_id() ) );
+	}
+
+	/**
+	 * Teacher fields for admin lists (never the password hash).
+	 *
+	 * @param array<string,mixed> $teacher Teacher row.
+	 * @return array<string,mixed>
+	 */
+	private static function teacher_fields( array $teacher ): array {
+		return [
+			'id'         => (int) $teacher['id'],
+			'username'   => $teacher['username'],
+			'first_name' => $teacher['first_name'],
+			'last_name'  => $teacher['last_name'],
+			'locale'     => $teacher['locale'],
+			'is_active'  => (bool) (int) $teacher['is_active'],
+		];
+	}
+
+	/**
+	 * Service result to REST response.
+	 *
+	 * @param int|bool|WP_Error $result New id, true, or error.
+	 * @param int               $status Status for a created id.
+	 */
+	private static function respond( int|bool|WP_Error $result, int $status = 200 ): WP_REST_Response|WP_Error {
+		if ( $result instanceof WP_Error ) {
+			return $result;
+		}
+		return is_int( $result )
+			? new WP_REST_Response( [ 'id' => $result ], $status )
+			: new WP_REST_Response( [ 'ok' => true ] );
+	}
+}
