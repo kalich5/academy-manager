@@ -25,6 +25,9 @@ final class Plugin {
 		add_action( Services\GenerationService::CRON_HOOK, [ Services\GenerationService::class, 'run_scheduled' ] );
 		REST\Api::register();
 		Pwa\App::register();
+		if ( is_admin() ) {
+			Admin\Menu::register();
+		}
 	}
 
 	/**

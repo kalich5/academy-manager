@@ -175,6 +175,14 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 			[ 'POST', '/admin/payroll/2026-11/close' ],
 			[ 'POST', '/admin/payroll/2026-11/unlock' ],
 			[ 'GET', '/admin/payroll/2026-11/export' ],
+			[ 'GET', '/admin/notifications' ],
+			[ 'POST', '/admin/notifications/read' ],
+			[ 'GET', '/admin/overview' ],
+			[ 'GET', '/admin/settings' ],
+			[ 'PATCH', '/admin/settings' ],
+			[ 'GET', '/admin/audit-log' ],
+			[ 'POST', "/admin/teachers/{$this->petr}/sessions/revoke" ],
+			[ 'POST', "/admin/teachers/{$this->petr}/calendar-feed/revoke" ],
 		];
 		$params   = [
 			'teacher_id' => $this->anna,
@@ -246,6 +254,61 @@ final class AdminIsolationTest extends WP_UnitTestCase {
 		$this->assertSame( [], $petr['lines'], 'never another teacher\'s lessons' );
 		$this->assertNull( $petr['rate'], 'never another teacher\'s rate' );
 		$this->assertSame( 400, $this->call( 'GET', '/me/hours', $this->anna, [ 'month' => '2026-13' ] )->get_status() );
+	}
+
+	public function test_teacher_sees_and_reads_only_own_notifications(): void {
+		\AcademyManager\Services\NotificationService::notify( 'teacher', $this->petr, 'lesson_changed', [ 'student' => 'Karel Y.' ] );
+		\AcademyManager\Services\NotificationService::notify( 'teacher', $this->anna, 'lesson_assigned', [ 'student' => 'Emma Y.' ] );
+		$petr_id = \AcademyManager\Repositories\NotificationRepository::for_recipient( 'teacher', $this->petr )[0]['id'];
+
+		$anna = $this->call( 'GET', '/me/notifications', $this->anna, [ 'teacher_id' => $this->petr ] )->get_data();
+		$this->assertCount( 1, $anna['items'] );
+		$this->assertSame( 'Emma Y.', $anna['items'][0]['student'] );
+
+		$this->call( 'POST', '/me/notifications/read', $this->anna, [ 'id' => $petr_id ] );
+		$this->assertSame( 1, \AcademyManager\Repositories\NotificationRepository::unread( 'teacher', $this->petr ), 'another teacher\'s notification stays unread' );
+		$this->call( 'POST', '/me/notifications/read', $this->anna );
+		$this->assertSame( 0, \AcademyManager\Repositories\NotificationRepository::unread( 'teacher', $this->anna ) );
+	}
+
+	public function test_calendar_feed_is_bound_to_its_token(): void {
+		LessonService::create(
+			[
+				'teacher_id'  => $this->petr,
+				'student_id'  => $this->karel,
+				'lesson_date' => wp_date( 'Y-m-d' ),
+				'start_time'  => '01:00',
+				'end_time'    => '01:45',
+			],
+			1
+		);
+		$first = $this->call( 'POST', '/me/calendar-feed/regenerate', $this->anna )->get_data()['url'];
+		$this->assertMatchesRegularExpression( '#/calendar/[a-f0-9]{64}\.ics$#', $first );
+		$this->assertSame( $first, $this->call( 'GET', '/me/calendar-feed', $this->anna )->get_data()['url'], 'link can be copied again' );
+
+		$route = '/' . strstr( substr( $first, strpos( $first, 'calendar/' ) ), '.ics', true ) . '.ics';
+		$feed  = $this->call( 'GET', $route );
+		$this->assertSame( 200, $feed->get_status() );
+		$this->assertStringStartsWith( 'text/calendar', $feed->get_headers()['Content-Type'] );
+		$this->assertStringContainsString( 'SUMMARY:Emma Y.', $feed->get_data() );
+		$this->assertStringNotContainsString( 'Karel', $feed->get_data(), 'never another teacher\'s lessons' );
+
+		$this->call( 'POST', '/me/calendar-feed/regenerate', $this->anna );
+		$this->assertSame( 404, $this->call( 'GET', $route )->get_status(), 'old link stops working' );
+		$this->assertSame( 404, $this->call( 'GET', '/calendar/' . str_repeat( 'a', 64 ) . '.ics' )->get_status() );
+
+		$second = $this->call( 'GET', '/me/calendar-feed', $this->anna )->get_data()['url'];
+		$route  = '/' . strstr( substr( $second, strpos( $second, 'calendar/' ) ), '.ics', true ) . '.ics';
+		\AcademyManager\Services\TeacherService::update( $this->anna, [ 'is_active' => false ], 1 );
+		\AcademyManager\Services\TeacherService::update( $this->anna, [ 'is_active' => true ], 1 );
+		$this->assertSame( 404, $this->call( 'GET', $route )->get_status(), 'deactivation revokes the link for good' );
+	}
+
+	public function test_settings_reject_invalid_values(): void {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$this->assertSame( 400, $this->call( 'PATCH', '/admin/settings', null, [ 'currency' => 'chf' ] )->get_status() );
+		$this->assertSame( 400, $this->call( 'PATCH', '/admin/settings', null, [ 'generation_horizon_months' => 99 ] )->get_status() );
+		$this->assertSame( 'EUR', $this->call( 'PATCH', '/admin/settings', null, [ 'currency' => 'EUR' ] )->get_data()['currency'] );
 	}
 
 	public function test_teacher_sees_only_own_students_whatever_the_parameters(): void {

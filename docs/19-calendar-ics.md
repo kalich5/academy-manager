@@ -136,3 +136,10 @@ Architecture should allow future:
 - additional providers
 
 Parent calendars are not V1.
+
+## Implemented (V1)
+
+- Feed `GET /wp-json/academy-manager/v1/calendar/{token}.ics` (public route, the 64-hex token is the only credential). Only the SHA-256 hash of the token is stored; the token itself is kept encrypted (AES-256-GCM, key from the site's auth salt) so the PWA can show the link again. Unknown or revoked tokens give 404; `ETag` / `304`, `Cache-Control: private, no-cache`.
+- Content: lessons where the teacher is the actual or the scheduled teacher, 90 days back to the generation horizon, in the teacher's language. UID `lesson-{id}@{host}`, `SEQUENCE` grows with changes, times in UTC converted from Europe/Zurich local time (DST-safe). A lesson handed to a substitute stays in the original teacher's feed as `STATUS:CANCELLED` "Covered by a substitute"; cancelled lessons appear cancelled when `ics_show_cancelled` is on. Only the student's first name and surname initial.
+- Teacher: `GET /me/calendar-feed`, `POST /me/calendar-feed/regenerate` (old link stops at once), `POST /me/calendar-feed/revoke`. PWA `#/calendar` with webcal link, copy, regenerate, revoke and Apple/Google/Outlook steps.
+- Admin: `POST /admin/teachers/{id}/calendar-feed/revoke`; deactivating a teacher also revokes the feed. `src/Calendar/Ics.php` writes RFC 5545 text (escaping, 75-octet folding, CRLF).

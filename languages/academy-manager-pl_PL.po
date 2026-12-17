@@ -8,6 +8,702 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: academy-manager\n"
 
+msgid "This page needs JavaScript."
+msgstr "Ta strona wymaga JavaScriptu."
+
+msgid "Overview"
+msgstr "Przegląd"
+
+msgid "Schedule and lessons"
+msgstr "Plan i lekcje"
+
+msgid "Substitutions and requests"
+msgstr "Zastępstwa i prośby"
+
+msgid "Payroll"
+msgstr "Wypłaty"
+
+msgid "Teacher reports"
+msgstr "Zestawienia nauczycieli"
+
+msgid "Teacher rates"
+msgstr "Stawki nauczycieli"
+
+msgid "Students and packages"
+msgstr "Uczniowie i pakiety"
+
+msgid "Makeup rules"
+msgstr "Zasady odrabiania"
+
+msgid "Teachers"
+msgstr "Nauczyciele"
+
+msgid "Holidays and closures"
+msgstr "Ferie i święta"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Loading…"
+msgstr "Ładowanie…"
+
+msgid "Nothing here yet."
+msgstr "Na razie nic tu nie ma."
+
+msgid "None."
+msgstr "Brak."
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Delete"
+msgstr "Usuń"
+
+msgid "Delete this entry?"
+msgstr "Usunąć ten wpis?"
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Handle"
+msgstr "Załatw"
+
+msgid "Resolve"
+msgstr "Rozwiąż"
+
+msgid "Print"
+msgstr "Drukuj"
+
+msgid "Actions"
+msgstr "Akcje"
+
+msgid "Active"
+msgstr "Aktywny"
+
+msgid "Inactive"
+msgstr "Nieaktywny"
+
+msgid "Activate"
+msgstr "Aktywuj"
+
+msgid "Deactivate"
+msgstr "Dezaktywuj"
+
+msgid "Teacher"
+msgstr "Nauczyciel"
+
+msgid "Student"
+msgstr "Uczeń"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Time"
+msgstr "Czas"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Day"
+msgstr "Dzień"
+
+msgid "Start"
+msgstr "Początek"
+
+msgid "End"
+msgstr "Koniec"
+
+msgid "Length (min)"
+msgstr "Długość (min)"
+
+msgid "Weekday"
+msgstr "Dzień tygodnia"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Lesson"
+msgstr "Lekcja"
+
+msgid "Note"
+msgstr "Notatka"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Kind"
+msgstr "Rodzaj"
+
+msgid "Mode"
+msgstr "Tryb"
+
+msgid "Amount"
+msgstr "Kwota"
+
+msgid "Reason"
+msgstr "Powód"
+
+msgid "First name"
+msgstr "Imię"
+
+msgid "Last name"
+msgstr "Nazwisko"
+
+msgid "Language"
+msgstr "Język"
+
+msgid "Valid from"
+msgstr "Obowiązuje od"
+
+msgid "Valid to"
+msgstr "Obowiązuje do"
+
+msgid "From"
+msgstr "Od"
+
+msgid "To"
+msgstr "Do"
+
+msgid "Semester"
+msgstr "Semestr"
+
+msgid "School year"
+msgstr "Rok szkolny"
+
+msgid "Substitute"
+msgstr "Zastępstwo"
+
+msgid "30 min lesson"
+msgstr "Lekcja 30 min"
+
+msgid "45 min lesson"
+msgstr "Lekcja 45 min"
+
+msgid "60 min lesson"
+msgstr "Lekcja 60 min"
+
+msgid "Lessons"
+msgstr "Lekcje"
+
+msgid "%s lessons"
+msgstr "%s lekcji"
+
+msgid "what needs your attention today"
+msgstr "co dziś wymaga Twojej uwagi"
+
+msgid "Lessons today"
+msgstr "Dzisiejsze lekcje"
+
+msgid "Waiting for a decision"
+msgstr "Czeka na decyzję"
+
+msgid "Attendance not recorded"
+msgstr "Niezapisana obecność"
+
+msgid "Schedule collisions"
+msgstr "Kolizje w planie"
+
+msgid "Teachers with a calendar link"
+msgstr "Nauczyciele z linkiem do kalendarza"
+
+msgid "Needs attention"
+msgstr "Wymaga uwagi"
+
+msgid "All done. Nothing is waiting."
+msgstr "Wszystko gotowe. Nic nie czeka."
+
+msgid "Open teacher requests: %s"
+msgstr "Otwarte prośby nauczycieli: %s"
+
+msgid "Schedule collision on %s"
+msgstr "Kolizja w planie %s"
+
+msgid "A regular lesson could not be generated because the teacher or student already has a lesson at that time."
+msgstr "Nie udało się utworzyć stałej lekcji, ponieważ nauczyciel lub uczeń ma wtedy inną lekcję."
+
+msgid "Lessons without recorded attendance: %s"
+msgstr "Lekcje bez zapisanej obecności: %s"
+
+msgid "Prepaid lessons running out: %s"
+msgstr "Kończą się opłacone lekcje: %s"
+
+msgid "The month is closed."
+msgstr "Miesiąc jest zamknięty."
+
+msgid "The month is still open. Close it after the last lesson."
+msgstr "Miesiąc jest jeszcze otwarty. Zamknij go po ostatniej lekcji."
+
+msgid "Lessons so far: %s"
+msgstr "Dotychczas lekcji: %s"
+
+msgid "Open payroll"
+msgstr "Otwórz wypłaty"
+
+msgid "Mark all as read"
+msgstr "Oznacz wszystko jako przeczytane"
+
+msgid "Week view of all lessons. Click a lesson to move it, change its status or plan a makeup."
+msgstr "Tygodniowy widok wszystkich lekcji. Kliknij lekcję, aby ją przenieść, zmienić status lub zaplanować odrabianie."
+
+msgid "Week %s"
+msgstr "Tydzień %s"
+
+msgid "for %s"
+msgstr "za %s"
+
+msgid "planned: %s"
+msgstr "planowo: %s"
+
+msgid "New regular lesson"
+msgstr "Nowa stała lekcja"
+
+msgid "Lessons are generated automatically for the coming months. Holidays and closures are skipped."
+msgstr "Lekcje tworzą się automatycznie na kolejne miesiące. Ferie i święta są pomijane."
+
+msgid "One-off or trial lesson"
+msgstr "Lekcja jednorazowa lub próbna"
+
+msgid "Generation runs every night. Run it now after bigger changes."
+msgstr "Generowanie działa co noc. Po większych zmianach uruchom je od razu."
+
+msgid "Generate lessons now"
+msgstr "Utwórz lekcje teraz"
+
+msgid "Lessons generated."
+msgstr "Lekcje utworzone."
+
+msgid "Regular lessons"
+msgstr "Stałe lekcje"
+
+msgid "No regular lessons yet."
+msgstr "Brak stałych lekcji."
+
+msgid "Move lesson"
+msgstr "Przenieś lekcję"
+
+msgid "Change status"
+msgstr "Zmień status"
+
+msgid "Cancelled by"
+msgstr "Odwołane przez"
+
+msgid "Child"
+msgstr "Dziecko"
+
+msgid "Parent"
+msgstr "Rodzic"
+
+msgid "School"
+msgstr "Szkoła"
+
+msgid "Other"
+msgstr "Inny powód"
+
+msgid "Plan a makeup lesson"
+msgstr "Zaplanuj odrabianie"
+
+msgid "Paid"
+msgstr "Płatne"
+
+msgid "Not paid"
+msgstr "Niepłatne"
+
+msgid "Decide this absence"
+msgstr "Zdecyduj o nieobecności"
+
+msgid "Either the student gets a makeup and the teacher is not paid, or the teacher is paid as a paid cancellation."
+msgstr "Albo uczeń odrabia lekcję i nauczyciel nie dostaje zapłaty, albo nauczyciel dostaje zapłatę jako płatne odwołanie."
+
+msgid "Makeup, not paid"
+msgstr "Odrabianie, bez zapłaty"
+
+msgid "Pay the teacher"
+msgstr "Zapłać nauczycielowi"
+
+msgid "Waiting for your decision: %s"
+msgstr "Czeka na Twoją decyzję: %s"
+
+msgid "%s sent a request"
+msgstr "%s wysłał(a) prośbę"
+
+msgid "Waiting"
+msgstr "Czeka"
+
+msgid "Message"
+msgstr "Wiadomość"
+
+msgid "Proposed substitute"
+msgstr "Proponowane zastępstwo"
+
+msgid "none proposed"
+msgstr "brak propozycji"
+
+msgid "Note for the teacher"
+msgstr "Notatka dla nauczyciela"
+
+msgid "Approve"
+msgstr "Zatwierdź"
+
+msgid "Approve substitute"
+msgstr "Zatwierdź zastępstwo"
+
+msgid "Reject"
+msgstr "Odrzuć"
+
+msgid "No open requests."
+msgstr "Brak otwartych próśb."
+
+msgid "How a substitution works"
+msgstr "Jak działa zastępstwo"
+
+msgid "The teacher asks for a substitute in the app and may propose a colleague."
+msgstr "Nauczyciel prosi o zastępstwo w aplikacji i może zaproponować kolegę."
+
+msgid "You approve it and choose the substitute, or reject it."
+msgstr "Ty zatwierdzasz prośbę i wybierasz zastępcę albo ją odrzucasz."
+
+msgid "The lesson moves to the substitute, who sees it in the app and calendar."
+msgstr "Lekcja przechodzi na zastępcę, który widzi ją w aplikacji i kalendarzu."
+
+msgid "The substitute is paid for the lesson, the original teacher is not."
+msgstr "Za lekcję płaci się zastępcy, nie pierwotnemu nauczycielowi."
+
+msgid "The original teacher stays recorded on the lesson for history."
+msgstr "Pierwotny nauczyciel pozostaje zapisany przy lekcji dla historii."
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Lessons to pay per teacher. Close the month to lock it and export it."
+msgstr "Lekcje do wypłaty według nauczycieli. Zamknięcie blokuje miesiąc i pozwala go wyeksportować."
+
+msgid "Lessons to pay"
+msgstr "Lekcji do wypłaty"
+
+msgid "Total to pay"
+msgstr "Razem do wypłaty"
+
+msgid "Month"
+msgstr "Miesiąc"
+
+msgid "Open"
+msgstr "Otwórz"
+
+msgid "Closed"
+msgstr "Zamknięty"
+
+msgid "Taught"
+msgstr "Przeprowadzone"
+
+msgid "Substitution"
+msgstr "Zastępstwo"
+
+msgid "Makeup"
+msgstr "Odrabianie"
+
+msgid "Trial"
+msgstr "Próbna"
+
+msgid "Paid cancellation"
+msgstr "Płatne odwołanie"
+
+msgid "No lessons to pay in this month."
+msgstr "W tym miesiącu nie ma lekcji do wypłaty."
+
+msgid "Paid cancellations and why"
+msgstr "Płatne odwołania i dlaczego"
+
+msgid "Before closing the month"
+msgstr "Przed zamknięciem miesiąca"
+
+msgid "Lessons without attendance: %s"
+msgstr "Lekcje bez obecności: %s"
+
+msgid "Absences waiting for a decision: %s"
+msgstr "Nieobecności czekające na decyzję: %s"
+
+msgid "Lessons of a teacher without a rate: %s"
+msgstr "Lekcje nauczyciela bez stawki: %s"
+
+msgid "Closing the month:"
+msgstr "Zamknięcie miesiąca:"
+
+msgid "record all attendance, decide the absences, then close. A closed month is locked and can be exported for the accountant."
+msgstr "zapisz całą obecność, rozstrzygnij nieobecności, a potem zamknij. Zamknięty miesiąc jest zablokowany i można go wyeksportować dla księgowej."
+
+msgid "Close month"
+msgstr "Zamknij miesiąc"
+
+msgid "Close the month? Lessons in it can no longer be changed."
+msgstr "Zamknąć miesiąc? Lekcji w nim nie będzie można już zmieniać."
+
+msgid "Reopen month"
+msgstr "Otwórz ponownie miesiąc"
+
+msgid "Reopen the month? The export may change."
+msgstr "Otworzyć ponownie miesiąc? Eksport może się zmienić."
+
+msgid "Download Excel"
+msgstr "Pobierz Excel"
+
+msgid "Download CSV"
+msgstr "Pobierz CSV"
+
+msgid "Lessons of one teacher by day, ready to print or download."
+msgstr "Lekcje jednego nauczyciela według dni, gotowe do druku lub pobrania."
+
+msgid "Lessons in the month"
+msgstr "Lekcji w miesiącu"
+
+msgid "Time taught"
+msgstr "Przepracowany czas"
+
+msgid "Of which trial"
+msgstr "W tym próbnych"
+
+msgid "Total for the month"
+msgstr "Razem za miesiąc"
+
+msgid "Rates of %s:"
+msgstr "Stawki – %s:"
+
+msgid "Edit rates"
+msgstr "Edytuj stawki"
+
+msgid "By length:"
+msgstr "Według długości:"
+
+msgid "Each lesson is paid by its length."
+msgstr "Każda lekcja jest płatna według długości."
+
+msgid "Price per lesson for each teacher. A change applies from its date."
+msgstr "Cena za lekcję dla każdego nauczyciela. Zmiana obowiązuje od swojej daty."
+
+msgid "current since %s"
+msgstr "obowiązuje od %s"
+
+msgid "No rate yet"
+msgstr "Brak stawki"
+
+msgid "How rates apply"
+msgstr "Jak stosuje się stawki"
+
+msgid "A lesson is paid by the rate valid on its date and by its length (30, 45 or 60 minutes). A trial lesson has its own price."
+msgstr "Lekcja jest płatna według stawki obowiązującej w dniu lekcji i jej długości (30, 45 lub 60 minut). Lekcja próbna ma własną cenę."
+
+msgid "Changing a rate"
+msgstr "Zmiana stawki"
+
+msgid "Saving creates a new rate from the chosen date. Older lessons keep the old rate, closed months never change."
+msgstr "Zapisanie tworzy nową stawkę od wybranej daty. Starsze lekcje zachowują starą stawkę, zamknięte miesiące się nie zmieniają."
+
+msgid "Makeups used this semester and prepaid lessons left."
+msgstr "Wykorzystane odrabiania w semestrze i pozostałe opłacone lekcje."
+
+msgid "Active students"
+msgstr "Aktywni uczniowie"
+
+msgid "Makeups used up"
+msgstr "Wyczerpane odrabiania"
+
+msgid "Prepaid lessons running out"
+msgstr "Kończą się opłacone lekcje"
+
+msgid "No students yet."
+msgstr "Brak uczniów."
+
+msgid "New student"
+msgstr "Nowy uczeń"
+
+msgid "Inactive students"
+msgstr "Nieaktywni uczniowie"
+
+msgid "Prepaid lessons"
+msgstr "Opłacone lekcje"
+
+msgid "No semester, from a date"
+msgstr "Bez semestru, od daty"
+
+msgid "A new package replaces the current one from its start."
+msgstr "Nowy pakiet zastępuje obecny od swojego początku."
+
+msgid "Packages"
+msgstr "Pakiety"
+
+msgid "Teacher of the student"
+msgstr "Nauczyciel ucznia"
+
+msgid "End today"
+msgstr "Zakończ dziś"
+
+msgid "How absences are made up and paid."
+msgstr "Jak nieobecności są odrabiane i opłacane."
+
+msgid "Fixed rule"
+msgstr "Stała zasada"
+
+msgid "Each semester the student may miss as many lessons as they have per week; those are made up and the teacher is not paid."
+msgstr "W semestrze uczeń może opuścić tyle lekcji, ile ma tygodniowo; są one odrabiane, a nauczyciel nie dostaje za nie zapłaty."
+
+msgid "Further absences are paid to the teacher as paid cancellations and use a prepaid lesson."
+msgstr "Kolejne nieobecności są płatne nauczycielowi jako płatne odwołania i zużywają opłaconą lekcję."
+
+msgid "Without a semester for the date, you decide each absence."
+msgstr "Bez semestru dla danej daty decydujesz o każdej nieobecności."
+
+msgid "Lessons at home are arranged with the family."
+msgstr "Lekcje w domu ustala się z rodziną."
+
+msgid "You decide each absence: makeup or paid cancellation."
+msgstr "Decydujesz o każdej nieobecności: odrabianie lub płatne odwołanie."
+
+msgid "Undecided absences block closing the month."
+msgstr "Nierozstrzygnięte nieobecności blokują zamknięcie miesiąca."
+
+msgid "A package holds a number of lessons for a semester or from a date."
+msgstr "Pakiet zawiera liczbę lekcji na semestr lub od daty."
+
+msgid "Taught lessons and paid cancellations use it up."
+msgstr "Odbyte lekcje i płatne odwołania go zużywają."
+
+msgid "When few lessons remain, the student is marked as running out."
+msgstr "Gdy zostaje mało lekcji, uczeń jest oznaczony, że mu się kończą."
+
+msgid "When the teacher cancels"
+msgstr "Gdy odwołuje nauczyciel"
+
+msgid "A lesson cancelled by the teacher is not paid and does not count toward the makeup limit."
+msgstr "Lekcja odwołana przez nauczyciela nie jest płatna i nie wlicza się do limitu odrabiania."
+
+msgid "Plan a makeup lesson or let a substitute teach it."
+msgstr "Zaplanuj odrabianie albo niech poprowadzi ją zastępca."
+
+msgid "Current semester: %1$s (%2$s – %3$s)"
+msgstr "Bieżący semestr: %1$s (%2$s – %3$s)"
+
+msgid "No semester set"
+msgstr "Brak ustawionego semestru"
+
+msgid "Set semesters"
+msgstr "Ustaw semestry"
+
+msgid "Reasons for absence"
+msgstr "Powody nieobecności"
+
+msgid "What each reason means for payroll. Inactive reasons are hidden in the app."
+msgstr "Co każdy powód oznacza dla wypłat. Nieaktywne powody są ukryte w aplikacji."
+
+msgid "By makeup limit"
+msgstr "Według limitu odrabiania"
+
+msgid "Always paid"
+msgstr "Zawsze płatne"
+
+msgid "Never paid"
+msgstr "Nigdy niepłatne"
+
+msgid "Teachers sign in to the app at %s, not to WordPress."
+msgstr "Nauczyciele logują się do aplikacji pod %s, nie do WordPressa."
+
+msgid "Set password"
+msgstr "Ustaw hasło"
+
+msgid "Sign out everywhere"
+msgstr "Wyloguj wszędzie"
+
+msgid "Revoke calendar link"
+msgstr "Unieważnij link do kalendarza"
+
+msgid "Deactivate the teacher? They are signed out and can no longer sign in."
+msgstr "Dezaktywować nauczyciela? Zostanie wylogowany i nie będzie mógł się zalogować."
+
+msgid "New teacher"
+msgstr "Nowy nauczyciel"
+
+msgid "Give the teacher the username, password and app address. At least 10 characters for the password."
+msgstr "Przekaż nauczycielowi nazwę użytkownika, hasło i adres aplikacji. Hasło musi mieć co najmniej 10 znaków."
+
+msgid "No teachers yet."
+msgstr "Brak nauczycieli."
+
+msgid "No lessons are generated on these days. Region: %s."
+msgstr "W te dni lekcje nie są tworzone. Region: %s."
+
+msgid "Public holiday"
+msgstr "Święto państwowe"
+
+msgid "School holidays"
+msgstr "Ferie szkolne"
+
+msgid "Closure"
+msgstr "Zamknięte"
+
+msgid "No holidays entered."
+msgstr "Brak wprowadzonych ferii."
+
+msgid "Add days off"
+msgstr "Dodaj dni wolne"
+
+msgid "Future lessons on these days that nobody has changed yet are removed."
+msgstr "Przyszłe lekcje w te dni, których nikt jeszcze nie zmienił, zostaną usunięte."
+
+msgid "General"
+msgstr "Ogólne"
+
+msgid "Region (canton)"
+msgstr "Region (kanton)"
+
+msgid "Currency"
+msgstr "Waluta"
+
+msgid "Generate lessons for months ahead"
+msgstr "Twórz lekcje na tyle miesięcy naprzód"
+
+msgid "Teacher stays signed in (days)"
+msgstr "Nauczyciel pozostaje zalogowany (dni)"
+
+msgid "Default language"
+msgstr "Język domyślny"
+
+msgid "Email me about new teacher requests"
+msgstr "Wysyłaj mi e-mail o nowych prośbach nauczycieli"
+
+msgid "Show cancelled lessons in teacher calendars"
+msgstr "Pokazuj odwołane lekcje w kalendarzach nauczycieli"
+
+msgid "Teacher app: %s"
+msgstr "Aplikacja dla nauczycieli: %s"
+
+msgid "Semesters"
+msgstr "Semestry"
+
+msgid "Needed for the makeup limit and semester packages."
+msgstr "Potrzebne do limitu odrabiania i pakietów semestralnych."
+
+msgid "Add semester"
+msgstr "Dodaj semestr"
+
+msgid "Change log"
+msgstr "Dziennik zmian"
+
+msgid "When"
+msgstr "Kiedy"
+
+msgid "Who"
+msgstr "Kto"
+
+msgid "Action"
+msgstr "Akcja"
+
+msgid "Record"
+msgstr "Rekord"
+
+msgid "Details"
+msgstr "Szczegóły"
+
 msgid "Too many failed attempts. Please try again later."
 msgstr "Zbyt wiele nieudanych prób. Spróbuj ponownie później."
 
@@ -38,9 +734,6 @@ msgstr "Dziś"
 msgid "Week"
 msgstr "Tydzień"
 
-msgid "Substitute"
-msgstr "Zastępstwo"
-
 msgid "Calendar"
 msgstr "Kalendarz"
 
@@ -49,9 +742,6 @@ msgstr "Profil"
 
 msgid "Scheduled"
 msgstr "Zaplanowane"
-
-msgid "Taught"
-msgstr "Przeprowadzone"
 
 msgid "Not taught"
 msgstr "Nieprzeprowadzone"
@@ -160,9 +850,6 @@ msgstr "Moi uczniowie"
 
 msgid "The admin assigns students to you."
 msgstr "Uczniów przydziela Ci administrator."
-
-msgid "Open"
-msgstr "Otwórz"
 
 msgid "School / studio"
 msgstr "Szkoła / studio"
@@ -281,9 +968,6 @@ msgstr "Razem"
 msgid "My rates:"
 msgstr "Moje stawki:"
 
-msgid "Paid cancellation"
-msgstr "Płatne odwołanie"
-
 msgid "Substitute for %s"
 msgstr "Zastępstwo za %s"
 
@@ -308,9 +992,6 @@ msgstr "%1$s z %2$s, wyczerpane"
 msgid "by agreement"
 msgstr "według ustaleń"
 
-msgid "Prepaid lessons"
-msgstr "Opłacone lekcje"
-
 msgid "%1$s of %2$s"
 msgstr "%1$s z %2$s"
 
@@ -320,8 +1001,56 @@ msgstr "mało"
 msgid "Here you can check who still has a makeup lesson."
 msgstr "Tutaj sprawdzisz, komu jeszcze przysługuje odrabianie."
 
-msgid "This part is coming in the next version of the app."
-msgstr "Ta część pojawi się w kolejnej wersji aplikacji."
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+msgid "No notifications."
+msgstr "Brak powiadomień."
+
+msgid "New notifications: %s"
+msgstr "Nowe powiadomienia: %s"
+
+msgid "Your lessons right in your phone"
+msgstr "Twoje lekcje prosto w telefonie"
+
+msgid "The link is active"
+msgstr "Link jest aktywny"
+
+msgid "You do not have a calendar link yet."
+msgstr "Nie masz jeszcze linku do kalendarza."
+
+msgid "Create link"
+msgstr "Utwórz link"
+
+msgid "Add to calendar"
+msgstr "Dodaj do kalendarza"
+
+msgid "Copy link"
+msgstr "Kopiuj link"
+
+msgid "Link copied"
+msgstr "Link skopiowany"
+
+msgid "Generate a new link"
+msgstr "Utwórz nowy link"
+
+msgid "The old link will stop working. Continue?"
+msgstr "Stary link przestanie działać. Kontynuować?"
+
+msgid "Turn off the link"
+msgstr "Wyłącz link"
+
+msgid "Tap Add to calendar and confirm the subscription."
+msgstr "Stuknij Dodaj do kalendarza i potwierdź subskrypcję."
+
+msgid "On a computer open Google Calendar, choose Other calendars → From URL and paste the link. Google refreshes it about once a day."
+msgstr "Na komputerze otwórz Kalendarz Google, wybierz Inne kalendarze → Z adresu URL i wklej link. Google odświeża go mniej więcej raz dziennie."
+
+msgid "In Outlook choose Add calendar → Subscribe from web and paste the link."
+msgstr "W Outlooku wybierz Dodaj kalendarz → Subskrybuj z sieci Web i wklej link."
+
+msgid "Substitutions and changes update in the calendar by themselves. Keep the link private."
+msgstr "Zastępstwa i zmiany aktualizują się w kalendarzu same. Nie udostępniaj linku."
 
 msgid "Saved"
 msgstr "Zapisano"
@@ -341,8 +1070,8 @@ msgstr "Odwołane przez rodzica"
 msgid "Cancelled by teacher"
 msgstr "Odwołane przez nauczyciela"
 
-msgid "Other"
-msgstr "Inny powód"
+msgid "The record was not found."
+msgstr "Nie znaleziono rekordu."
 
 msgid "A secure (HTTPS) connection is required."
 msgstr "Wymagane jest bezpieczne połączenie (HTTPS)."
@@ -355,6 +1084,12 @@ msgstr "Sesja wygasła. Załaduj aplikację ponownie."
 
 msgid "This student is already assigned to this teacher in that period."
 msgstr "Ten uczeń jest już przypisany do tego nauczyciela w tym okresie."
+
+msgid "Covered by a substitute"
+msgstr "Prowadzi zastępca"
+
+msgid "Lessons – %s"
+msgstr "Lekcje – %s"
 
 msgid "Lesson generation is already running. Try again in a minute."
 msgstr "Generowanie lekcji już trwa. Spróbuj za minutę."
@@ -382,6 +1117,24 @@ msgstr "Ta lekcja jest już wpisana lub odwołana."
 
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Ten miesiąc jest zamknięty do rozliczeń i nie można go już zmieniać."
+
+msgid "Your request was approved"
+msgstr "Twoja prośba została zatwierdzona"
+
+msgid "Your request was rejected"
+msgstr "Twoja prośba została odrzucona"
+
+msgid "You have a new lesson"
+msgstr "Masz nową lekcję"
+
+msgid "Your lesson was changed"
+msgstr "Twoja lekcja została zmieniona"
+
+msgid "Your lesson was cancelled"
+msgstr "Twoja lekcja została odwołana"
+
+msgid "Your schedule was changed"
+msgstr "Twój plan został zmieniony"
 
 msgid "A month can be closed only after it has ended."
 msgstr "Miesiąc można zamknąć dopiero po jego zakończeniu."
@@ -412,6 +1165,3 @@ msgstr "Obecne hasło jest nieprawidłowe."
 
 msgid "Some fields are missing or invalid."
 msgstr "Niektóre pola są puste lub nieprawidłowe."
-
-msgid "The record was not found."
-msgstr "Nie znaleziono rekordu."

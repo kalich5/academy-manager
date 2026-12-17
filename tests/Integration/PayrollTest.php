@@ -155,7 +155,12 @@ final class PayrollTest extends WP_UnitTestCase {
 		// A later rate change does not touch the closed month.
 		$this->rate( '2026-11-01', 9900 );
 		$this->assertSame( 4500 * 3 + 2500, PayrollService::summary( '2026-11', self::TODAY )['amount_minor'] );
-		$csv = PayrollService::export( '2026-11' );
+		$csv = PayrollService::export( '2026-11' )['body'];
+		if ( \AcademyManager\Payroll\Xlsx::available() ) {
+			$xlsx = PayrollService::export( '2026-11', 'xlsx' );
+			$this->assertSame( 'PK', substr( $xlsx['body'], 0, 2 ), 'xlsx is a zip' );
+			$this->assertStringEndsWith( '.xlsx', $xlsx['filename'] );
+		}
 		$this->assertStringContainsString( '"paid_cancelled"', $csv );
 		$this->assertStringContainsString( '"45.00"', $csv );
 

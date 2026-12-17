@@ -253,10 +253,11 @@
 	screens.today = async () => {
 		loading();
 		const day = today();
-		const lessons = await api( `/me/lessons?from=${ day }&to=${ day }` );
+		const [ lessons, notes ] = await Promise.all( [ api( `/me/lessons?from=${ day }&to=${ day }` ), api( '/me/notifications' ) ] );
 		show( `<div class="screen with-nav">
 			<div class="eyebrow">${ esc( longDate( day ) ) }</div>
 			<h1>${ esc( t( 'hello', state.me.first_name ) ) }</h1>
+			${ notes.unread ? `<a class="card" href="#/notifications"><div class="row"><div class="name" style="font-size:16px">${ esc( t( 'new_notifications', notes.unread ) ) }</div><span class="badge blue">${ notes.unread }</span></div></a>` : '' }
 			${ lessons.length ? lessons.map( ( l ) => lessonCard( l ) ).join( '' ) : `<p class="empty">${ esc( t( 'no_lessons_today' ) ) }</p>` }
 			<a class="link" href="#/substitute">${ esc( t( 'cannot_teach' ) ) }</a>
 		</div>${ nav( 'today' ) }` );
@@ -480,12 +481,6 @@
 		</div>${ nav( 'profile' ) }` );
 	};
 
-	const comingSoon = ( titleKey, active ) => async () => {
-		show( `<div class="screen with-nav">
-			<h1>${ esc( t( titleKey ) ) }</h1>
-			<div class="card"><p class="hint" style="margin:0">${ esc( t( 'coming_soon' ) ) }</p></div>
-		</div>${ nav( active ) }` );
-	};
 	const requestBadge = {
 		requested: 'orange',
 		approved: 'green',
@@ -578,7 +573,74 @@
 			} );
 		} );
 	};
-	screens.calendar = comingSoon( 'calendar_title', 'calendar' );
+	screens.notifications = async () => {
+		loading();
+		const data = await api( '/me/notifications' );
+		const weekday = ( n ) => capitalize( fmt( addDays( '2024-01-01', n - 1 ), { weekday: 'long' } ) );
+		show( `<div class="screen with-nav">
+			<button type="button" class="back" data-back>‹ ${ esc( t( 'back' ) ) }</button>
+			<h1>${ esc( t( 'notifications' ) ) }</h1>
+			${ data.items.length ? data.items.map( ( n ) => `<div class="card"${ n.read ? '' : ' style="border-color:var(--accent)"' }>
+				<div class="name" style="font-size:16px">${ esc( n.title ) }</div>
+				<div class="time">${ [ n.student, n.date ? shortDate( n.date ) : ( n.weekday ? weekday( n.weekday ) : '' ), n.time ].filter( Boolean ).map( esc ).join( ' · ' ) }</div>
+				${ n.note ? `<p class="hint" style="margin:6px 0 0">${ esc( n.note ) }</p>` : '' }
+			</div>` ).join( '' ) : `<p class="empty">${ esc( t( 'no_notifications' ) ) }</p>` }
+		</div>${ nav( 'today' ) }` );
+		if ( data.unread ) {
+			await api( '/me/notifications/read', 'POST', {} );
+		}
+	};
+
+	screens.calendar = async () => {
+		loading();
+		const feed = await api( '/me/calendar-feed' );
+		const draw = ( f ) => {
+			const webcal = f.url ? f.url.replace( /^https?:/, 'webcal:' ) : '';
+			show( `<div class="screen with-nav">
+				<h1>${ esc( t( 'calendar_title' ) ) }</h1>
+				<div class="eyebrow">${ esc( t( 'calendar_subtitle' ) ) }</div>
+				<div class="card">
+					<div class="row"><div class="name" style="font-size:16px">${ esc( f.active ? t( 'feed_active' ) : t( 'feed_inactive' ) ) }</div>${ f.active ? `<span class="badge green">${ esc( t( 'status_active' ) ) }</span>` : '' }</div>
+					${ f.url ? `<div class="actions"><a class="btn primary" href="${ esc( webcal ) }">${ esc( t( 'add_to_calendar' ) ) }</a><button type="button" class="btn" id="copy">${ esc( t( 'copy_link' ) ) }</button></div>` : `<div class="actions"><button type="button" class="btn primary" id="regenerate">${ esc( t( 'create_link' ) ) }</button></div>` }
+				</div>
+				${ f.url ? `<div class="card">
+					<div class="name" style="font-size:16px">Apple</div><p class="hint">${ esc( t( 'ics_apple' ) ) }</p>
+					<div class="name" style="font-size:16px">Google</div><p class="hint">${ esc( t( 'ics_google' ) ) }</p>
+					<div class="name" style="font-size:16px">Outlook</div><p class="hint">${ esc( t( 'ics_outlook' ) ) }</p>
+					<p class="hint">${ esc( t( 'ics_hint' ) ) }</p>
+				</div>
+				<button type="button" class="btn small" id="regenerate">${ esc( t( 'regenerate_link' ) ) }</button>
+				<button type="button" class="btn small" id="revoke">${ esc( t( 'revoke_link' ) ) }</button>` : '' }
+			</div>${ nav( 'calendar' ) }` );
+			const copy = root.querySelector( '#copy' );
+			if ( copy ) {
+				copy.addEventListener( 'click', async () => {
+					try {
+						await navigator.clipboard.writeText( f.url );
+						toast( t( 'link_copied' ) );
+					} catch ( e ) {
+						window.prompt( t( 'copy_link' ), f.url );
+					}
+				} );
+			}
+			const regenerate = root.querySelector( '#regenerate' );
+			regenerate.addEventListener( 'click', () => guard( async () => {
+				if ( f.active && ! window.confirm( t( 'regenerate_confirm' ) ) ) {
+					return;
+				}
+				draw( await api( '/me/calendar-feed/regenerate', 'POST', {} ) );
+			} ) );
+			const revoke = root.querySelector( '#revoke' );
+			if ( revoke ) {
+				revoke.addEventListener( 'click', () => guard( async () => {
+					if ( window.confirm( t( 'regenerate_confirm' ) ) ) {
+						draw( await api( '/me/calendar-feed/revoke', 'POST', {} ) );
+					}
+				} ) );
+			}
+		};
+		draw( feed );
+	};
 
 	const money = ( minor, currency ) => new Intl.NumberFormat( lang(), { style: 'currency', currency, maximumFractionDigits: minor % 100 ? 2 : 0 } ).format( minor / 100 );
 	const duration = ( minutes ) => ( minutes >= 60 ? Math.floor( minutes / 60 ) + ' h ' : '' ) + ( minutes % 60 ? ( minutes % 60 ) + ' min' : '' );

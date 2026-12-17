@@ -91,6 +91,8 @@ final class TeacherService {
 		TeacherRepository::update( $id, $changes );
 		if ( isset( $changes['is_active'] ) && 0 === $changes['is_active'] ) {
 			SessionManager::revoke_all( $id );
+			// A reactivated teacher must not get the old calendar link back.
+			\AcademyManager\Repositories\CalendarFeedRepository::revoke_all( $id );
 		}
 		AuditLog::record(
 			'admin',

@@ -8,6 +8,702 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: academy-manager\n"
 
+msgid "This page needs JavaScript."
+msgstr "Táto stránka potrebuje JavaScript."
+
+msgid "Overview"
+msgstr "Prehľad"
+
+msgid "Schedule and lessons"
+msgstr "Rozvrh a lekcie"
+
+msgid "Substitutions and requests"
+msgstr "Zástupy a žiadosti"
+
+msgid "Payroll"
+msgstr "Výplaty"
+
+msgid "Teacher reports"
+msgstr "Výkazy učiteľov"
+
+msgid "Teacher rates"
+msgstr "Sadzby učiteľov"
+
+msgid "Students and packages"
+msgstr "Žiaci a balíčky"
+
+msgid "Makeup rules"
+msgstr "Pravidlá náhrad"
+
+msgid "Teachers"
+msgstr "Učitelia"
+
+msgid "Holidays and closures"
+msgstr "Prázdniny a sviatky"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Loading…"
+msgstr "Načítavam…"
+
+msgid "Nothing here yet."
+msgstr "Zatiaľ tu nič nie je."
+
+msgid "None."
+msgstr "Žiadne."
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Edit"
+msgstr "Upraviť"
+
+msgid "Delete"
+msgstr "Zmazať"
+
+msgid "Delete this entry?"
+msgstr "Zmazať tento záznam?"
+
+msgid "Show"
+msgstr "Zobraziť"
+
+msgid "Handle"
+msgstr "Vybaviť"
+
+msgid "Resolve"
+msgstr "Vyriešiť"
+
+msgid "Print"
+msgstr "Tlač"
+
+msgid "Actions"
+msgstr "Akcie"
+
+msgid "Active"
+msgstr "Aktívny"
+
+msgid "Inactive"
+msgstr "Neaktívny"
+
+msgid "Activate"
+msgstr "Aktivovať"
+
+msgid "Deactivate"
+msgstr "Deaktivovať"
+
+msgid "Teacher"
+msgstr "Učiteľ"
+
+msgid "Student"
+msgstr "Žiak"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Day"
+msgstr "Deň"
+
+msgid "Start"
+msgstr "Začiatok"
+
+msgid "End"
+msgstr "Koniec"
+
+msgid "Length (min)"
+msgstr "Dĺžka (min)"
+
+msgid "Weekday"
+msgstr "Deň v týždni"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Lesson"
+msgstr "Lekcia"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Kind"
+msgstr "Druh"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Amount"
+msgstr "Suma"
+
+msgid "Reason"
+msgstr "Dôvod"
+
+msgid "First name"
+msgstr "Meno"
+
+msgid "Last name"
+msgstr "Priezvisko"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Valid from"
+msgstr "Platí od"
+
+msgid "Valid to"
+msgstr "Platí do"
+
+msgid "From"
+msgstr "Od"
+
+msgid "To"
+msgstr "Do"
+
+msgid "Semester"
+msgstr "Semester"
+
+msgid "School year"
+msgstr "Školský rok"
+
+msgid "Substitute"
+msgstr "Zástup"
+
+msgid "30 min lesson"
+msgstr "Lekcia 30 min"
+
+msgid "45 min lesson"
+msgstr "Lekcia 45 min"
+
+msgid "60 min lesson"
+msgstr "Lekcia 60 min"
+
+msgid "Lessons"
+msgstr "Lekcie"
+
+msgid "%s lessons"
+msgstr "%s lekcií"
+
+msgid "what needs your attention today"
+msgstr "čo dnes potrebuje vašu pozornosť"
+
+msgid "Lessons today"
+msgstr "Dnešné lekcie"
+
+msgid "Waiting for a decision"
+msgstr "Čaká na rozhodnutie"
+
+msgid "Attendance not recorded"
+msgstr "Nezapísaná dochádzka"
+
+msgid "Schedule collisions"
+msgstr "Kolízie v rozvrhu"
+
+msgid "Teachers with a calendar link"
+msgstr "Učitelia s odkazom do kalendára"
+
+msgid "Needs attention"
+msgstr "Vyžaduje pozornosť"
+
+msgid "All done. Nothing is waiting."
+msgstr "Všetko hotové. Nič nečaká."
+
+msgid "Open teacher requests: %s"
+msgstr "Otvorené žiadosti učiteľov: %s"
+
+msgid "Schedule collision on %s"
+msgstr "Kolízia v rozvrhu %s"
+
+msgid "A regular lesson could not be generated because the teacher or student already has a lesson at that time."
+msgstr "Pravidelnú lekciu nebolo možné vytvoriť, pretože učiteľ alebo žiak má v tom čase inú lekciu."
+
+msgid "Lessons without recorded attendance: %s"
+msgstr "Lekcie bez zapísanej dochádzky: %s"
+
+msgid "Prepaid lessons running out: %s"
+msgstr "Dochádzajú predplatené lekcie: %s"
+
+msgid "The month is closed."
+msgstr "Mesiac je uzavretý."
+
+msgid "The month is still open. Close it after the last lesson."
+msgstr "Mesiac je ešte otvorený. Uzavrite ho po poslednej lekcii."
+
+msgid "Lessons so far: %s"
+msgstr "Zatiaľ lekcií: %s"
+
+msgid "Open payroll"
+msgstr "Otvoriť výplaty"
+
+msgid "Mark all as read"
+msgstr "Označiť všetko ako prečítané"
+
+msgid "Week view of all lessons. Click a lesson to move it, change its status or plan a makeup."
+msgstr "Týždenný prehľad všetkých lekcií. Kliknutím na lekciu ju presuniete, zmeníte stav alebo naplánujete náhradu."
+
+msgid "Week %s"
+msgstr "Týždeň %s"
+
+msgid "for %s"
+msgstr "za %s"
+
+msgid "planned: %s"
+msgstr "plánované: %s"
+
+msgid "New regular lesson"
+msgstr "Nová pravidelná lekcia"
+
+msgid "Lessons are generated automatically for the coming months. Holidays and closures are skipped."
+msgstr "Lekcie sa vytvoria automaticky na ďalšie mesiace. Prázdniny a sviatky sa preskočia."
+
+msgid "One-off or trial lesson"
+msgstr "Jednorazová alebo skúšobná lekcia"
+
+msgid "Generation runs every night. Run it now after bigger changes."
+msgstr "Generovanie beží každú noc. Po väčších zmenách ho spustite hneď."
+
+msgid "Generate lessons now"
+msgstr "Vytvoriť lekcie teraz"
+
+msgid "Lessons generated."
+msgstr "Lekcie vytvorené."
+
+msgid "Regular lessons"
+msgstr "Pravidelné lekcie"
+
+msgid "No regular lessons yet."
+msgstr "Zatiaľ žiadne pravidelné lekcie."
+
+msgid "Move lesson"
+msgstr "Presunúť lekciu"
+
+msgid "Change status"
+msgstr "Zmeniť stav"
+
+msgid "Cancelled by"
+msgstr "Zrušil"
+
+msgid "Child"
+msgstr "Dieťa"
+
+msgid "Parent"
+msgstr "Rodič"
+
+msgid "School"
+msgstr "Škola"
+
+msgid "Other"
+msgstr "Iný dôvod"
+
+msgid "Plan a makeup lesson"
+msgstr "Naplánovať náhradu"
+
+msgid "Paid"
+msgstr "Platené"
+
+msgid "Not paid"
+msgstr "Neplatené"
+
+msgid "Decide this absence"
+msgstr "Rozhodnúť o absencii"
+
+msgid "Either the student gets a makeup and the teacher is not paid, or the teacher is paid as a paid cancellation."
+msgstr "Buď žiak dostane náhradu a učiteľ nedostane zaplatené, alebo učiteľ dostane zaplatené ako platené zrušenie."
+
+msgid "Makeup, not paid"
+msgstr "Náhrada, neplatiť"
+
+msgid "Pay the teacher"
+msgstr "Zaplatiť učiteľovi"
+
+msgid "Waiting for your decision: %s"
+msgstr "Čaká na vaše rozhodnutie: %s"
+
+msgid "%s sent a request"
+msgstr "%s poslal(a) žiadosť"
+
+msgid "Waiting"
+msgstr "Čaká"
+
+msgid "Message"
+msgstr "Správa"
+
+msgid "Proposed substitute"
+msgstr "Navrhnutý zástup"
+
+msgid "none proposed"
+msgstr "nikto nenavrhnutý"
+
+msgid "Note for the teacher"
+msgstr "Poznámka pre učiteľa"
+
+msgid "Approve"
+msgstr "Schváliť"
+
+msgid "Approve substitute"
+msgstr "Schváliť zástup"
+
+msgid "Reject"
+msgstr "Zamietnuť"
+
+msgid "No open requests."
+msgstr "Žiadne otvorené žiadosti."
+
+msgid "How a substitution works"
+msgstr "Ako funguje zástup"
+
+msgid "The teacher asks for a substitute in the app and may propose a colleague."
+msgstr "Učiteľ požiada o zástup v aplikácii a môže navrhnúť kolegu."
+
+msgid "You approve it and choose the substitute, or reject it."
+msgstr "Vy žiadosť schválite a vyberiete zástup, alebo ju zamietnete."
+
+msgid "The lesson moves to the substitute, who sees it in the app and calendar."
+msgstr "Lekcia prejde na zástup, ktorý ju uvidí v aplikácii aj kalendári."
+
+msgid "The substitute is paid for the lesson, the original teacher is not."
+msgstr "Za lekciu dostane zaplatené zástup, pôvodný učiteľ nie."
+
+msgid "The original teacher stays recorded on the lesson for history."
+msgstr "Pôvodný učiteľ zostáva pri lekcii zapísaný kvôli histórii."
+
+msgid "History"
+msgstr "História"
+
+msgid "Lessons to pay per teacher. Close the month to lock it and export it."
+msgstr "Lekcie na preplatenie podľa učiteľov. Uzavretím sa mesiac zamkne a dá sa exportovať."
+
+msgid "Lessons to pay"
+msgstr "Lekcií na preplatenie"
+
+msgid "Total to pay"
+msgstr "Spolu na výplatu"
+
+msgid "Month"
+msgstr "Mesiac"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Closed"
+msgstr "Uzavretý"
+
+msgid "Taught"
+msgstr "Odučené"
+
+msgid "Substitution"
+msgstr "Zástup"
+
+msgid "Makeup"
+msgstr "Náhrada"
+
+msgid "Trial"
+msgstr "Skúšobná"
+
+msgid "Paid cancellation"
+msgstr "Platené zrušené"
+
+msgid "No lessons to pay in this month."
+msgstr "V tomto mesiaci nie sú žiadne lekcie na preplatenie."
+
+msgid "Paid cancellations and why"
+msgstr "Platené zrušenia a prečo"
+
+msgid "Before closing the month"
+msgstr "Pred uzavretím mesiaca"
+
+msgid "Lessons without attendance: %s"
+msgstr "Lekcie bez dochádzky: %s"
+
+msgid "Absences waiting for a decision: %s"
+msgstr "Absencie čakajúce na rozhodnutie: %s"
+
+msgid "Lessons of a teacher without a rate: %s"
+msgstr "Lekcie učiteľa bez sadzby: %s"
+
+msgid "Closing the month:"
+msgstr "Uzavretie mesiaca:"
+
+msgid "record all attendance, decide the absences, then close. A closed month is locked and can be exported for the accountant."
+msgstr "zapíšte všetku dochádzku, rozhodnite absencie a potom uzavrite. Uzavretý mesiac je zamknutý a dá sa exportovať pre účtovníčku."
+
+msgid "Close month"
+msgstr "Uzavrieť mesiac"
+
+msgid "Close the month? Lessons in it can no longer be changed."
+msgstr "Uzavrieť mesiac? Lekcie v ňom už nebude možné meniť."
+
+msgid "Reopen month"
+msgstr "Znova otvoriť mesiac"
+
+msgid "Reopen the month? The export may change."
+msgstr "Znova otvoriť mesiac? Export sa môže zmeniť."
+
+msgid "Download Excel"
+msgstr "Stiahnuť Excel"
+
+msgid "Download CSV"
+msgstr "Stiahnuť CSV"
+
+msgid "Lessons of one teacher by day, ready to print or download."
+msgstr "Lekcie jedného učiteľa po dňoch, pripravené na tlač alebo stiahnutie."
+
+msgid "Lessons in the month"
+msgstr "Lekcií v mesiaci"
+
+msgid "Time taught"
+msgstr "Odučený čas"
+
+msgid "Of which trial"
+msgstr "Z toho skúšobných"
+
+msgid "Total for the month"
+msgstr "Spolu za mesiac"
+
+msgid "Rates of %s:"
+msgstr "Sadzby – %s:"
+
+msgid "Edit rates"
+msgstr "Upraviť sadzby"
+
+msgid "By length:"
+msgstr "Podľa dĺžky:"
+
+msgid "Each lesson is paid by its length."
+msgstr "Každá lekcia sa platí podľa svojej dĺžky."
+
+msgid "Price per lesson for each teacher. A change applies from its date."
+msgstr "Cena za lekciu pre každého učiteľa. Zmena platí od svojho dátumu."
+
+msgid "current since %s"
+msgstr "platí od %s"
+
+msgid "No rate yet"
+msgstr "Zatiaľ bez sadzby"
+
+msgid "How rates apply"
+msgstr "Ako sa sadzby používajú"
+
+msgid "A lesson is paid by the rate valid on its date and by its length (30, 45 or 60 minutes). A trial lesson has its own price."
+msgstr "Lekcia sa platí podľa sadzby platnej v deň lekcie a podľa jej dĺžky (30, 45 alebo 60 minút). Skúšobná lekcia má vlastnú cenu."
+
+msgid "Changing a rate"
+msgstr "Zmena sadzby"
+
+msgid "Saving creates a new rate from the chosen date. Older lessons keep the old rate, closed months never change."
+msgstr "Uložením vznikne nová sadzba od zvoleného dátumu. Staršie lekcie si ponechajú starú sadzbu, uzavreté mesiace sa nemenia."
+
+msgid "Makeups used this semester and prepaid lessons left."
+msgstr "Využité náhrady v semestri a zostávajúce predplatené lekcie."
+
+msgid "Active students"
+msgstr "Aktívni žiaci"
+
+msgid "Makeups used up"
+msgstr "Vyčerpané náhrady"
+
+msgid "Prepaid lessons running out"
+msgstr "Dochádzajú predplatené lekcie"
+
+msgid "No students yet."
+msgstr "Zatiaľ žiadni žiaci."
+
+msgid "New student"
+msgstr "Nový žiak"
+
+msgid "Inactive students"
+msgstr "Neaktívni žiaci"
+
+msgid "Prepaid lessons"
+msgstr "Predplatené lekcie"
+
+msgid "No semester, from a date"
+msgstr "Bez semestra, od dátumu"
+
+msgid "A new package replaces the current one from its start."
+msgstr "Nový balíček nahradí súčasný od svojho začiatku."
+
+msgid "Packages"
+msgstr "Balíčky"
+
+msgid "Teacher of the student"
+msgstr "Učiteľ žiaka"
+
+msgid "End today"
+msgstr "Ukončiť dnes"
+
+msgid "How absences are made up and paid."
+msgstr "Ako sa absencie nahrádzajú a platia."
+
+msgid "Fixed rule"
+msgstr "Pevné pravidlo"
+
+msgid "Each semester the student may miss as many lessons as they have per week; those are made up and the teacher is not paid."
+msgstr "Za semester môže žiak vynechať toľko lekcií, koľko ich má týždenne; tie sa nahradia a učiteľ za ne nedostane zaplatené."
+
+msgid "Further absences are paid to the teacher as paid cancellations and use a prepaid lesson."
+msgstr "Ďalšie absencie sa učiteľovi platia ako platené zrušenia a spotrebujú predplatenú lekciu."
+
+msgid "Without a semester for the date, you decide each absence."
+msgstr "Bez semestra pre daný dátum rozhodujete o každej absencii vy."
+
+msgid "Lessons at home are arranged with the family."
+msgstr "Lekcie doma sa dohadujú s rodinou."
+
+msgid "You decide each absence: makeup or paid cancellation."
+msgstr "O každej absencii rozhodujete: náhrada, alebo platené zrušenie."
+
+msgid "Undecided absences block closing the month."
+msgstr "Nerozhodnuté absencie bránia uzavretiu mesiaca."
+
+msgid "A package holds a number of lessons for a semester or from a date."
+msgstr "Balíček obsahuje počet lekcií na semester alebo od dátumu."
+
+msgid "Taught lessons and paid cancellations use it up."
+msgstr "Odučené lekcie a platené zrušenia ho spotrebúvajú."
+
+msgid "When few lessons remain, the student is marked as running out."
+msgstr "Keď zostáva málo lekcií, žiak sa označí, že mu dochádzajú."
+
+msgid "When the teacher cancels"
+msgstr "Keď ruší učiteľ"
+
+msgid "A lesson cancelled by the teacher is not paid and does not count toward the makeup limit."
+msgstr "Lekcia zrušená učiteľom sa neplatí a nepočíta sa do limitu náhrad."
+
+msgid "Plan a makeup lesson or let a substitute teach it."
+msgstr "Naplánujte náhradu, alebo nech ju odučí zástup."
+
+msgid "Current semester: %1$s (%2$s – %3$s)"
+msgstr "Aktuálny semester: %1$s (%2$s – %3$s)"
+
+msgid "No semester set"
+msgstr "Semester nie je nastavený"
+
+msgid "Set semesters"
+msgstr "Nastaviť semestre"
+
+msgid "Reasons for absence"
+msgstr "Dôvody absencie"
+
+msgid "What each reason means for payroll. Inactive reasons are hidden in the app."
+msgstr "Čo ktorý dôvod znamená pre výplaty. Neaktívne dôvody sa v aplikácii nezobrazia."
+
+msgid "By makeup limit"
+msgstr "Podľa limitu náhrad"
+
+msgid "Always paid"
+msgstr "Vždy platené"
+
+msgid "Never paid"
+msgstr "Nikdy neplatené"
+
+msgid "Teachers sign in to the app at %s, not to WordPress."
+msgstr "Učitelia sa prihlasujú do aplikácie na %s, nie do WordPressu."
+
+msgid "Set password"
+msgstr "Nastaviť heslo"
+
+msgid "Sign out everywhere"
+msgstr "Odhlásiť všade"
+
+msgid "Revoke calendar link"
+msgstr "Zrušiť odkaz do kalendára"
+
+msgid "Deactivate the teacher? They are signed out and can no longer sign in."
+msgstr "Deaktivovať učiteľa? Bude odhlásený a už sa neprihlási."
+
+msgid "New teacher"
+msgstr "Nový učiteľ"
+
+msgid "Give the teacher the username, password and app address. At least 10 characters for the password."
+msgstr "Odovzdajte učiteľovi používateľské meno, heslo a adresu aplikácie. Heslo musí mať aspoň 10 znakov."
+
+msgid "No teachers yet."
+msgstr "Zatiaľ žiadni učitelia."
+
+msgid "No lessons are generated on these days. Region: %s."
+msgstr "V tieto dni sa lekcie nevytvárajú. Región: %s."
+
+msgid "Public holiday"
+msgstr "Štátny sviatok"
+
+msgid "School holidays"
+msgstr "Školské prázdniny"
+
+msgid "Closure"
+msgstr "Zatvorené"
+
+msgid "No holidays entered."
+msgstr "Žiadne prázdniny nie sú zadané."
+
+msgid "Add days off"
+msgstr "Pridať voľné dni"
+
+msgid "Future lessons on these days that nobody has changed yet are removed."
+msgstr "Budúce lekcie v tieto dni, na ktoré ešte nikto nesiahol, sa odstránia."
+
+msgid "General"
+msgstr "Všeobecné"
+
+msgid "Region (canton)"
+msgstr "Región (kantón)"
+
+msgid "Currency"
+msgstr "Mena"
+
+msgid "Generate lessons for months ahead"
+msgstr "Vytvárať lekcie na mesiacov dopredu"
+
+msgid "Teacher stays signed in (days)"
+msgstr "Učiteľ zostane prihlásený (dni)"
+
+msgid "Default language"
+msgstr "Predvolený jazyk"
+
+msgid "Email me about new teacher requests"
+msgstr "Posielať mi e-mail o nových žiadostiach učiteľov"
+
+msgid "Show cancelled lessons in teacher calendars"
+msgstr "Zobrazovať zrušené lekcie v kalendároch učiteľov"
+
+msgid "Teacher app: %s"
+msgstr "Aplikácia pre učiteľov: %s"
+
+msgid "Semesters"
+msgstr "Semestre"
+
+msgid "Needed for the makeup limit and semester packages."
+msgstr "Potrebné pre limit náhrad a semestrálne balíčky."
+
+msgid "Add semester"
+msgstr "Pridať semester"
+
+msgid "Change log"
+msgstr "História zmien"
+
+msgid "When"
+msgstr "Kedy"
+
+msgid "Who"
+msgstr "Kto"
+
+msgid "Action"
+msgstr "Akcia"
+
+msgid "Record"
+msgstr "Záznam"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
 msgid "Too many failed attempts. Please try again later."
 msgstr "Príliš veľa neúspešných pokusov. Skúste to prosím neskôr."
 
@@ -38,9 +734,6 @@ msgstr "Dnes"
 msgid "Week"
 msgstr "Týždeň"
 
-msgid "Substitute"
-msgstr "Zástup"
-
 msgid "Calendar"
 msgstr "Kalendár"
 
@@ -49,9 +742,6 @@ msgstr "Profil"
 
 msgid "Scheduled"
 msgstr "Naplánované"
-
-msgid "Taught"
-msgstr "Odučené"
 
 msgid "Not taught"
 msgstr "Neodučené"
@@ -160,9 +850,6 @@ msgstr "Moji žiaci"
 
 msgid "The admin assigns students to you."
 msgstr "Žiakov vám prideľuje admin."
-
-msgid "Open"
-msgstr "Otvoriť"
 
 msgid "School / studio"
 msgstr "Škola / štúdio"
@@ -281,9 +968,6 @@ msgstr "Spolu"
 msgid "My rates:"
 msgstr "Moje sadzby:"
 
-msgid "Paid cancellation"
-msgstr "Platené zrušené"
-
 msgid "Substitute for %s"
 msgstr "Zástup za %s"
 
@@ -308,9 +992,6 @@ msgstr "%1$s z %2$s, vyčerpané"
 msgid "by agreement"
 msgstr "podľa dohody"
 
-msgid "Prepaid lessons"
-msgstr "Predplatené lekcie"
-
 msgid "%1$s of %2$s"
 msgstr "%1$s z %2$s"
 
@@ -320,8 +1001,56 @@ msgstr "málo"
 msgid "Here you can check who still has a makeup lesson."
 msgstr "Tu si môžete skontrolovať, komu ešte patrí náhrada."
 
-msgid "This part is coming in the next version of the app."
-msgstr "Táto časť príde v ďalšej verzii aplikácie."
+msgid "Notifications"
+msgstr "Upozornenia"
+
+msgid "No notifications."
+msgstr "Žiadne upozornenia."
+
+msgid "New notifications: %s"
+msgstr "Nové upozornenia: %s"
+
+msgid "Your lessons right in your phone"
+msgstr "Vaše lekcie priamo v telefóne"
+
+msgid "The link is active"
+msgstr "Odkaz je aktívny"
+
+msgid "You do not have a calendar link yet."
+msgstr "Zatiaľ nemáte odkaz do kalendára."
+
+msgid "Create link"
+msgstr "Vytvoriť odkaz"
+
+msgid "Add to calendar"
+msgstr "Pridať do kalendára"
+
+msgid "Copy link"
+msgstr "Kopírovať odkaz"
+
+msgid "Link copied"
+msgstr "Odkaz skopírovaný"
+
+msgid "Generate a new link"
+msgstr "Vytvoriť nový odkaz"
+
+msgid "The old link will stop working. Continue?"
+msgstr "Starý odkaz prestane fungovať. Pokračovať?"
+
+msgid "Turn off the link"
+msgstr "Vypnúť odkaz"
+
+msgid "Tap Add to calendar and confirm the subscription."
+msgstr "Ťuknite na Pridať do kalendára a potvrďte odber."
+
+msgid "On a computer open Google Calendar, choose Other calendars → From URL and paste the link. Google refreshes it about once a day."
+msgstr "Na počítači otvorte Kalendár Google, zvoľte Ďalšie kalendáre → Z webovej adresy a vložte odkaz. Google ho obnovuje zhruba raz denne."
+
+msgid "In Outlook choose Add calendar → Subscribe from web and paste the link."
+msgstr "V Outlooku zvoľte Pridať kalendár → Prihlásiť sa na odber z webu a vložte odkaz."
+
+msgid "Substitutions and changes update in the calendar by themselves. Keep the link private."
+msgstr "Zástupy a zmeny sa v kalendári aktualizujú samy. Odkaz nikomu nedávajte."
 
 msgid "Saved"
 msgstr "Uložené"
@@ -341,8 +1070,8 @@ msgstr "Zrušené rodičom"
 msgid "Cancelled by teacher"
 msgstr "Zrušené učiteľom"
 
-msgid "Other"
-msgstr "Iný dôvod"
+msgid "The record was not found."
+msgstr "Záznam sa nenašiel."
 
 msgid "A secure (HTTPS) connection is required."
 msgstr "Je potrebné zabezpečené pripojenie (HTTPS)."
@@ -355,6 +1084,12 @@ msgstr "Vaše prihlásenie vypršalo. Načítajte prosím aplikáciu znova."
 
 msgid "This student is already assigned to this teacher in that period."
 msgstr "Tento žiak je tomuto učiteľovi v danom období už pridelený."
+
+msgid "Covered by a substitute"
+msgstr "Odučí zástup"
+
+msgid "Lessons – %s"
+msgstr "Lekcie – %s"
 
 msgid "Lesson generation is already running. Try again in a minute."
 msgstr "Generovanie lekcií už beží. Skúste to o minútu."
@@ -382,6 +1117,24 @@ msgstr "Táto lekcia už je zapísaná alebo zrušená."
 
 msgid "This month is closed for payroll and can no longer be changed."
 msgstr "Tento mesiac je uzavretý pre výplaty a už ho nemožno meniť."
+
+msgid "Your request was approved"
+msgstr "Vaša žiadosť bola schválená"
+
+msgid "Your request was rejected"
+msgstr "Vaša žiadosť bola zamietnutá"
+
+msgid "You have a new lesson"
+msgstr "Máte novú lekciu"
+
+msgid "Your lesson was changed"
+msgstr "Vaša lekcia bola zmenená"
+
+msgid "Your lesson was cancelled"
+msgstr "Vaša lekcia bola zrušená"
+
+msgid "Your schedule was changed"
+msgstr "Váš rozvrh bol zmenený"
 
 msgid "A month can be closed only after it has ended."
 msgstr "Mesiac možno uzavrieť až po jeho skončení."
@@ -412,6 +1165,3 @@ msgstr "Súčasné heslo nie je správne."
 
 msgid "Some fields are missing or invalid."
 msgstr "Niektoré polia chýbajú alebo nie sú platné."
-
-msgid "The record was not found."
-msgstr "Záznam sa nenašiel."

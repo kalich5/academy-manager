@@ -19,7 +19,9 @@ use AcademyManager\Repositories\TeacherRepository;
 use AcademyManager\Settings;
 use AcademyManager\Repositories\StudentRepository;
 use AcademyManager\Scheduling\Occurrences;
+use AcademyManager\Services\CalendarFeedService;
 use AcademyManager\Services\LessonService;
+use AcademyManager\Services\NotificationService;
 use AcademyManager\Services\PayrollService;
 use AcademyManager\Services\RequestService;
 use AcademyManager\Services\Validate;
@@ -56,6 +58,11 @@ final class TeacherController {
 			'/me/requests'                       => [ 'GET', 'requests' ],
 			'/me/requests/(?P<id>\d+)/withdraw'  => [ 'POST', 'withdraw_request' ],
 			'/me/hours'                          => [ 'GET', 'hours' ],
+			'/me/notifications'                  => [ 'GET', 'notifications' ],
+			'/me/notifications/read'             => [ 'POST', 'read_notifications' ],
+			'/me/calendar-feed'                  => [ 'GET', 'calendar_feed' ],
+			'/me/calendar-feed/regenerate'       => [ 'POST', 'regenerate_calendar_feed' ],
+			'/me/calendar-feed/revoke'           => [ 'POST', 'revoke_calendar_feed' ],
 		];
 		register_rest_route(
 			Api::ROUTE_NAMESPACE,
@@ -347,6 +354,51 @@ final class TeacherController {
 				$students
 			)
 		);
+	}
+
+	/**
+	 * GET /me/calendar-feed: status and link of the own feed.
+	 */
+	public static function calendar_feed(): WP_REST_Response {
+		return new WP_REST_Response( CalendarFeedService::status( (int) TeacherAuth::teacher()['id'] ) );
+	}
+
+	/**
+	 * POST /me/calendar-feed/regenerate: old link stops working at once.
+	 */
+	public static function regenerate_calendar_feed(): WP_REST_Response {
+		$id     = (int) TeacherAuth::teacher()['id'];
+		$url    = CalendarFeedService::regenerate( $id, 'teacher', $id );
+		$status = CalendarFeedService::status( $id );
+		// Without OpenSSL the link cannot be shown again later, so return it now.
+		$status['url'] ??= $url;
+		return new WP_REST_Response( $status );
+	}
+
+	/**
+	 * POST /me/calendar-feed/revoke.
+	 */
+	public static function revoke_calendar_feed(): WP_REST_Response {
+		$id = (int) TeacherAuth::teacher()['id'];
+		CalendarFeedService::revoke( $id, 'teacher', $id );
+		return new WP_REST_Response( CalendarFeedService::status( $id ) );
+	}
+
+	/**
+	 * GET /me/notifications: own notifications in the teacher's language, unread count.
+	 */
+	public static function notifications(): WP_REST_Response {
+		return new WP_REST_Response( NotificationService::list( 'teacher', (int) TeacherAuth::teacher()['id'] ) );
+	}
+
+	/**
+	 * POST /me/notifications/read: id (one) or nothing (all). Only own notifications.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function read_notifications( WP_REST_Request $request ): WP_REST_Response {
+		\AcademyManager\Repositories\NotificationRepository::mark_read( 'teacher', (int) TeacherAuth::teacher()['id'], (int) $request['id'] );
+		return new WP_REST_Response( [ 'ok' => true ] );
 	}
 
 	/**

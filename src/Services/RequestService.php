@@ -74,6 +74,16 @@ final class RequestService {
 		];
 		$id  = RequestRepository::insert_row( $row );
 		AuditLog::record( 'teacher', $teacher_id, 'request_created', 'request', $id, $row );
+		NotificationService::notify(
+			'admin',
+			0,
+			'request_created',
+			( $lesson_id ? NotificationService::lesson_params( $lesson_id ) : [] ) + [
+				'teacher'    => NotificationService::teacher_name( $teacher_id ),
+				'request_id' => (string) $id,
+				'note'       => $message,
+			]
+		);
 		return $id;
 	}
 
@@ -185,6 +195,14 @@ final class RequestService {
 			return self::already_resolved();
 		}
 		AuditLog::record( 'admin', $admin_id, 'request_' . $status, 'request', (int) $request['id'], array_filter( $columns, static fn( $v ) => null !== $v ) );
+		$params = ( $request['lesson_id'] ? NotificationService::lesson_params( (int) $request['lesson_id'] ) : [] ) + [
+			'request_id' => (string) $request['id'],
+			'note'       => $note,
+		];
+		NotificationService::notify( 'teacher', (int) $request['teacher_id'], 'request_' . $status, $params );
+		if ( $assigned ) {
+			NotificationService::notify( 'teacher', $assigned, 'lesson_assigned', NotificationService::lesson_params( (int) $request['lesson_id'] ) );
+		}
 		return true;
 	}
 

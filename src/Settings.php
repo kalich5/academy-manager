@@ -31,6 +31,8 @@ final class Settings {
 			'login_max_failures_ip'     => 20,
 			'login_window_minutes'      => 15,
 			'currency'                  => 'CHF',
+			'notify_admin_email'        => true,
+			'ics_show_cancelled'        => true,
 		];
 	}
 

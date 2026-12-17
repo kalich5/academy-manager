@@ -25,6 +25,7 @@ use AcademyManager\Services\AssignmentService;
 use AcademyManager\Services\GenerationService;
 use AcademyManager\Services\LessonService;
 use AcademyManager\Services\NoTeachingDayService;
+use AcademyManager\Services\NotificationService;
 use AcademyManager\Services\PayrollService;
 use AcademyManager\Services\RateService;
 use AcademyManager\Services\StudentPlanService;
@@ -33,6 +34,7 @@ use AcademyManager\Services\ScheduleService;
 use AcademyManager\Services\StudentService;
 use AcademyManager\Services\TeacherService;
 use AcademyManager\Services\Validate;
+use AcademyManager\Locales;
 use AcademyManager\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -96,6 +98,16 @@ final class AdminController {
 			'/admin/cancellation-reasons/(?P<id>\d+)'      => [ 'PATCH' => 'update_reason' ],
 			'/admin/lessons/(?P<id>\d+)/payroll'           => [ 'POST' => 'decide_payroll' ],
 			'/admin/rates'                                 => [ 'GET' => 'list_rates' ],
+			'/admin/notifications'                         => [ 'GET' => 'notifications' ],
+			'/admin/overview'                              => [ 'GET' => 'overview' ],
+			'/admin/settings'                              => [
+				'GET'   => 'get_settings',
+				'PATCH' => 'update_settings',
+			],
+			'/admin/audit-log'                             => [ 'GET' => 'audit_log' ],
+			'/admin/teachers/(?P<id>\d+)/sessions/revoke'  => [ 'POST' => 'revoke_sessions' ],
+			'/admin/teachers/(?P<id>\d+)/calendar-feed/revoke' => [ 'POST' => 'revoke_calendar_feed' ],
+			'/admin/notifications/read'                    => [ 'POST' => 'read_notifications' ],
 			'/admin/teachers/(?P<id>\d+)/rates'            => [
 				'GET'  => 'teacher_rates',
 				'POST' => 'create_rate',
@@ -231,7 +243,11 @@ final class AdminController {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function create_schedule( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		return self::respond( ScheduleService::create( $request->get_params(), get_current_user_id() ), 201 );
+		$result = ScheduleService::create( $request->get_params(), get_current_user_id() );
+		if ( is_int( $result ) ) {
+			self::notify_schedule( $result );
+		}
+		return self::respond( $result, 201 );
 	}
 
 	/**
@@ -240,7 +256,33 @@ final class AdminController {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function update_schedule( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		return self::respond( ScheduleService::update( (int) $request['id'], $request->get_params(), get_current_user_id(), wp_date( 'Y-m-d' ) ) );
+		$result = ScheduleService::update( (int) $request['id'], $request->get_params(), get_current_user_id(), wp_date( 'Y-m-d' ) );
+		if ( true === $result ) {
+			self::notify_schedule( (int) $request['id'] );
+		}
+		return self::respond( $result );
+	}
+
+	/**
+	 * Tells the rule's teacher that their schedule changed.
+	 *
+	 * @param int $rule_id Schedule rule.
+	 */
+	private static function notify_schedule( int $rule_id ): void {
+		$rule    = ScheduleRepository::find( $rule_id );
+		$student = $rule ? StudentRepository::find( (int) $rule['student_id'] ) : null;
+		if ( $rule && $student ) {
+			NotificationService::notify(
+				'teacher',
+				(int) $rule['teacher_id'],
+				'schedule_changed',
+				[
+					'student' => $student['first_name'] . ' ' . mb_substr( $student['last_name'], 0, 1 ) . '.',
+					'time'    => substr( $rule['start_time'], 0, 5 ),
+					'weekday' => (int) $rule['weekday'],
+				]
+			);
+		}
 	}
 
 	/**
@@ -318,7 +360,12 @@ final class AdminController {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function update_lesson( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		return self::respond( LessonService::admin_update( (int) $request['id'], $request->get_params(), get_current_user_id() ) );
+		$result = LessonService::admin_update( (int) $request['id'], $request->get_params(), get_current_user_id() );
+		$moved  = array_intersect_key( $request->get_params(), array_flip( [ 'lesson_date', 'start_time', 'end_time' ] ) );
+		if ( true === $result && ( $moved || 'cancelled' === $request['status'] ) ) {
+			NotificationService::lesson_teacher( (int) $request['id'], 'cancelled' === $request['status'] ? 'lesson_cancelled' : 'lesson_changed' );
+		}
+		return self::respond( $result );
 	}
 
 	/**
@@ -327,7 +374,11 @@ final class AdminController {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function create_makeup( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		return self::respond( LessonService::create_makeup( (int) $request['id'], $request->get_params(), get_current_user_id() ), 201 );
+		$result = LessonService::create_makeup( (int) $request['id'], $request->get_params(), get_current_user_id() );
+		if ( is_int( $result ) ) {
+			NotificationService::lesson_teacher( $result, 'lesson_assigned' );
+		}
+		return self::respond( $result, 201 );
 	}
 
 	/**
@@ -365,7 +416,13 @@ final class AdminController {
 	 * GET /admin/cancellation-reasons.
 	 */
 	public static function list_reasons(): WP_REST_Response {
-		return new WP_REST_Response( CancellationReasonRepository::all() );
+		$locale = determine_locale();
+		return new WP_REST_Response(
+			array_map(
+				static fn( array $r ): array => $r + [ 'label' => CancellationReasonRepository::label( $r, $locale ) ],
+				CancellationReasonRepository::all()
+			)
+		);
 	}
 
 	/**
@@ -384,6 +441,183 @@ final class AdminController {
 	 */
 	public static function decide_payroll( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		return self::respond( PayrollService::decide( (int) $request['id'], $request['payroll_status'], get_current_user_id() ) );
+	}
+
+	/**
+	 * GET /admin/overview: today at a glance (UX "Přehled").
+	 */
+	public static function overview(): WP_REST_Response {
+		$today    = wp_date( 'Y-m-d' );
+		$month    = substr( $today, 0, 7 );
+		$teachers = array_column( TeacherRepository::all(), null, 'id' );
+		$students = array_column( StudentRepository::all(), null, 'id' );
+		$lessons  = [];
+		foreach ( LessonRepository::between( $today, $today ) as $lesson ) {
+			$teacher   = $teachers[ $lesson['actual_teacher_id'] ] ?? null;
+			$planned   = $teachers[ $lesson['scheduled_teacher_id'] ] ?? null;
+			$student   = $students[ $lesson['student_id'] ] ?? null;
+			$lessons[] = [
+				'id'           => (int) $lesson['id'],
+				'start_time'   => substr( $lesson['start_time'], 0, 5 ),
+				'end_time'     => substr( $lesson['end_time'], 0, 5 ),
+				'status'       => $lesson['status'],
+				'teacher'      => $teacher ? $teacher['first_name'] : '',
+				'planned'      => $planned ? $planned['first_name'] : '',
+				'substitution' => $lesson['actual_teacher_id'] !== $lesson['scheduled_teacher_id'],
+				'student'      => $student ? $student['first_name'] . ' ' . mb_substr( $student['last_name'], 0, 1 ) . '.' : '',
+				'is_trial'     => (bool) (int) $lesson['is_trial'],
+				'is_makeup'    => (bool) (int) $lesson['is_makeup'],
+			];
+		}
+		$unrecorded = LessonRepository::unrecorded( gmdate( 'Y-m-d', strtotime( "$today -60 days UTC" ) ), $today, $today );
+		$late       = [];
+		foreach ( $unrecorded as $lesson ) {
+			$late[ $lesson['actual_teacher_id'] ] = $teachers[ $lesson['actual_teacher_id'] ]['first_name'] ?? '';
+		}
+		$active = array_filter( $teachers, static fn( array $t ): bool => (bool) (int) $t['is_active'] );
+		$feeds  = count( array_filter( $active, static fn( array $t ): bool => null !== \AcademyManager\Repositories\CalendarFeedRepository::active_for( (int) $t['id'] ) ) );
+		$low    = [];
+		foreach ( $students as $student ) {
+			if ( (int) $student['is_active'] ) {
+				$status = MakeupPolicy::student_status( $student, $today );
+				if ( $status['prepaid'] && $status['prepaid']['low'] ) {
+					$low[] = $student['first_name'] . ' ' . mb_substr( $student['last_name'], 0, 1 ) . '.';
+				}
+			}
+		}
+		$payroll = PayrollService::summary( $month, $today );
+		return new WP_REST_Response(
+			[
+				'date'              => $today,
+				'lessons'           => $lessons,
+				'open_requests'     => count( RequestRepository::list( null, 'requested' ) ),
+				'unrecorded'        => count( $unrecorded ),
+				'unrecorded_by'     => array_values( array_filter( $late ) ),
+				'generation_issues' => GenerationIssueRepository::open(),
+				'feeds_active'      => $feeds,
+				'teachers_active'   => count( $active ),
+				'low_prepaid'       => $low,
+				'payroll'           => [
+					'month'        => $month,
+					'status'       => $payroll['status'],
+					'lessons'      => $payroll['lessons'],
+					'amount_minor' => $payroll['amount_minor'],
+					'currency'     => $payroll['currency'],
+				],
+				'notifications'     => NotificationService::list( 'admin', 0 )['unread'],
+			]
+		);
+	}
+
+	/**
+	 * GET /admin/settings.
+	 */
+	public static function get_settings(): WP_REST_Response {
+		return new WP_REST_Response( Settings::all() + [ 'supported_locales' => Locales::supported() ] );
+	}
+
+	/**
+	 * PATCH /admin/settings: known keys with the right type and range only.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function update_settings( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$old     = Settings::all();
+		$new     = $old;
+		$changes = array_intersect_key( $request->get_params(), array_flip( [ 'region_code', 'generation_horizon_months', 'currency', 'notify_admin_email', 'ics_show_cancelled', 'session_days', 'fallback_locale' ] ) );
+		foreach ( $changes as $key => $value ) {
+			$valid = match ( $key ) {
+				'region_code'               => is_string( $value ) && preg_match( '/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/', $value ),
+				'currency'                  => is_string( $value ) && preg_match( '/^[A-Z]{3}$/', $value ),
+				'generation_horizon_months' => null !== Validate::count( $value, 1, 24 ),
+				'session_days'              => null !== Validate::count( $value, 1, (int) $old['session_max_days'] ),
+				'fallback_locale'           => in_array( $value, Locales::supported(), true ),
+				default                     => null !== rest_sanitize_boolean( $value ),
+			};
+			if ( ! $valid ) {
+				return Validate::invalid_input();
+			}
+			$new[ $key ] = match ( $key ) {
+				'generation_horizon_months', 'session_days' => (int) $value,
+				'notify_admin_email', 'ics_show_cancelled'  => rest_sanitize_boolean( $value ),
+				default                                     => $value,
+			};
+		}
+		update_option( Settings::OPTION, Settings::merge( $new ) );
+		\AcademyManager\Audit\AuditLog::record(
+			'admin',
+			get_current_user_id(),
+			'settings_changed',
+			'settings',
+			null,
+			[
+				'old' => array_intersect_key( $old, $changes ),
+				'new' => array_intersect_key( $new, $changes ),
+			]
+		);
+		return self::get_settings();
+	}
+
+	/**
+	 * GET /admin/audit-log?entity_type&entity_id&action&page.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function audit_log( WP_REST_Request $request ): WP_REST_Response {
+		return new WP_REST_Response(
+			\AcademyManager\Audit\AuditLog::search(
+				$request['entity_type'] ? sanitize_key( $request['entity_type'] ) : null,
+				$request['entity_id'] ? (int) $request['entity_id'] : null,
+				$request['action'] ? sanitize_key( $request['action'] ) : null,
+				max( 1, (int) $request['page'] )
+			)
+		);
+	}
+
+	/**
+	 * POST /admin/teachers/{id}/sessions/revoke: signs the teacher out on all devices.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function revoke_sessions( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$id = (int) $request['id'];
+		if ( ! TeacherRepository::find( $id ) ) {
+			return Validate::not_found();
+		}
+		\AcademyManager\Auth\SessionManager::revoke_all( $id );
+		\AcademyManager\Audit\AuditLog::record( 'admin', get_current_user_id(), 'sessions_revoked', 'teacher', $id );
+		return self::respond( true );
+	}
+
+	/**
+	 * POST /admin/teachers/{id}/calendar-feed/revoke.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function revoke_calendar_feed( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$id = (int) $request['id'];
+		if ( ! TeacherRepository::find( $id ) ) {
+			return Validate::not_found();
+		}
+		\AcademyManager\Services\CalendarFeedService::revoke( $id, 'admin', get_current_user_id() );
+		return self::respond( true );
+	}
+
+	/**
+	 * GET /admin/notifications: notifications for all admins (recipient id 0).
+	 */
+	public static function notifications(): WP_REST_Response {
+		return new WP_REST_Response( NotificationService::list( 'admin', 0 ) );
+	}
+
+	/**
+	 * POST /admin/notifications/read: id (one) or nothing (all).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 */
+	public static function read_notifications( WP_REST_Request $request ): WP_REST_Response {
+		\AcademyManager\Repositories\NotificationRepository::mark_read( 'admin', 0, (int) $request['id'] );
+		return new WP_REST_Response( [ 'ok' => true ] );
 	}
 
 	/**
@@ -529,17 +763,15 @@ final class AdminController {
 	 * @param WP_REST_Request $request Request.
 	 */
 	public static function payroll_export( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$month = Validate::month( $request['month'] );
-		$csv   = $month ? PayrollService::export( $month ) : Validate::invalid_input();
-		if ( $csv instanceof WP_Error ) {
-			return $csv;
+		$month  = Validate::month( $request['month'] );
+		$format = 'xlsx' === $request['format'] ? 'xlsx' : 'csv';
+		$file   = $month ? PayrollService::export( $month, $format, $request['teacher_id'] ? (int) $request['teacher_id'] : null ) : Validate::invalid_input();
+		if ( $file instanceof WP_Error ) {
+			return $file;
 		}
-		return new WP_REST_Response(
-			[
-				'filename' => "payroll-$month.csv",
-				'csv'      => $csv,
-			]
-		);
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binary file in JSON.
+		$file['body'] = base64_encode( $file['body'] );
+		return new WP_REST_Response( $file );
 	}
 
 	/**

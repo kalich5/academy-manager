@@ -185,6 +185,32 @@ final class LessonRepository extends BaseRepository {
 	}
 
 	/**
+	 * Lessons a teacher teaches or was planned for (handed to a substitute), for the calendar feed.
+	 *
+	 * @param int    $teacher_id Teacher.
+	 * @param string $from       Y-m-d.
+	 * @param string $to         Y-m-d.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function for_feed( int $teacher_id, string $from, string $to ): array {
+		global $wpdb;
+		$table    = self::table();
+		$students = StudentRepository::table_name();
+		return $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT l.*, s.first_name, s.last_name FROM $table l JOIN $students s ON s.id = l.student_id
+				WHERE ( l.actual_teacher_id = %d OR l.scheduled_teacher_id = %d ) AND l.lesson_date BETWEEN %s AND %s
+				ORDER BY l.lesson_date, l.start_time, l.id",
+				$teacher_id,
+				$teacher_id,
+				$from,
+				$to
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
 	 * Admin list in [from, to], optionally filtered.
 	 *
 	 * @param string   $from       Y-m-d.

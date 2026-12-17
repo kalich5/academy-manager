@@ -10,6 +10,7 @@ namespace AcademyManager\Services;
 use AcademyManager\Audit\AuditLog;
 use AcademyManager\Payroll\Calculator;
 use AcademyManager\Payroll\MakeupPolicy;
+use AcademyManager\Payroll\Xlsx;
 use AcademyManager\Repositories\LessonRepository;
 use AcademyManager\Repositories\PayrollItemRepository;
 use AcademyManager\Repositories\PayrollPeriodRepository;
@@ -252,21 +253,29 @@ final class PayrollService {
 	}
 
 	/**
-	 * CSV export of a closed month (one line per lesson, amounts in major units).
+	 * Export: the whole month (only when closed, for payroll) or one teacher's report (any month).
 	 *
-	 * @param string $month YYYY-MM.
+	 * @param string   $month      YYYY-MM.
+	 * @param string   $format     csv | xlsx.
+	 * @param int|null $teacher_id One teacher.
+	 * @return array{filename:string,mime:string,body:string}|WP_Error
 	 */
-	public static function export( string $month ): string|WP_Error {
-		$report = self::lines( $month );
-		if ( 'locked' !== $report['status'] ) {
+	public static function export( string $month, string $format = 'csv', ?int $teacher_id = null ): array|WP_Error {
+		$report = self::lines( $month, $teacher_id );
+		if ( null === $teacher_id && 'locked' !== $report['status'] ) {
 			return LessonService::conflict( 'am_payroll_not_closed', __( 'This month is not closed.', 'academy-manager' ) );
 		}
 		$names = [];
 		foreach ( TeacherRepository::all() as $teacher ) {
 			$names[ (int) $teacher['id'] ] = $teacher['first_name'] . ' ' . $teacher['last_name'];
 		}
+		$xlsx = 'xlsx' === $format && Xlsx::available();
 		$rows = [ [ 'teacher', 'date', 'start', 'end', 'minutes', 'student', 'type', 'reason', 'amount', 'currency' ] ];
 		foreach ( $report['lines'] as $line ) {
+			if ( ! $line['decided'] ) {
+				continue;
+			}
+			$amount = (int) $line['amount_minor'] / 100;
 			$rows[] = [
 				$names[ $line['teacher_id'] ] ?? '',
 				$line['date'],
@@ -276,11 +285,24 @@ final class PayrollService {
 				$line['student']['first_name'] . ' ' . $line['student']['last_name'],
 				$line['type'],
 				(string) $line['reason'],
-				number_format( (int) $line['amount_minor'] / 100, 2, '.', '' ),
+				$xlsx ? $amount : number_format( $amount, 2, '.', '' ),
 				$report['currency'],
 			];
 		}
-		return implode( "\r\n", array_map( [ self::class, 'csv_row' ], $rows ) ) . "\r\n";
+		$name = 'payroll-' . $month . ( $teacher_id ? '-teacher-' . $teacher_id : '' );
+		if ( $xlsx ) {
+			return [
+				'filename' => $name . '.xlsx',
+				'mime'     => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+				'body'     => Xlsx::build( $month, $rows ),
+			];
+		}
+		return [
+			'filename' => $name . '.csv',
+			'mime'     => 'text/csv',
+			// BOM so Excel reads UTF-8 names correctly.
+			'body'     => "\xEF\xBB\xBF" . implode( "\r\n", array_map( [ self::class, 'csv_row' ], $rows ) ) . "\r\n",
+		];
 	}
 
 	/**
